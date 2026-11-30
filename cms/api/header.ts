@@ -14,7 +14,7 @@ import type {
 } from "../types/header-types.ts";
 
 const HEADER_ENDPOINT =
-  "/api/header?populate[logo]=true&populate[navItems][populate][sections][populate][icon]=true";
+  "/api/header?populate[logo]=true&populate[logoLightTheme]=true&populate[logoDarkTheme]=true&populate[navItems][populate][sections][populate][icon]=true";
 
 // The header renders the logo at a fixed 44px height, so the small "thumbnail"
 // format (245x73) is the right asset — not the ~3286x982 original.
@@ -110,7 +110,9 @@ function toMegaGroup(navItem: StrapiNavItem): HeaderMegaGroup {
 // doesn't trigger a second identical CMS request.
 export const getHeaderData = cache(async (): Promise<HeaderData | null> => {
   const data = await fetchCms<StrapiHeaderData>(HEADER_ENDPOINT);
-  if (!data || !data.logo) return null;
+  const light = data?.logoLightTheme ?? null;
+  const primary = data?.logoDarkTheme ?? data?.logo ?? light;
+  if (!data || !primary) return null;
 
   const megaGroups: HeaderMegaGroup[] = [];
   const plainLinks: HeaderPlainLink[] = [];
@@ -125,7 +127,8 @@ export const getHeaderData = cache(async (): Promise<HeaderData | null> => {
   const cta: HeaderCta = { label: data.TalktoUsBtnLabel, href: data.TalktoUsBtnUrl };
 
   return {
-    logo: toHeaderLogo(data.logo),
+    logo: toHeaderLogo(primary),
+    logoLight: light && light !== primary ? toHeaderLogo(light) : null,
     cta,
     megaGroups,
     plainLinks,

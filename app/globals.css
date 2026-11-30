@@ -107,6 +107,13 @@
   --color-ghost: var(--color-text-ghost);
   --color-glass: var(--color-glass);
   --color-nav-hover: var(--color-nav-hover);
+  --color-nav-glass-scrolled: var(--color-nav-glass-scrolled);
+  --color-nav-hover-06: var(--color-nav-hover-06);
+  --color-border-25: var(--color-border-25);
+  --color-live-pill: var(--color-live-pill);
+  --color-nav-active: var(--tg-bg-nav-active);
+  --background-image-brand-70: var(--gradient-brand-70);
+  --background-image-announce-tint: var(--gradient-announce-tint);
   --color-overlay-orange: var(--color-overlay-orange);
   --color-overlay-orange-soft: var(--color-overlay-orange-soft);
   --color-overlay-amber-light-10: var(--color-overlay-amber-light-10);
@@ -149,6 +156,9 @@
   --shadow-header-scrolled: var(--shadow-header-scrolled);
   --shadow-nav-btn: var(--shadow-nav-btn);
   --shadow-nav-btn-hover: var(--shadow-nav-btn-hover);
+  --shadow-nav-cta-hover: var(--shadow-nav-cta-hover);
+  --shadow-mega-panel: var(--shadow-mega-panel);
+  --shadow-mega-icon: var(--shadow-mega-icon);
   --shadow-footer-cta: var(--shadow-footer-cta);
   --shadow-footer-cta-hover: var(--shadow-footer-cta-hover);
 
@@ -158,6 +168,10 @@
   /* Named spacing so the nav bar's height is a real utility (h-nav) rather
    * than an arbitrary value repeated at every use site. */
   --spacing-nav: var(--nav-height);
+  --spacing-nav-bar: var(--nav-bar-height);
+  --spacing-nav-bar-scrolled: var(--nav-bar-height-scrolled);
+  --spacing-announce: var(--announce-height);
+  --leading-body: var(--lh-body);
 
   /* Custom breakpoints matching the constitution's documented 1140/960/560
    * contract exactly (Tailwind's own sm/md/lg default to 640/768/1024, which
@@ -474,6 +488,7 @@
   --radius-4: var(--radius-4);
   --radius-6: var(--radius-6);
   --radius-10: var(--radius-10);
+  --radius-12: var(--radius-12);
   --radius-13: var(--radius-13);
   --radius-26: var(--radius-26);
   --radius-28: var(--radius-28);
@@ -1549,5 +1564,48 @@
   .tg-on-brand .tg-icon {
     filter: brightness(0) saturate(100%);
     opacity: 0.94;
+  }
+}
+
+/* ----------------------------------------------------------
+ * v2 CHROME — header / announcement strip / footer (ported from the design repo's
+ * components/layout/*, values routed through production tokens)
+ * ---------------------------------------------------------- */
+@layer components {
+  /* Space taken by the fixed chrome (header bar + 1px border [+ announcement strip]); sticky bars sit below it.
+     Follows the bar when it shrinks on scroll and only counts the strip when one is rendered. */
+  :root { --chrome-offset: calc(var(--nav-bar-height) + 1px); }
+  html:has(.tg-announce-fixed) { --chrome-offset: calc(var(--nav-bar-height) + 1px + var(--announce-height)); }
+  html:has(.tg-nav[data-scrolled="true"]) { --chrome-offset: calc(var(--nav-bar-height-scrolled) + 1px); }
+  html:has(.tg-nav[data-scrolled="true"]):has(.tg-announce-fixed) { --chrome-offset: calc(var(--nav-bar-height-scrolled) + 1px + var(--announce-height)); }
+
+  /* Header entrance fade (design: hl-nav-in). */
+  .tg-nav { animation: tgnavin 300ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+  /* Announcement strip: fixed flush under the header bar (bar + 1px border); follows the bar when it shrinks. */
+  .tg-announce-fixed {
+    position: fixed;
+    inset-inline: 0;
+    top: calc(var(--nav-bar-height) + 1px);
+    z-index: calc(var(--z-nav) - 1);
+    transition: top var(--transition-base);
+  }
+  html:has(.tg-nav[data-scrolled="true"]) .tg-announce-fixed { top: calc(var(--nav-bar-height-scrolled) + 1px); }
+  .tg-announce-link { animation: tgannouncedrop 400ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both; }
+  .tg-announce-pill { animation: tgannouncepulse 2s ease-out infinite; }
+  .tg-announce-link:hover .tg-announce-arrow { transform: translateX(4px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tg-nav { animation-duration: 150ms; }
+    .tg-announce-link, .tg-announce-pill { animation: none; }
+    .tg-announce-fixed, .tg-announce-arrow { transition: none; }
+  }
+
+  @keyframes tgnavin { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes tgannouncedrop { from { transform: translateY(-100%); } to { transform: none; } }
+  /* One-off decorative pulse ring (literal green, not a reusable token). */
+  @keyframes tgannouncepulse {
+    0% { box-shadow: 0 0 0 0 rgba(30, 123, 52, 0.45); }
+    70%, 100% { box-shadow: 0 0 0 8px rgba(30, 123, 52, 0); }
   }
 }
