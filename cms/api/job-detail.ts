@@ -42,6 +42,7 @@ function mapHeader(cms: StrapiJobHeaderSection): JobDetailHeaderContent {
     badgeLabel: cms.badgeLabel,
     title: cms.title,
     ctaLabel: cms.ctaLabel,
+    backLinkLabel: cms.backLinkLabel ?? "",
     jobType: cms.jobType,
     jobTypeIcon: mapSectionIcon(cms.jobTypeIcon),
     location: cms.location,

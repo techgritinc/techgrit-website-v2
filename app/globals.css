@@ -470,10 +470,6 @@
   --shadow-glow-amber-sm: var(--shadow-glow-amber-sm);
 
   /* Careers page (app/careers/, TMS-74) */
-  --shadow-glow-role-orange: var(--shadow-glow-role-orange);
-  --shadow-glow-role-yellow: var(--shadow-glow-role-yellow);
-  --shadow-glow-role-teal: var(--shadow-glow-role-teal);
-  --shadow-glow-role-blue: var(--shadow-glow-role-blue);
 
   /* --------------------------------------------------------------------
    * tokens-v2-migration additive tokens (T007-T023) — new v2 colors,
@@ -1791,5 +1787,69 @@
   .tg-cta-link:hover svg { transform: translateX(4px); }
   @media (prefers-reduced-motion: reduce) {
     .tg-cta-link > span, .tg-cta-link svg { transition: none; }
+  }
+}
+
+/* ----------------------------------------------------------
+ * v2 CAREERS — benefit tiles, hairline role rows, status pills.
+ * Ported from the design's dai.css / ind.css / ins.css; values routed through production tokens.
+ * ---------------------------------------------------------- */
+@layer components {
+  /* Tile (design: .dai-tile + .ind-lift). Hover transform never shares an element with an entrance animation. */
+  .tg-tile {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: var(--tg-bg-surface);
+    border-radius: var(--radius-3xl);
+    transition: transform 150ms var(--ease-standard), border-color 150ms var(--ease-standard), box-shadow 150ms var(--ease-standard);
+  }
+  .tg-tile-lift:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-orange);
+    box-shadow: var(--shadow-card-hover);
+  }
+  /* Icon chip inside a tile (design: .dai-chipico): fades to the brand gradient on hover, tint kept underneath; icon is 22px. */
+  .tg-tile .tg-chipico { align-items: center; transition: background 150ms var(--ease-standard); }
+  .tg-tile .tg-chipico .tg-icon { width: 22px; height: 22px; }
+  .tg-tile-lift:hover .tg-chipico { background-image: var(--gradient-brand-70); }
+
+  /* Hairline rows (design: .ind-rows / .ind-row). */
+  .tg-rows > li { border-bottom: 1px solid var(--color-border); }
+  .tg-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 4px;
+    text-decoration: none;
+    transition: background-color 150ms var(--ease-standard);
+  }
+  /* One-off decorative hover wash: accent 10% → 2% (literal, not a reusable token). */
+  .tg-row:hover, .tg-row:focus-visible { background-image: linear-gradient(90deg, var(--color-overlay-orange-10), rgb(var(--tg-accent-tint-rgb) / 0.02)); }
+  .tg-row-title { transition: transform 150ms var(--ease-standard); width: fit-content; }
+  .tg-row:hover .tg-row-title { transform: translateX(6px); }
+  .tg-row-arrow { color: var(--color-text-muted); transition: transform 150ms var(--ease-standard), color 150ms var(--ease-standard); }
+  .tg-row:hover .tg-row-arrow { color: var(--color-orange); transform: translate(3px, -3px); }
+  @media (min-width: 560px) { .tg-row { padding: 20px 8px; gap: 24px; } }
+
+  /* Status pill (design: .ind-status). */
+  .tg-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-14);
+    background: var(--color-glass);
+    font: 500 14px/20px var(--font-body);
+    color: var(--color-text-primary);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tg-tile-lift:hover, .tg-row:hover .tg-row-title, .tg-row:hover .tg-row-arrow { transform: none; }
   }
 }

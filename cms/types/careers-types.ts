@@ -154,6 +154,8 @@ export interface CareersHeroContent {
   headingHighlight: string;
   lead: string;
   primaryCta: { label: string; href: string };
+  /** Optional second hero action (CMS `secondaryBtn*`); not rendered when the label is empty. */
+  secondaryCta: { label: string; href: string };
   images: [CollageImage, CollageImage, CollageImage, CollageImage];
 }
 
@@ -162,13 +164,9 @@ export interface Stat {
   label: string;
 }
 
-export type BenefitIconName = "lightning" | "book" | "home" | "heart" | "barChart" | "users";
-
 export interface Benefit {
   // CMS-hosted icon image; null when the CMS didn't return one for this step.
   icon: SectionIcon | null;
-  // Local icon glyph + accent color key, used whenever `icon` is null.
-  iconName: BenefitIconName;
   title: string;
   description: string;
 }
@@ -190,15 +188,12 @@ export interface OpenRolesContent {
   filterLabel: string;
 }
 
-export type AccentKey = "orange" | "yellow" | "teal" | "blue";
-
 export interface OpenRole {
   slug: string;
   title: string;
   department: string;
   location: string;
   type: string;
-  accent: AccentKey;
   ctaLabel: string;
   ctaLink: string;
   // CMS-hosted per-job icons; null falls back to the local LocationIcon/ClockIcon glyphs.
@@ -215,7 +210,6 @@ export interface LifeAtTechGritContent {
 
 export interface ClosingCtaContent {
   heading: string;
-  headingHighlight: string;
   copy: string;
   ctaLabel: string;
   ctaLink: string | null;
