@@ -119,6 +119,9 @@
   --ease-enter: var(--ease-enter);
   --ease-standard: var(--ease-standard);
   --color-live-pill: var(--color-live-pill);
+  --color-border-16: var(--color-border-16);
+  --background-image-cta-eyebrow: var(--gradient-text-70);
+  --background-image-cookie-save: var(--gradient-cookie-save);
   --color-nav-active: var(--tg-bg-nav-active);
   --background-image-brand-70: var(--gradient-brand-70);
   --background-image-text-70: var(--gradient-text-70);
@@ -168,6 +171,7 @@
   --shadow-nav-cta-hover: var(--shadow-nav-cta-hover);
   --shadow-mega-panel: var(--shadow-mega-panel);
   --shadow-mega-icon: var(--shadow-mega-icon);
+  --shadow-cookie-save: var(--shadow-cookie-save);
   --shadow-footer-cta: var(--shadow-footer-cta);
   --shadow-footer-cta-hover: var(--shadow-footer-cta-hover);
 
@@ -209,6 +213,7 @@
   --color-border-orange-hover: var(--color-border-orange-hover);
   --color-border-orange-45: var(--color-border-orange-45);
   --color-border-orange-30: var(--color-border-orange-30);
+  --color-border-orange-35: var(--color-border-orange-35);
   --color-border-blue-light-30: var(--color-border-blue-light-30);
   --color-border-teal-light-30: var(--color-border-teal-light-30);
   --color-border-amber-30: var(--color-border-amber-30);
@@ -384,6 +389,8 @@
   --text-15-5: var(--text-15-5);
   --text-14-5: var(--text-14-5);
   --text-14: var(--text-14);
+  --text-15: var(--text-15);
+  --text-14-5-cookie: var(--text-14-5-cookie);
   --text-18: var(--text-18);
   --text-21: var(--text-21);
   --text-stat: var(--text-stat);
@@ -1750,4 +1757,39 @@
   }
   .tg-chip:hover { border-color: var(--color-orange); }
   .tg-chip[aria-pressed="true"] { background: var(--gradient-brand-70); border-color: transparent; color: var(--color-badge-text); font-weight: 600; }
+}
+
+/* ----------------------------------------------------------
+ * v2 CLOSING CTA — global component (components/ui/closing-cta.tsx)
+ * Card geometry/colors come from tokens + utilities in the component; this block holds only the
+ * decorative glow and the text-link hover (ported from the design's dai.css / home-light.css).
+ * ---------------------------------------------------------- */
+@layer components {
+  /* One-off decorative glow: orange radial, 18% on light / 30% on dark (literal, not a reusable token). */
+  .tg-cta-glow {
+    position: absolute;
+    left: -120px;
+    top: 20px;
+    width: 640px;
+    height: 280px;
+    background: radial-gradient(closest-side, rgba(255, 123, 0, 0.18), rgba(255, 123, 0, 0));
+    pointer-events: none;
+  }
+  [data-theme="dark"] .tg-cta-glow {
+    background: radial-gradient(closest-side, rgba(255, 123, 0, 0.3), rgba(255, 123, 0, 0));
+  }
+
+  /* Text CTA: label + arrow, underline grows on hover, arrow nudges right. */
+  .tg-cta-link > span {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .tg-cta-link:hover > span,
+  .tg-cta-link:focus-visible > span { background-size: 100% 1.5px; }
+  .tg-cta-link svg { flex: none; transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+  .tg-cta-link:hover svg { transform: translateX(4px); }
+  @media (prefers-reduced-motion: reduce) {
+    .tg-cta-link > span, .tg-cta-link svg { transition: none; }
+  }
 }
