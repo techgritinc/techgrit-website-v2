@@ -39,7 +39,7 @@ CMS: Strapi single types **Header** and **Footer** (not Page entries), repo `tec
 - **Font**: chrome is Outfit in both repos; no font work.
 - **Icons**: chrome glyphs from `components/ui/icons.tsx` (added `BroadcastIcon`); CMS icons render white on the mega-menu gradient circle; no icon library added.
 - **Removed ≠ gone**: the live home hero's webinar pill moved into the site-wide strip in the design. The strip is ported. Removing the pill from the home hero is deferred to the home-page revamp (until then it shows twice on home).
-- **Dark theme**: production's approved dark values are kept; the design's home-dark values differ slightly (e.g. page `#0B0B0C` vs `#010101`). Light theme is matched exactly.
+- **Dark theme** (decision 2026-12-01, confirmed with the UX developer): the design repo's dark palette is the site-wide dark theme. The dark primitives in `tokens.css` were switched to the design values (page `#0B0B0C`, surface `#131315`, raised `#17171A`, section-alt `#101012`, nav-active `#232327`, text `#F5F5F4` / `#C6CACF` / `#9AA0A8`, accent `#FFAA00`, border-strong `#2E2E33`, success `#3FBF63`); light theme is unchanged. The style guide will be updated to match later. Earlier in this run production's `#010101` palette was kept and not raised as a decision — corrected.
 - **Header "Contact Us" plain link**: hidden in code (design does the same); the CMS still lists it. Preferred end state: delete the item in Strapi, then remove the filter.
 
 ## User Scenarios & Testing *(mandatory)*
