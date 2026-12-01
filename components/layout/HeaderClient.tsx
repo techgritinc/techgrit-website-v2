@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "@/components/ui/ThemeToggle";
-import { ArrowRightIcon, ChevronIcon, CloseIcon, HamburgerIcon } from "@/components/ui/icons";
+import { ArrowRightRegularIcon, ChevronIcon, CloseBoldIcon, HamburgerIcon } from "@/components/ui/icons";
 import { ROUTES } from "@/lib/routes";
 import type { HeaderData } from "@/cms/types/header-types";
 
@@ -49,6 +49,8 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  // Mobile/tablet menu accordion: groups start collapsed, one open at a time (design).
+  const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
   // Grace period before a mega-menu actually closes on mouse-leave, so moving the
   // cursor from the trigger down into the panel (crossing the visual gap between
@@ -82,6 +84,7 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
 
   const closeMenus = () => {
     setMobileOpen(false);
+    setMobileGroup(null);
     setOpenDropdown(null);
   };
 
@@ -229,7 +232,7 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
               className="inline-flex items-center gap-1.5 rounded-xl bg-brand-70 px-4 py-2.5 text-sm font-medium leading-6 text-on-brand transition-[transform,box-shadow] duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-0.5 hover:shadow-nav-cta-hover"
             >
               {cta.label}
-              <ArrowRightIcon width={16} height={16} strokeWidth={1.8} />
+              <ArrowRightRegularIcon />
             </Link>
           </div>
 
@@ -239,53 +242,89 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
               type="button"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen((open) => !open)}
+              onClick={() => {
+                if (mobileOpen) setMobileGroup(null);
+                setMobileOpen((open) => !open);
+              }}
               className="flex cursor-pointer items-center justify-center p-2 text-primary"
             >
-              {mobileOpen ? <CloseIcon width={26} height={26} strokeWidth={2.4} /> : <HamburgerIcon className="h-6.5 w-6.5" />}
+              {mobileOpen ? <CloseBoldIcon /> : <HamburgerIcon className="h-6.5 w-6.5" />}
             </button>
           </div>
         </div>
 
+        {/* Mobile/tablet menu: full-height panel under the bar. Its size never changes: the group list
+            scrolls inside it and the CTA stays pinned at the bottom whichever group is open. */}
         <div
           inert={!mobileOpen}
-          className={`overflow-y-auto overscroll-contain border-t border-border bg-raised transition-[max-height] duration-300 ease-out ${mobileOpen ? "max-h-[calc(100dvh-var(--nav-bar-height))]" : "max-h-0"}`}
+          className={`flex flex-col overflow-hidden border-t border-border bg-raised transition-opacity duration-200 ease-out ${mobileOpen ? "visible h-[calc(100dvh-var(--nav-bar-height))] opacity-100" : "invisible h-0 opacity-0"}`}
         >
-          {megaGroups.map((group) => (
-            <div key={group.label}>
-              <div className="border-t border-border px-(--container-padding) py-3.5 font-bold text-primary first:border-t-0">{group.label}</div>
-              <div>
-                {group.items.map((item) => {
-                  const itemActive = isCurrentPath(item.href, pathname);
-                  return (
-                    <Link
-                      key={item.title}
-                      href={item.href}
-                      aria-current={itemActive ? "page" : undefined}
-                      onClick={closeMenus}
-                      className={`block min-h-11 py-3 pr-9 pl-[calc(var(--container-padding)+16px)] text-sm leading-[normal] font-medium transition-colors hover:text-primary ${itemActive ? "font-semibold text-primary" : "text-secondary"}`}
-                    >
-                      {item.title}
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-          {plainLinks.map((link, index) => {
-            const isFinalRow = index === plainLinks.length - 1;
-            return (
-              <Link
-                key={link.label}
-                href={link.href ?? "#"}
-                aria-current={isCurrentPath(link.href, pathname) ? "page" : undefined}
-                onClick={closeMenus}
-                className={`block border-t border-border px-(--container-padding) text-sm leading-[normal] font-semibold ${isFinalRow ? "py-4 text-amber-light" : "py-3.5 text-primary"}`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            {megaGroups.map((group) => {
+              const expanded = mobileGroup === group.label;
+              const panelId = `mobile-group-${group.label.replace(/\W+/g, "-").toLowerCase()}`;
+              return (
+                <div key={group.label} className="border-t border-border first:border-t-0">
+                  <button
+                    type="button"
+                    aria-expanded={expanded}
+                    aria-controls={panelId}
+                    onClick={() => setMobileGroup(expanded ? null : group.label)}
+                    className="flex min-h-12 w-full cursor-pointer items-center justify-between px-(--container-padding) py-3.5 text-left font-bold text-primary"
+                  >
+                    {group.label}
+                    <ChevronIcon className={`transition-transform duration-200 ease-in-out ${expanded ? "rotate-180" : ""}`} />
+                  </button>
+                  <div
+                    id={panelId}
+                    inert={!expanded}
+                    className={`grid transition-[grid-template-rows] duration-200 ease-out ${expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+                  >
+                    <div className="overflow-hidden">
+                      {group.items.map((item) => {
+                        const itemActive = isCurrentPath(item.href, pathname);
+                        return (
+                          <Link
+                            key={item.title}
+                            href={item.href}
+                            aria-current={itemActive ? "page" : undefined}
+                            onClick={closeMenus}
+                            className={`block min-h-11 py-3 pr-9 pl-[calc(var(--container-padding)+16px)] text-[16px] leading-[normal] font-medium transition-colors hover:text-primary ${itemActive ? "font-semibold text-primary" : "text-secondary"}`}
+                          >
+                            {item.title}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+            {plainLinks.map((link, index) => {
+              const isFinalRow = index === plainLinks.length - 1;
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href ?? "#"}
+                  aria-current={isCurrentPath(link.href, pathname) ? "page" : undefined}
+                  onClick={closeMenus}
+                  className={`block border-t border-border px-(--container-padding) text-[16px] leading-[normal] font-semibold ${isFinalRow ? "py-4 text-menu-highlight" : "py-3.5 text-primary"}`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </div>
+          <div className="shrink-0 border-t border-border bg-raised px-(--container-padding) pt-4 pb-[max(16px,env(safe-area-inset-bottom))]">
+            <Link
+              href={cta.href}
+              onClick={closeMenus}
+              className="flex min-h-12 w-full items-center justify-center gap-1.5 rounded-xl bg-brand-70 px-4 py-3 text-[16px] leading-6 font-medium text-on-brand"
+            >
+              {cta.label}
+              <ArrowRightRegularIcon />
+            </Link>
+          </div>
         </div>
       </header>
       {/* The bar is out of flow on every route; non-home pages were laid out for the old sticky bar,

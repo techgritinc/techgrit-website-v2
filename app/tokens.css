@@ -201,7 +201,8 @@
   --color-ink-glass-40:   rgb(var(--tg-page-rgb) / 0.40);    /* Lifecycle diagram mobile-fallback node pill background (TMS-67). v2 black (name retained, value migrated) */
   --color-nav-hover:      rgb(var(--tg-contrast-rgb) / 0.07); /* Nav link hover background */
   --color-dd-bg:          rgb(var(--tg-page-rgb) / 0.97);    /* Dropdown menu bg. v2 black (name retained, value migrated) */
-  --color-mobile-menu-bg: rgb(var(--tg-page-rgb) / 0.97);    /* Mobile nav panel bg (darker than dd-bg). v2 black (name retained, value migrated) */
+  --color-menu-highlight: #A84B00;                /* v2 mobile-menu final row (Careers): the design hardcodes this brown in both themes, so it is not redefined in the light block */
+  --color-mobile-menu-bg: rgb(var(--tg-page-rgb) / 0.97);   /* Mobile nav panel bg (darker than dd-bg). v2 black (name retained, value migrated) */
   --color-header-scrolled-bg:rgb(var(--tg-page-rgb) / 0.88);   /* Homepage header once solid on scroll. v2 black (name retained, value migrated) */
   --color-border-header-scrolled: rgb(var(--tg-contrast-rgb) / 0.08); /* Homepage header border once scrolled */
   --color-nav-glass-scrolled: rgb(var(--tg-page-rgb) / 0.92);  /* v2 header bar once scrolled (design: white 92%) */
