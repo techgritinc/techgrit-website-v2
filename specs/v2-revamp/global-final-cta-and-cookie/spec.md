@@ -139,7 +139,7 @@ Closing CTA: stacked below desktop (copy above actions), side-by-side from the d
 - The preview is a temporary edit on one page; it is reverted in the same session once the developer has reviewed it.
 - Nothing is deployed or committed by this work; CMS needs no schema deploy.
 - Figma cross-check is not done unless a node link is provided for the closing CTA or cookie banner.
-- Dark-theme values follow production's approved dark tokens, as in the header/footer run.
+- Dark-theme values follow the design repo's dark palette, now applied site-wide to production's dark primitives (decision 2026-12-01).
 
 ## Implementation outcome (2026-12-01)
 - **Closing CTA**: built as the global component `components/ui/closing-cta.tsx`; **no CMS change** is needed (it reuses the existing `cta-banner` fields). It is not wired into any page; the temporary preview on `/what-we-do/startups` was reviewed, approved and removed. Old `final-cta.tsx` / `FinalCtaBanner.tsx` stay until each page is revamped onto it.
@@ -147,7 +147,7 @@ Closing CTA: stacked below desktop (copy above actions), side-by-side from the d
 - **Settings dialog**: solid surface, 16% border, **no shadow** (per developer's reference); option text 15/15px; heading letter-spacing matched to the design (-0.03em); heading stays Outfit (the design's Calibri is a legacy leak). Added an optional `panelClassName` to the shared `Modal` (defaults unchanged).
 - **Save button**: matched to the design's legacy button (white 15px bold text, 14px 26px padding, 12px radius, legacy `#F59E0B→#E87722` gradient and glow) via two exact tokens (`--gradient-cookie-save`, `--shadow-cookie-save`). Known trade-off: white text on that orange has low contrast.
 - **Tokens added**: `--color-border-16`, `--text-15`, `--text-14-5-cookie`, `--gradient-text-70` (light + dark), `--gradient-cookie-save`, `--shadow-cookie-save`; all mapped in `@theme inline`.
-- **Verified** (Playwright vs the design repo, light theme): 1440, 1280, 768, 375 for the bar; 1440/1280/768 for the dialog; dark theme structure and weights (production's approved dark colors kept). **Not verified**: the Figma comparison (the Figma connection could not open the style-guide file).
+- **Verified** (Playwright vs the design repo, light theme): 1440, 1280, 768, 375 for the bar; 1440/1280/768 for the dialog; dark theme (production's dark primitives now equal the design's dark palette). **Not verified**: the Figma comparison (the Figma connection could not open the style-guide file).
 
 ## Status against this spec (2026-12-01)
 | Requirement | Status |
@@ -158,7 +158,7 @@ Closing CTA: stacked below desktop (copy above actions), side-by-side from the d
 | FR-004 buttons reuse `Button`; new text link | Done |
 | FR-005 motion reuses the existing reveal; reduced motion | Done (card reveal reused; glow is static) |
 | FR-006 not wired into pages; preview removed | Done — preview removed, component unreferenced |
-| FR-007/008 cookie bar and dialog match the design | Done in light theme at 1440/1280/768 (+375 for the bar); shadows removed per developer; dark theme: structure/weights match, production's dark colors kept |
+| FR-007/008 cookie bar and dialog match the design | Done in light theme at 1440/1280/768 (+375 for the bar); shadows removed per developer; dark theme: surfaces, text and borders match the design's dark palette (site-wide switch, 2026-12-01) |
 | FR-009 tokens mapped, no raw values in TSX | Done (one decorative glow literal and the exact Save-button values are flagged) |
 | FR-010 no CMS change | Confirmed — none needed |
 | SC-005/SC-006 Playwright side-by-side, lint, build | Playwright done as above; lint passes; typecheck clean; a full build ran before the final cookie edits (the repo's pre-commit hook runs it again) |
