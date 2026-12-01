@@ -210,6 +210,7 @@
   --color-border-25:      rgb(var(--tg-contrast-rgb) / 0.25);  /* v2 footer copyright divider (design: ink 25%) */
   --color-live-pill:      #1E7B34;                             /* v2 announcement-strip pill — same green in both themes */
   --color-border-orange-40: rgb(var(--tg-accent-solid-rgb) / 0.40); /* v2 hero badge + feature-card border (design: accent solid 40%; --color-border-orange is 38%) */
+  --color-border-orange-50: rgb(var(--tg-accent-solid-rgb) / 0.50); /* v2 stepper completed-step segment (design: accent solid 50%) */
   --color-error-warm:     #C2410C;                             /* v2 form error text + invalid border (design hardcodes #c2410c in both themes) */
   --color-border-16:      rgb(var(--tg-contrast-rgb) / 0.16);  /* v2 cookie bar top border (design: ink 16%) */
   --color-overlay-orange: rgb(var(--tg-accent-tint-rgb) / 0.16);  /* Ambient orb / bg glow */
@@ -366,6 +367,7 @@
   /* v2 collapses the body/display split into one family; both names retained per FR-022 */
   --font-body: var(--font-outfit, "Outfit"), "Segoe UI", system-ui, -apple-system, sans-serif; /* Figma TG/* text styles: Outfit everywhere */
   --font-display: var(--font-outfit, "Outfit"), "Segoe UI", system-ui, -apple-system, sans-serif; /* Figma TG/* text styles: Outfit everywhere */
+  --font-heading-calibri: "Calibri", "Carlito", "Segoe UI", system-ui, -apple-system, sans-serif; /* v2 design renders un-classed h3 (leader names, stepper step titles) in Calibri, not Outfit */
 
   /* Fluid type scale — uses clamp() for responsive sizing */
   /* v2 canonical hero cap 62px absorbs per-page deltas (Frameworks 64, About 60, Industries/Services/Careers/Case Studies/Blog 58) — consciously absorbed, not missed (FR-010, FR-032, FR-034) */
@@ -383,6 +385,9 @@
   --text-h2-fluid:     clamp(24px, 2.2vw + 16px, 52px);          /* v2 section H2 (design --t-h2) */
   --text-body-l-fluid: clamp(16px, 0.55vw + 12px, 22px);         /* v2 hero lede (design --t-body-l) */
   --text-body-fluid:   clamp(15px, 0.35vw + 13px, 19px);         /* v2 body copy (design --t-body) */
+  --text-h3-fluid:     clamp(20px, 1.4vw + 12px, 36px);          /* v2 stepper panel title (design --t-h3) */
+  --text-statement:    clamp(26px, 3.4vw + 15px, 64px);          /* v2 About statement heading (design .dai-statement) */
+  --text-metric-fluid: clamp(32px, 2.2vw + 14px, 44px);          /* v2 stats-band value (design .ind-metric) */
   --text-lg:    clamp(18px, 1.4vw, 20px); /* Figma TG/Body L 20/30 — lead / hero body */
   --text-lg-fixed: 20px; /* Figma TG/Body L — hero lead, fixed */
   --text-lg-sm: clamp(18px, 1.3vw, 18px);    /* About sub-section lead paragraph (Our Role/Final CTA) */
