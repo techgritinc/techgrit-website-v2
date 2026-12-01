@@ -23,31 +23,31 @@
    * ---------------------------------------------------------- */
   color-scheme: dark;
 
-  --tg-bg-page:         #010101;  /* bg/page */
-  --tg-bg-section-alt:  #070707;  /* bg/section-alt */
-  --tg-bg-surface:      #0A0A0A;  /* bg/surface */
-  --tg-bg-raised:       #121212;  /* bg/raised */
-  --tg-bg-nav-active:   #363636;  /* bg/nav-active */
-  --tg-text-primary:    #F8F9FA;  /* text/primary */
-  --tg-text-secondary:  #ADB5BD;  /* text/secondary */
-  --tg-text-tertiary:   #7D868F;  /* text/tertiary — 5.64:1 on bg/page (SG 19) */
+  --tg-bg-page:         #0B0B0C;  /* bg/page — v2 design dark (was #010101) */
+  --tg-bg-section-alt:  #101012;  /* bg/section-alt — v2 design dark (was #070707) */
+  --tg-bg-surface:      #131315;  /* bg/surface — v2 design dark (was #0A0A0A) */
+  --tg-bg-raised:       #17171A;  /* bg/raised — v2 design dark (was #121212) */
+  --tg-bg-nav-active:   #232327;  /* bg/nav-active — v2 design dark (was #363636) */
+  --tg-text-primary:    #F5F5F4;  /* text/primary — v2 design dark (was #F8F9FA) */
+  --tg-text-secondary:  #C6CACF;  /* text/secondary — v2 design dark (was #ADB5BD) */
+  --tg-text-tertiary:   #9AA0A8;  /* text/tertiary — v2 design dark (was #7D868F) */
   --tg-text-on-brand:   #0F0F0F;  /* text/on-brand — label on the Linear Primary fill */
-  --tg-text-accent:     #FF9A1F;  /* text/accent */
-  --tg-accent-solid:    #FF7B00;  /* accent/solid — borders, small accents */
+  --tg-text-accent:     #FFAA00;  /* text/accent — v2 design dark (was #FF9A1F) */
+  --tg-accent-solid:    #FFAA00;  /* accent/solid — borders, small accents — v2 design dark (was #FF7B00) */
   --tg-accent-tint:     #FF7B00;  /* accent/tint — fills and glows (same hue in both themes) */
   --tg-accent-hover:    #E66F00;  /* Derived hover step — Figma defines no hover swatch */
   --tg-amber:           #FFAA00;  /* Linear Primary start stop */
-  --tg-status-success:  #33C75A;  /* status/success */
+  --tg-status-success:  #3FBF63;  /* status/success — v2 design dark (was #33C75A) */
   --tg-status-error:    #FB7185;  /* Dark-surface error (Figma error red #b42318 is light-only, SG 04 note) */
-  --tg-border-strong:   #343A40;  /* border/strong */
+  --tg-border-strong:   #2E2E33;  /* border/strong — v2 design dark (was #343A40) */
 
-  --tg-page-rgb:         1 1 1;        /* bg/page-NN */
-  --tg-raised-rgb:       18 18 18;     /* bg/raised-NN */
+  --tg-page-rgb:         11 11 12;     /* bg/page-NN */
+  --tg-raised-rgb:       23 23 26;     /* bg/raised-NN */
   --tg-contrast-rgb:     255 255 255;  /* overlay/contrast-NN (white on dark, ink on light) */
-  --tg-accent-solid-rgb: 255 123 0;    /* accent/solid-NN */
+  --tg-accent-solid-rgb: 255 170 0;    /* accent/solid-NN */
   --tg-accent-tint-rgb:  255 123 0;    /* accent/tint-NN */
   --tg-amber-rgb:        255 170 0;
-  --tg-success-rgb:      51 199 90;    /* status/success-NN */
+  --tg-success-rgb:      63 191 99;    /* status/success-NN */
   /* Theme-independent channels. NOT redefined in the [data-theme="light"] block —
    * use them (via bg-pure-black/NN, text-pure-white, ...) for anything that sits on
    * a fixed surface: modal scrims, overlays on photos/video, toggle knobs. Tailwind's
@@ -201,7 +201,8 @@
   --color-ink-glass-40:   rgb(var(--tg-page-rgb) / 0.40);    /* Lifecycle diagram mobile-fallback node pill background (TMS-67). v2 black (name retained, value migrated) */
   --color-nav-hover:      rgb(var(--tg-contrast-rgb) / 0.07); /* Nav link hover background */
   --color-dd-bg:          rgb(var(--tg-page-rgb) / 0.97);    /* Dropdown menu bg. v2 black (name retained, value migrated) */
-  --color-mobile-menu-bg: rgb(var(--tg-page-rgb) / 0.97);    /* Mobile nav panel bg (darker than dd-bg). v2 black (name retained, value migrated) */
+  --color-menu-highlight: #A84B00;                /* v2 mobile-menu final row (Careers): the design hardcodes this brown in both themes, so it is not redefined in the light block */
+  --color-mobile-menu-bg: rgb(var(--tg-page-rgb) / 0.97);   /* Mobile nav panel bg (darker than dd-bg). v2 black (name retained, value migrated) */
   --color-header-scrolled-bg:rgb(var(--tg-page-rgb) / 0.88);   /* Homepage header once solid on scroll. v2 black (name retained, value migrated) */
   --color-border-header-scrolled: rgb(var(--tg-contrast-rgb) / 0.08); /* Homepage header border once scrolled */
   --color-nav-glass-scrolled: rgb(var(--tg-page-rgb) / 0.92);  /* v2 header bar once scrolled (design: white 92%) */

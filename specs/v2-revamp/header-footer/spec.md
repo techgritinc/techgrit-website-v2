@@ -39,7 +39,7 @@ CMS: Strapi single types **Header** and **Footer** (not Page entries), repo `tec
 - **Font**: chrome is Outfit in both repos; no font work.
 - **Icons**: chrome glyphs from `components/ui/icons.tsx` (added `BroadcastIcon`); CMS icons render white on the mega-menu gradient circle; no icon library added.
 - **Removed ≠ gone**: the live home hero's webinar pill moved into the site-wide strip in the design. The strip is ported. Removing the pill from the home hero is deferred to the home-page revamp (until then it shows twice on home).
-- **Dark theme**: production's approved dark values are kept; the design's home-dark values differ slightly (e.g. page `#0B0B0C` vs `#010101`). Light theme is matched exactly.
+- **Dark theme** (decision 2026-12-01, confirmed with the UX developer): the design repo's dark palette is the site-wide dark theme. The dark primitives in `tokens.css` were switched to the design values (page `#0B0B0C`, surface `#131315`, raised `#17171A`, section-alt `#101012`, nav-active `#232327`, text `#F5F5F4` / `#C6CACF` / `#9AA0A8`, accent `#FFAA00`, border-strong `#2E2E33`, success `#3FBF63`); light theme is unchanged. The style guide will be updated to match later. Earlier in this run production's `#010101` palette was kept and not raised as a decision — corrected.
 - **Header "Contact Us" plain link**: hidden in code (design does the same); the CMS still lists it. Preferred end state: delete the item in Strapi, then remove the filter.
 
 ## User Scenarios & Testing *(mandatory)*
@@ -143,6 +143,12 @@ New `tg`-prefixed keyframes: `tgnavin`, `tgannouncedrop`, `tgannouncepulse`. `--
 
 ### Responsive
 Desktop: full nav, round toggle + CTA, mega panels. Below the burger breakpoint: toggle + burger, light full-height menu. Mobile: footer top block stacks, link rows get touch height, strip text truncates. Literal edge: nav spacing at 1240px.
+
+### Added in the same PR: mobile/tablet accordion menu and the 404 page (2026-12-01)
+- **Mobile/tablet menu (below the burger breakpoint).** The flat list of every service becomes an accordion: each group (What We Do, How We Work, Industries, Insights, About) is a collapsed row with a chevron; one group open at a time; closing the menu collapses all. The menu is a full-height panel under the bar, the group list scrolls inside it, and the header CTA ("Talk to Us") is pinned at the bottom in thumb reach (safe-area aware). Plain links (Careers) stay as rows below the groups. Same CMS data, no schema change. File: `components/layout/HeaderClient.tsx`.
+- **404 page.** `app/not-found.tsx` rebuilt to the design's centered layout: large gradient "404", "We can't find that page." heading, 18px lede, "Back to home" (primary, arrow) and "Contact us" (ghost). Fully token-driven and theme-aware: the old page used a fixed white heading, which was unreadable in light theme. No new tokens (reuses the gradient-text, primary/secondary text and brand gradient tokens); no CMS.
+- **Follow-up fixes after review:** menu text (group items, plain links, Careers, CTA) is 16px as in the design (the app's default `text-base` is 18px, which made it larger); the theme-toggle moon/sun, the menu-close "X" and the CTA arrow now use the design's Phosphor glyph outlines (added to `components/ui/icons.tsx` as paths, no new dependency; Moon/Sun replaced, `CloseBoldIcon` and `ArrowRightRegularIcon` added). The Careers row is `#A84B00` in both themes exactly as the design hardcodes it (decided with the developer; new token `--color-menu-highlight`). Note: that brown is only about 3:1 on the dark panel.
+- *Verified (production, port 3001):* accordion toggles one group at a time at 375 and 768, rows 48px, CTA pinned at the panel bottom; 404 text sizes, weights, button padding/radius/gradient match the design source at 375, and dark theme at 1280 resolves to the design palette. *Not verified live against the design repo:* its dev server hot-reload-loops on unknown URLs (blank body), so the 404 was compared against the design's source values instead.
 
 ## Success Criteria
 - **SC-001**: No visible difference vs the design header/strip/footer at 375/768/1280/1440 in light theme. *Measured on `/what-we-do/startups`: header, mega panel, mobile menu rows and footer heights match; 1140px has no overflow.*
