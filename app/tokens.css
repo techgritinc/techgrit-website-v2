@@ -675,6 +675,7 @@
   --z-overlay:    5;
   --z-sticky:     10;
   --z-nav:        100;
+  --z-lightbox:   110;  /* Careers video lightbox: above the header + announcement strip, below the cookie banner (--z-dropdown) so the banner stays visible */
   --z-dropdown:   120;
   --z-modal:      200;
 

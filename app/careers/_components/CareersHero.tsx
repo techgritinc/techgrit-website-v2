@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import MediaSlot from "@/components/ui/MediaSlot";
 import AutoplayVideo from "@/components/ui/AutoplayVideo";
 import YouTubePreview from "@/components/ui/YouTubePreview";
@@ -120,7 +121,9 @@ function HeroCollage({ images }: { images: CollageImage[] }) {
         })}
       </div>
 
-      {previewImage && (
+      {/* Portaled to <body>: inside the hero panel (its own stacking layer) the lightbox would sit under the fixed header and announcement strip. */}
+      {previewImage &&
+        createPortal(
         <div
           onClick={closePreview}
           role="dialog"
@@ -128,7 +131,7 @@ function HeroCollage({ images }: { images: CollageImage[] }) {
           aria-label={`${previewImage.alt || "Video"} preview`}
           // Backdrop is dark in both themes (--color-modal-backdrop), so pin the dark theme for the close button.
           data-theme="dark"
-          className="fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-modal-backdrop p-6 backdrop-blur-md"
+          className="fixed inset-0 z-[var(--z-lightbox)] flex items-center justify-center bg-modal-backdrop p-6 backdrop-blur-md"
         >
           <div onClick={(event) => event.stopPropagation()} className="relative w-full max-w-[900px]">
             <button
@@ -155,7 +158,8 @@ function HeroCollage({ images }: { images: CollageImage[] }) {
               <div ref={setModalVideoContainer} className="relative aspect-video overflow-hidden rounded-xl bg-ink" />
             )}
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

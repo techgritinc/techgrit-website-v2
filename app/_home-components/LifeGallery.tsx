@@ -121,17 +121,12 @@ function GalleryTile({
               portalTarget={previewPortalTarget}
             />
           )}
-          {/* The v2 bento shows plain looping video (no dim overlay / play badge); the tile still opens the lightbox on click. */}
-          {!bento && (
-            <>
-              <div aria-hidden="true" className={`absolute inset-0 bg-black/15 transition-all duration-200 hover:bg-black/30 ${hideOnHover}`} />
-              <div aria-hidden="true" className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300 ${hideOnHover}`}>
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[rgba(255,255,255,0.95)] shadow-[0_10px_24px_rgba(0,0,0,0.4)]">
-                  <PlayIcon className="text-orange" width={18} height={18} />
-                </div>
-              </div>
-            </>
-          )}
+          <div aria-hidden="true" className={`absolute inset-0 bg-black/15 transition-all duration-200 hover:bg-black/30 ${hideOnHover}`} />
+          <div aria-hidden="true" className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300 ${hideOnHover}`}>
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[rgba(255,255,255,0.95)] shadow-[0_10px_24px_rgba(0,0,0,0.4)]">
+              <PlayIcon className="text-orange" width={18} height={18} />
+            </div>
+          </div>
         </>
       ) : (
         <MediaSlot
@@ -151,7 +146,10 @@ function PreviewLightbox({
   item: previewItem,
   onClose,
   setContainer,
+  aboveCookie = false,
 }: {
+  /** Keep the cookie banner visible above the lightbox (Careers). Default keeps the modal layer. */
+  aboveCookie?: boolean;
   item: LifeGalleryImage;
   onClose: () => void;
   setContainer: (node: HTMLDivElement | null) => void;
@@ -166,7 +164,7 @@ function PreviewLightbox({
       // Backdrop is dark in both themes (--color-modal-backdrop), so pin the dark theme
       // for the close button inside it.
       data-theme="dark"
-      className="fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-modal-backdrop p-6 backdrop-blur-md"
+      className={`fixed inset-0 ${aboveCookie ? "z-[var(--z-lightbox)]" : "z-[var(--z-modal)]"} flex items-center justify-center bg-modal-backdrop p-6 backdrop-blur-md`}
     >
       <div onClick={(event) => event.stopPropagation()} className="relative w-full max-w-[900px]">
         <button
@@ -267,7 +265,7 @@ export default function LifeGallery({
             );
           })}
         </div>
-        {previewItem && <PreviewLightbox item={previewItem} onClose={closePreview} setContainer={setModalVideoContainer} />}
+        {previewItem && <PreviewLightbox item={previewItem} onClose={closePreview} setContainer={setModalVideoContainer} aboveCookie />}
       </section>
     );
   }
