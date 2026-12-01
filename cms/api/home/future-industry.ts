@@ -13,6 +13,7 @@ export type StrapiIndustry = {
 export type StrapiFutureIndustrySection = {
   id: number;
   title: string;
+  tagline?: string | null;
   subtitle: string;
   exploreIndustryLabel: string;
   exploreIndustryLink: string;
@@ -23,6 +24,7 @@ export type StrapiFutureIndustrySection = {
 export type IndustryCard = { id: string; slug: string; title: string; description: string; href: string | null; icon: HomeIcon | null };
 
 export type FutureIndustryData = {
+  tagline: string;
   title: string;
   subtitle: string;
   exploreLabel: string;
@@ -45,6 +47,7 @@ export function toFutureIndustry(section: StrapiFutureIndustrySection): FutureIn
   }));
 
   return {
+    tagline: section.tagline?.trim() ?? "",
     title: section.title,
     subtitle: section.subtitle,
     exploreLabel: section.exploreIndustryLabel,

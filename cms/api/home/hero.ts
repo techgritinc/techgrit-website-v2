@@ -13,8 +13,25 @@ export type StrapiHeroSection = {
   secondaryBtnLink: string;
   highlightTitle: string;
   backgroundImage?: StrapiMedia[] | null;
+  // Hero Visual group (page-reusable-sections.hero-visuals): one file per device size and theme. Typed as
+  // single-or-list so the site keeps working while the field's repeatable flag is being settled in Strapi.
+  visual?: StrapiHeroVisual | StrapiHeroVisual[] | null;
   __component: "page-reusable-sections.hero";
 };
+
+export type StrapiHeroVisual = {
+  mobileLight?: StrapiMedia | null;
+  mobileDark?: StrapiMedia | null;
+  tabletLight?: StrapiMedia | null;
+  tabletDark?: StrapiMedia | null;
+  desktopLight?: StrapiMedia | null;
+  desktopDark?: StrapiMedia | null;
+};
+
+/** One file per theme for a device size. */
+export type HeroVisualSource = { light: string; dark: string };
+/** Hero animated visual, one source per device size (phone / tablet / desktop card widths). */
+export type HeroVisualSources = { mobile: HeroVisualSource; tablet: HeroVisualSource; desktop: HeroVisualSource };
 
 // Bundled with the site, so the hero still has a background when the CMS hero has no
 // video in `backgroundImage`.
@@ -39,6 +56,8 @@ export type HeroData = {
   primaryBtn: { label: string; href: string };
   secondaryBtn: { label: string; href: string };
   background: { videoSrc: string; posterSrc?: string };
+  /** Null when the CMS has no Hero Visual files. */
+  visual: HeroVisualSources | null;
   stats: HeroStat[];
 };
 
@@ -79,6 +98,29 @@ function toHeroBackground(media: StrapiMedia[] | null | undefined): HeroData["ba
   };
 }
 
+// A theme with no file falls back to the same size's other theme; a size with no files falls back to the
+// nearest size that has one (desktop <-> tablet <-> mobile). Null when the group is empty.
+function toHeroVisual(raw: StrapiHeroSection["visual"]): HeroVisualSources | null {
+  const group = Array.isArray(raw) ? raw[0] : raw;
+  if (!group) return null;
+  const url = (m: StrapiMedia | null | undefined) => (m?.url ? resolveMediaUrl(m.url) : null);
+  const pair = (light: StrapiMedia | null | undefined, dark: StrapiMedia | null | undefined): HeroVisualSource | null => {
+    const l = url(light);
+    const d = url(dark);
+    return l || d ? { light: (l ?? d)!, dark: (d ?? l)! } : null;
+  };
+  const mobile = pair(group.mobileLight, group.mobileDark);
+  const tablet = pair(group.tabletLight, group.tabletDark);
+  const desktop = pair(group.desktopLight, group.desktopDark);
+  const any = desktop ?? tablet ?? mobile;
+  if (!any) return null;
+  return {
+    mobile: mobile ?? tablet ?? any,
+    tablet: tablet ?? desktop ?? any,
+    desktop: desktop ?? tablet ?? any,
+  };
+}
+
 export function toHero(section: StrapiHeroSection, badgeStat: StrapiStatistic | undefined): HeroData {
   return {
     badge: badgeStat ? { label: badgeStat.title, text: badgeStat.subtitle ?? "", href: badgeStat.ctaLink ?? "" } : undefined,
@@ -88,6 +130,7 @@ export function toHero(section: StrapiHeroSection, badgeStat: StrapiStatistic | 
     primaryBtn: { label: section.primaryBtnLabel, href: section.primaryBtnLink },
     secondaryBtn: { label: section.secondaryBtnLabel, href: section.secondaryBtnLink },
     background: toHeroBackground(section.backgroundImage),
+    visual: toHeroVisual(section.visual),
     stats: [],
   };
 }

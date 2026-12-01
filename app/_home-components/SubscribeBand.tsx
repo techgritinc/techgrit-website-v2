@@ -2,121 +2,116 @@
 
 import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
-import Button from "@/components/ui/Button";
-import FormField from "@/components/ui/FormField";
+import { ArrowRightIcon, CheckCircleIcon, MailIcon } from "@/components/ui/icons";
 import type { NewsletterData } from "@/cms/api/home/newsletter";
 import { submitFormSubmission } from "@/cms/api/form-submissions";
-import { validateName, validateEmail } from "@/lib/validations";
+import { validateEmail, validateName } from "@/lib/validations";
+import Button from "@/components/ui/Button";
+import { HomeEyebrow, tgDelay } from "./home-ui";
 
-type Status = "idle" | "success";
-
-
-const ERROR_BANNER_CLASSES =
-  "mt-2 w-full text-white bg-overlay-orange border border-orange rounded-[8px] px-[12px] py-2.5 text-[14px] leading-[normal] font-semibold";
-
+// S9 · Webinars + newsletter (design: app/_home-light/Newsletter.tsx). Copy on the left, sign-up card
+// on the right. Field focus = 1.5px orange border + soft ring. Submission unchanged (category "webinar").
 export default function SubscribeBand({ data }: { data: NewsletterData }) {
-  const [namePlaceholder, emailPlaceholder] = data.fields.map((field) => field.placeholder);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<Status>("idle");
   const [nameError, setNameError] = useState<string | null>(null);
   const [emailError, setEmailError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  // A leading count ("15+ webinars…") renders in the gradient.
+  const lead = data.sectionTitle.match(/^(\d+\+?)\s+(.*)$/);
+  const [nameLabel, emailLabel] = data.fields.map((f) => f.placeholder);
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
     setNameError(null);
     setEmailError(null);
-
-    const nameResult = validateName("Name").safeParse(name);
-    if (!nameResult.success) {
-      setNameError(nameResult.error.issues[0].message);
-      return;
-    }
-    const emailResult = validateEmail.safeParse(email);
-    if (!emailResult.success) {
-      setEmailError(emailResult.error.issues[0].message);
-      return;
-    }
-
-    setIsSubmitting(true);
-    const result = await submitFormSubmission({
-      name: nameResult.data,
-      email: emailResult.data,
-      category: "webinar",
-    });
-    setIsSubmitting(false);
-
-    if (!result.ok) {
-
-      setEmailError("Please try again.");
-      return;
-    }
-
-    setStatus("success");
+    const n = validateName("Name").safeParse(name);
+    if (!n.success) return setNameError(n.error.issues[0].message);
+    const m = validateEmail.safeParse(email);
+    if (!m.success) return setEmailError(m.error.issues[0].message);
+    setBusy(true);
+    const res = await submitFormSubmission({ name: n.data, email: m.data, category: "webinar" });
+    setBusy(false);
+    if (!res.ok) return setEmailError("Please try again.");
+    setDone(true);
   }
 
   return (
-    <section id="webinars" className="relative z-overlay scroll-mt-[90px]">
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) py-20 max-tg-sm:py-10">
-        <div className="mb-8">
-          <h2 className="max-w-140 text-[40px] max-tg-sm:text-[32px] leading-[46.64px] max-tg-sm:leading-[1.2]">{data.sectionTitle}</h2>
-          <p className="mt-4 max-w-[540px] whitespace-pre-line text-[16px] leading-[27.2px] text-muted">
-            {data.sectionSubtitle}
-          </p>
-        </div>
+    <section id="webinars" className="flex scroll-mt-[90px] flex-col gap-7 px-(--container-padding) py-10 sm:py-12 lg:flex-row lg:items-center lg:gap-20 lg:py-[120px]">
+      <div className="flex w-full min-w-0 flex-col items-start gap-5 lg:flex-1 lg:gap-6">
+        {data.tagline && <HomeEyebrow>{data.tagline}</HomeEyebrow>}
+        <h2 data-tg="rise" style={tgDelay(80)} className="tg-h2">
+          {lead ? (
+            <>
+              <span className="tg-grad-text">{lead[1]}</span> {lead[2]}
+            </>
+          ) : (
+            data.sectionTitle
+          )}
+        </h2>
+        <p data-tg="rise" style={tgDelay(160)} className="tg-body text-secondary">
+          {data.sectionSubtitle}
+        </p>
+      </div>
 
-        <div className="glass-card px-11 py-[40px]">
-          <div className="grid grid-cols-[0.8fr_1.4fr] items-center gap-10 max-tg-md:grid-cols-1 max-tg-md:gap-11">
-            <div>
-              <h3 className="text-[length:var(--text-blog-newsletter-heading)] leading-[var(--lh-newsletter-heading)]">
-                {data.title}
-              </h3>
-              <p className="mt-2 text-[16px] [line-height:var(--lh-relaxed)] text-text-70">{data.subtitle}</p>
-            </div>
-
-            {status === "success" ? (
-              <div className="w-full tg-sm:w-auto tg-sm:min-w-[300px] rounded-card border border-teal bg-[rgba(15,118,110,0.18)] px-[32px] py-5 text-center">
-                <div className="text-2xl text-green">&#10003;</div>
-                <div className="mt-1 text-[16px] leading-[normal] font-bold text-primary">Thanks for submitting!</div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate className="flex flex-col tg-sm:flex-row tg-sm:items-start gap-3 w-full">
-                <FormField
-                  label={namePlaceholder ?? "Name"}
-                  name="name"
-                  type="text"
-                  placeholder={namePlaceholder ?? "Name"}
-                  value={name}
-                  onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
-                  error={nameError}
-                  errorClassName={ERROR_BANNER_CLASSES}
-                  containerClassName="flex-1 tg-sm:flex-[1_1_0px] min-w-0 w-full"
-                  inputClassName="!px-[16px] !py-[16px] !min-h-[52px]"
-                />
-                <FormField
-                  label={emailPlaceholder ?? "Business Email"}
-                  name="email"
-                  type="email"
-                  placeholder={emailPlaceholder ?? "Business Email"}
-                  value={email}
-                  onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
-                  error={emailError}
-                  errorClassName={ERROR_BANNER_CLASSES}
-                  containerClassName="flex-1 tg-sm:flex-[2_1_0px] min-w-0 w-full"
-                  inputClassName="!px-[16px] !py-[16px] !min-h-[52px]"
-                />
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="shrink-0 w-full tg-sm:w-auto !px-[24px] !py-[16px] !min-h-[52px] !gap-[8px] !rounded-[10px] !shadow-nav-btn"
-                >
-                  {data.ctaLabel} <span aria-hidden="true" className="inline-block leading-none">&#8594;</span>
-                </Button>
-              </form>
-            )}
+      <div
+        data-tg="settle"
+        className="tg-news-card flex w-full shrink-0 flex-col items-start gap-5 rounded-[24px] border border-border-14 bg-raised p-6 sm:rounded-28 sm:p-10 lg:w-[560px]"
+      >
+        <MailIcon width={32} height={32} strokeWidth={1.6} stroke="url(#tg-grad-deep)" />
+        <h3 className="tg-h3">{data.title}</h3>
+        {data.subtitle && <p className="tg-body-s text-secondary">{data.subtitle}</p>}
+        {done ? (
+          <div role="status" className="flex w-full items-center gap-3 rounded-xl border border-overlay-orange-35 bg-overlay-orange-08 px-5 py-4">
+            <CheckCircleIcon width={24} height={24} stroke="url(#tg-grad-deep)" />
+            <span className="tg-h5">Thanks for submitting!</span>
           </div>
-        </div>
+        ) : (
+          <form onSubmit={onSubmit} noValidate className="flex w-full flex-col gap-5">
+            <label className="flex flex-col gap-2">
+              <span className="tg-caption text-secondary">{nameLabel}</span>
+              <input
+                className="tg-input"
+                name="name"
+                type="text"
+                autoComplete="name"
+                placeholder={nameLabel}
+                value={name}
+                aria-invalid={!!nameError}
+                onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
+              />
+              {nameError && (
+                <span role="alert" className="tg-caption text-error-input">
+                  {nameError}
+                </span>
+              )}
+            </label>
+            <label className="flex flex-col gap-2">
+              <span className="tg-caption text-secondary">{emailLabel}</span>
+              <input
+                className="tg-input"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder={emailLabel}
+                value={email}
+                aria-invalid={!!emailError}
+                onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
+              />
+              {emailError && (
+                <span role="alert" className="tg-caption text-error-input">
+                  {emailError}
+                </span>
+              )}
+            </label>
+            <Button type="submit" disabled={busy} size="md" className="w-full !bg-brand-70 !leading-6 disabled:!opacity-60">
+              {data.ctaLabel}
+              <ArrowRightIcon width={16} height={16} strokeWidth={1.8} />
+            </Button>
+          </form>
+        )}
       </div>
     </section>
   );

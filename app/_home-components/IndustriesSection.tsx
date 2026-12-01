@@ -1,64 +1,62 @@
-import { Fragment } from "react";
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
-import { GlassCard, GlassCardDescription, GlassCardIcon, GlassCardTitle } from "@/components/ui/GlassCard";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/icons";
 import type { FutureIndustryData } from "@/cms/api/home/future-industry";
+import { HomeEyebrow, HomeGradLink, tgDelay } from "./home-ui";
 
-const ICON_BG: Record<string, string> = {
-  fintech: "bg-avatar-violet",
-  healthcare: "bg-avatar-green",
-  construction: "bg-avatar-blue",
-};
-
-const HOVER_GLOW: Record<string, string> = {
-  fintech: "hover:shadow-industry-glow-violet",
-  healthcare: "hover:shadow-industry-glow-green",
-  construction: "hover:shadow-industry-glow-blue",
-};
-
+// S6 · Industries (design: app/_home-light/Industries.tsx). The header pins beside the rows on desktop;
+// hovering a row adds the orange wash, turns the title gradient and fills the arrow circle.
 export default function IndustriesSection({ data }: { data: FutureIndustryData }) {
-  const { title, subtitle, industries } = data;
+  const [active, setActive] = useState(0);
+  const rows = data.industries.map((i) => ({ id: i.id, title: i.title, description: i.description, href: i.href || `/industries/${i.slug}`, icon: i.icon }));
+  if (!rows.length) return null;
 
   return (
-    <section id="industries" className="scroll-mt-(--nav-height)">
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) py-20 max-tg-sm:py-10">
-        <div className="flex flex-wrap items-end justify-between gap-7.5">
-          <div>
-            <h2 className="max-w-140 text-[40px] max-tg-sm:text-[32px] leading-[46.64px] max-tg-sm:leading-[1.2]">{title}</h2>
-            <p className="mt-4 max-w-[540px] text-[16px] leading-[27.2px] text-muted">{subtitle}</p>
-          </div>
-        </div>
+    <section
+      id="industries"
+      className="flex flex-col gap-7 border-y border-border-subtle bg-section-alt px-(--container-padding) py-10 sm:py-12 lg:flex-row lg:items-start lg:gap-20 lg:py-[120px]"
+    >
+      <div className="flex w-full flex-col items-start gap-4 lg:sticky lg:top-[120px] lg:w-[420px] lg:shrink-0 lg:gap-5">
+        {data.tagline && <HomeEyebrow>{data.tagline}</HomeEyebrow>}
+        <h2 data-tg="rise" style={tgDelay(80)} className="tg-h2">
+          {data.title}
+        </h2>
+        {data.subtitle && (
+          <p data-tg="rise" style={tgDelay(160)} className="tg-body text-secondary">
+            {data.subtitle}
+          </p>
+        )}
+        {/* Label/link from the CMS (empty in Strapi today, so only the arrow shows, as in the design). */}
+        <HomeGradLink href={data.exploreLink || "/industries"} label={data.exploreLabel ?? ""} style={tgDelay(240)} />
+      </div>
 
-        <div className="mt-12 grid grid-cols-4 gap-6 max-tg-sm:grid-cols-1 tg-sm:max-tg-lg:grid-cols-2">
-          {industries.map((industry, index) => {
-            const isOrphan = index === industries.length - 1 && industries.length % 2 !== 0;
-            const tabletCenterClass = isOrphan
-              ? "tg-sm:max-tg-lg:col-span-2 tg-sm:max-tg-lg:justify-self-center tg-sm:max-tg-lg:w-[calc(50%-12px)]"
-              : "";
-            const card = (
-              <GlassCard
-                variant="industry"
-                hoverBorderColor=""
-                className={HOVER_GLOW[industry.slug] ?? "hover:shadow-industry-glow-violet"}
-              >
-                <GlassCardIcon variant="industry" wrapperClassName={ICON_BG[industry.slug] ?? "bg-avatar-violet"}>
-                  {industry.icon && <Image className="tg-icon" src={industry.icon.url} alt={industry.icon.alt} width={24} height={24} />}
-                </GlassCardIcon>
-                <GlassCardTitle variant="industry">{industry.title}</GlassCardTitle>
-                <GlassCardDescription variant="industry">{industry.description}</GlassCardDescription>
-              </GlassCard>
-            );
-
-            return industry.href ? (
-              <a key={industry.id} href={industry.href} className={tabletCenterClass}>
-                {card}
-              </a>
-            ) : (
-              <Fragment key={industry.id}>
-                {tabletCenterClass ? <div className={tabletCenterClass}>{card}</div> : card}
-              </Fragment>
-            );
-          })}
-        </div>
+      <div className="min-w-0 flex-1 border-t border-border-14" onMouseLeave={() => setActive(0)}>
+        {rows.map((r, i) => {
+          const on = active === i;
+          return (
+            <a
+              key={r.id}
+              href={r.href}
+              data-tg="rise"
+              data-active={on}
+              onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
+              style={tgDelay(i * 80)}
+              className="tg-row flex items-start gap-4 border-b border-border-14 py-6 sm:items-center sm:gap-8 sm:py-8"
+            >
+              {r.icon && <Image className="tg-cms-icon mt-1 shrink-0 sm:mt-0" src={r.icon.url} alt={r.icon.alt} width={28} height={28} />}
+              <span className="flex min-w-0 flex-1 flex-col gap-2">
+                <span className={`tg-h4 ${on ? "tg-grad-text" : ""}`}>{r.title}</span>
+                <span className="tg-body-s max-w-[560px] text-secondary">{r.description}</span>
+              </span>
+              <span className="tg-row-arrow hidden size-12 shrink-0 items-center justify-center rounded-full border border-border-ghost sm:flex">
+                {on ? <ArrowRightIcon width={24} height={24} strokeWidth={1.6} /> : <ArrowUpRightIcon width={24} height={24} strokeWidth={1.6} />}
+              </span>
+            </a>
+          );
+        })}
       </div>
     </section>
   );

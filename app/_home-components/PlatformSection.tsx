@@ -1,98 +1,137 @@
-import Image from "next/image";
-import MediaSlot from "@/components/ui/MediaSlot";
-import type { DeliveryEngineData } from "@/cms/api/home/delivery-engine";
+"use client";
 
-const METRIC_COLORS = ["text-amber-light", "text-blue-light", "text-teal-light"];
+import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
+import Image from "next/image";
+import type { DeliveryEngineData } from "@/cms/api/home/delivery-engine";
+import { HomeEyebrow, tgDelay } from "./home-ui";
+
+// S3 · Meet OrbitAI (design: app/_home-light/OrbitAI.tsx). Left: copy + orbit visual. Right: the CMS
+// framework rows. Hovering a row tints it and lifts the matching orbit node; rings rotate slowly.
+// The orbit is a fixed 448px drawing scaled down to fit narrow screens.
+const SLOTS: [number, number][] = [[79.84, 95.29], [314.12, 156.35], [31.48, 254.85], [181.88, 284.58], [133.6, 413.6]];
+const ORBITS = [
+  { r: 208, ringClass: "border border-dashed border-border-ghost", dur: "70s", dir: "normal" },
+  { r: 144, ringClass: "border border-overlay-orange-25", dur: "46s", dir: "reverse" },
+  { r: 76.8, ringClass: "border border-border", dur: "30s", dir: "normal" },
+] as const;
+const ringOf = (x: number, y: number) => {
+  const d = Math.hypot(x - 224, y - 224);
+  let best = 0;
+  ORBITS.forEach((o, k) => {
+    if (Math.abs(o.r - d) < Math.abs(ORBITS[best].r - d)) best = k;
+  });
+  return best;
+};
+// Evenly place N nodes on the middle ring for non-default counts.
+const ringPos = (i: number, n: number): [number, number] => {
+  const a = (-135 + (360 / n) * i) * (Math.PI / 180);
+  return [224 + 150 * Math.cos(a) - 60, 224 + 150 * Math.sin(a) - 16];
+};
+const PARTICLES: [number, number, number][] = [
+  [85.48, 171.55, 6.4], [331.91, 129.04, 4.8], [183.2, 288.11, 4.8], [401.73, 325.6, 4.8], [149.66, 25.34, 6.4],
+];
+const orbitVars = (dur: string, dir: string) =>
+  ({ "--orb-d": dur, "--orb-dir": dir, "--orb-inv": dir === "normal" ? "reverse" : "normal" }) as CSSProperties;
 
 export default function PlatformSection({ data }: { data: DeliveryEngineData }) {
-  const { badgeLabel, title, subtitle, capabilities, image, dashboard } = data;
-  const hasDashboard = dashboard.metrics.length > 0 || dashboard.pipeline.length > 0;
+  const [active, setActive] = useState(0);
+  const holder = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const el = holder.current;
+    if (!el) return;
+    const fit = () => setScale(Math.min(1, el.clientWidth / 448));
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const rows = data.capabilities.map((c, i, all) => ({
+    n: String(i + 1).padStart(2, "0"),
+    title: c.title,
+    desc: c.description,
+    icon: c.icon,
+    pos: (all.length === SLOTS.length ? SLOTS[i] : ringPos(i, all.length)) as [number, number],
+  }));
+  if (!rows.length) return null;
 
   return (
-    <section id="platform" className="scroll-mt-(--nav-height)">
-      <div className="mx-auto grid max-w-(--container-max) grid-cols-[1fr_1.05fr] items-center gap-tg-20 px-(--container-padding) py-[96px] max-tg-md:py-[80px] max-tg-sm:py-10 max-tg-md:grid-cols-1 max-tg-md:gap-tg-17">
-        <div>
-          <div className="text-[14px] font-bold tracking-widest text-orange uppercase leading-[normal]">{badgeLabel}</div>
-          <h2 className="mt-3 text-[48px] max-tg-sm:text-[32px] font-bold tracking-[var(--ls-snug)] text-white leading-[1.04]">{title}</h2>
-          <p className="mt-5 max-w-110 text-[18px] leading-[1.65] text-muted">{subtitle}</p>
+    <section id="platform" className="flex flex-col gap-7 px-(--container-padding) py-10 sm:py-12 lg:flex-row lg:items-center lg:gap-20 lg:py-[120px]">
+      <div className="flex w-full min-w-0 flex-col items-start gap-5 lg:w-[560px] lg:shrink-0 lg:gap-6">
+        {data.badgeLabel && <HomeEyebrow>{data.badgeLabel}</HomeEyebrow>}
+        <h2 data-tg="rise" style={tgDelay(80)} className="tg-h2">
+          {data.title}
+        </h2>
+        <p data-tg="rise" style={tgDelay(160)} className="tg-body-l text-secondary">
+          {data.subtitle}
+        </p>
 
-          <div className="mt-8.5 flex flex-col gap-5.5">
-            {capabilities.map((capability) => (
-              <div key={capability.title} className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[var(--color-overlay-orange-14)] text-orange">
-                  {capability.icon && (
-                    <Image className="tg-icon" src={capability.icon.url} alt={capability.icon.alt} width={20} height={20} />
-                  )}
+        <div ref={holder} data-tg="settle" className="mt-2 flex w-full justify-center lg:justify-start" aria-hidden="true">
+          <div style={{ width: 448 * scale, height: 448 * scale }} className="shrink-0">
+            <div className="tg-orbit relative size-[448px] origin-top-left" style={{ transform: `scale(${scale})` }}>
+              <div className="tg-orbit-glow absolute left-[104px] top-[104px] size-[240px] rounded-full" />
+              {ORBITS.map((o, k) => (
+                <div key={k} className="tg-orbit-layer absolute inset-0" style={orbitVars(o.dur, o.dir)}>
+                  <div
+                    className={`absolute rounded-full ${o.ringClass}`}
+                    style={{ left: 224 - o.r, top: 224 - o.r, width: o.r * 2, height: o.r * 2 }}
+                  />
+                  {PARTICLES.filter(([x, y, s]) => ringOf(x + s / 2, y + s / 2) === k).map(([x, y, s], i) => (
+                    <span key={i} className="absolute rounded-full bg-orange" style={{ left: x, top: y, width: s, height: s }} />
+                  ))}
                 </div>
-                <div>
-                  <h3 className="text-[16px] tracking-normal leading-[normal] text-white">{capability.title}</h3>
-                  <p className="mt-1.25 text-[14px] leading-[1.5] text-faint">{capability.description}</p>
-                </div>
+              ))}
+              <div className="tg-orbit-core absolute left-[176px] top-[176px] flex size-24 items-center justify-center rounded-full bg-brand-83 text-sm font-semibold text-on-brand">
+                OrbitAI
               </div>
-            ))}
+              {/* Nodes ride one shared layer so labels never collide; each counter-rotates to stay upright. */}
+              <div className="tg-orbit-layer absolute inset-0" style={orbitVars("60s", "normal")}>
+                {rows.map((f, i) => (
+                  <div key={f.title + i} className="tg-orbit-anchor absolute" style={{ left: f.pos[0], top: f.pos[1] }}>
+                    <div
+                      data-active={active === i}
+                      className={`tg-orbit-node flex items-center gap-2 rounded-full border bg-raised py-2 pl-[9.6px] pr-[12.8px] ${
+                        i === rows.length - 1 ? "border-overlay-orange-40" : "border-overlay-orange-80"
+                      }`}
+                    >
+                      <span className="flex size-[19.2px] items-center justify-center rounded-full bg-brand-83 text-[11.2px] leading-4 text-on-brand">
+                        {i + 1}
+                      </span>
+                      <span className="hidden whitespace-nowrap text-[11.2px] font-medium leading-4 tracking-[0.4px] text-primary sm:inline">
+                        {f.title}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
+      </div>
 
-        <div className="relative">
+      <div className="min-w-0 flex-1 border-t border-border-14">
+        {rows.map((f, i) => (
           <div
-            aria-hidden="true"
-            className="absolute -inset-y-[6%] -inset-x-[4%] z-0 bg-[radial-gradient(circle_at_62%_40%,rgb(var(--tg-accent-tint-rgb)/0.22),transparent_64%)] blur-[34px]"
-          />
-          {hasDashboard ? (
-            <div className="relative z-1 overflow-hidden rounded-xl border border-border bg-console-bg shadow-[var(--shadow-console-card)] backdrop-blur-lg">
-              <div className="flex items-center gap-tg-2 border-b border-border-8 bg-glass-faint px-tg-7 py-tg-5">
-                <span className="h-tg-3a w-tg-3a rounded-full bg-mac-red" />
-                <span className="h-tg-3a w-tg-3a rounded-full bg-mac-yellow" />
-                <span className="h-tg-3a w-tg-3a rounded-full bg-mac-green" />
-                <span className="ml-2 text-2xs font-semibold text-text-60 leading-[normal]">{dashboard.title}</span>
-                <span className="ml-auto inline-flex items-center gap-tg-1a rounded-full border border-green/35 bg-green/12 px-tg-3 py-tg-1 text-3xs font-bold tracking-08 text-green leading-[normal]">
-                  <span
-                    className="h-tg-1a w-tg-1a animate-[tgblink_1.6s_ease-in-out_infinite] rounded-full bg-green motion-reduce:animate-none"
-                    aria-hidden="true"
-                  />
-                  {dashboard.badgeLabel}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-[repeat(3,1fr)] gap-tg-4 p-tg-8 max-tg-sm:p-tg-5">
-                {dashboard.metrics.map((stat, index) => (
-                  <div key={stat.id} className="rounded-card border border-border-8 bg-glass-4 p-tg-5">
-                    <div className={`font-display text-stat font-bold leading-[normal] ${METRIC_COLORS[index % METRIC_COLORS.length]}`}>{stat.value}</div>
-                    <div className="text-3xs font-bold tracking-08 text-dim uppercase leading-[normal] mt-1">{stat.label}</div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="px-tg-8 pb-tg-1a">
-                <div className="mb-tg-4 text-3xs font-bold tracking-label text-text-40 uppercase leading-[normal]">Agent Pipeline</div>
-                {dashboard.pipeline.map((agent, index) => (
-                  <div key={agent.id} className={`${index === dashboard.pipeline.length - 1 ? 'mb-0.5' : 'mb-2'} flex items-center gap-tg-4`}>
-                    <span className="h-tg-2 w-tg-2 shrink-0 rounded-full" style={{ background: agent.color }} />
-                    <span className="w-tg-82 leading-[normal] shrink-0 text-2xs font-semibold text-nav-sub">{agent.label}</span>
-                    <div className="relative h-tg-1a flex-1 overflow-hidden rounded-full bg-glass-8">
-                      <div className="h-full rounded-full" style={{ width: `${agent.percent}%`, background: agent.color }} />
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-y-0 left-0 w-[30%] animate-[tgshimmer_2.4s_linear_infinite] bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent)] motion-reduce:animate-none"
-                        style={{ animationDelay: agent.delay }}
-                      />
-                    </div>
-                    <span className="w-tg-13 shrink-0 text-right text-xs-alt font-bold text-text-55">{agent.percent}%</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-tg-2 flex items-center justify-between border-t border-border-8 px-tg-8 py-tg-4a max-tg-sm:px-tg-3 max-tg-sm:py-tg-3">
-                <span className="text-12 leading-[normal] text-dim max-tg-sm:text-[14px] max-tg-sm:tracking-tight">{dashboard.footerText}</span>
-                <span className="text-12 leading-[normal] font-bold text-green max-tg-sm:text-[14px]">{dashboard.deadline}</span>
-              </div>
-            </div>
-          ) : (
-            <div className="relative z-1 aspect-[4/3] overflow-hidden rounded-xl border border-border shadow-[var(--shadow-console-card)] backdrop-blur-lg">
-              <MediaSlot src={image?.url} alt={image?.alt ?? title} fill sizes="(max-width: 960px) 100vw, 50vw" />
-            </div>
-          )}
-        </div>
+            key={f.n}
+            data-tg="rise"
+            data-active={active === i}
+            onMouseEnter={() => setActive(i)}
+            style={tgDelay(i * 80)}
+            className="tg-fw flex items-start gap-3 border-b border-border-14 py-5 sm:items-center sm:gap-6 sm:py-7"
+          >
+            <span className={`hidden text-xs font-medium leading-5 tracking-[0.5px] sm:inline ${active === i ? "tg-grad-text" : "text-muted"}`}>
+              {f.n}
+            </span>
+            {f.icon && <Image className="tg-cms-icon mt-0.5 shrink-0 sm:mt-0" src={f.icon.url} alt={f.icon.alt} width={28} height={28} />}
+            <span className="flex min-w-0 flex-1 flex-col gap-[6px]">
+              <span className={`tg-h5 ${active === i ? "tg-grad-text" : ""}`}>{f.title}</span>
+              <span className="tg-body-s text-secondary">{f.desc}</span>
+            </span>
+          </div>
+        ))}
       </div>
     </section>
   );

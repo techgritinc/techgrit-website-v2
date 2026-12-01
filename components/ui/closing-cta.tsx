@@ -19,12 +19,48 @@ export interface ClosingCtaContent {
 export function ClosingCta({
   section,
   secondaryStyle = "link",
+  variant = "default",
 }: {
   section: ClosingCtaContent;
   /** How the optional secondary action looks: a text link (industries, insights, careers, about) or a button (What We Do, How We Work). */
   secondaryStyle?: "link" | "button";
+  /** `home`: the homepage's card (design app/_home-light/FinalCta.tsx) — 28px radius below desktop, the
+   * secondary text link sits under the copy, its own glow and spacing, and it reveals via the home motion system. */
+  variant?: "default" | "home";
 }) {
   const secondary = section.secondaryCta?.label && section.secondaryCta.link ? section.secondaryCta : null;
+
+  if (variant === "home") {
+    return (
+      <section id="contact" className="px-(--container-padding) pb-8 sm:pb-12">
+        <div
+          data-tg="rise"
+          className="tg-cta-home-glow flex flex-col items-start gap-6 overflow-hidden rounded-28 border border-border-orange-35 bg-raised p-6 sm:p-10 lg:flex-row lg:items-center lg:gap-16 lg:rounded-40 lg:p-16"
+        >
+          <div className="flex min-w-0 flex-col gap-4 lg:flex-1">
+            {section.eyebrow && <p className="tg-eyebrow tg-grad-text">{section.eyebrow}</p>}
+            <h2 className="tg-h2">{section.title}</h2>
+            {section.description && <p className="tg-body text-secondary">{section.description}</p>}
+            {secondary && (
+              <Link
+                href={secondary.link}
+                className="tg-cta-link mt-1 inline-flex w-fit max-w-full items-center gap-2 whitespace-nowrap py-1 text-sm font-semibold leading-6 text-primary max-tg-lg:min-h-11 sm:text-base"
+              >
+                <span>{secondary.label}</span>
+                <ArrowRightIcon width={16} height={16} strokeWidth={1.8} />
+              </Link>
+            )}
+          </div>
+          <div className="flex w-full shrink-0 flex-col items-start gap-3 sm:w-auto lg:items-end">
+            <Button href={section.ctaLink} variant="primary" size="md" className="!bg-brand-70 !leading-6 max-sm:flex max-sm:w-full max-sm:!px-4">
+              {section.ctaLabel}
+              <ArrowRightIcon width={16} height={16} strokeWidth={1.8} />
+            </Button>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="px-(--container-padding) pb-[40px] pt-[36px] lg:pb-[120px] lg:pt-[120px]">
