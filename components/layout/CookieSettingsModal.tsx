@@ -103,8 +103,9 @@ export default function CookieSettingsModal({
       isOpen={isOpen}
       onClose={onClose}
       labelledBy="cookie-settings-title"
+      panelClassName="!border-border-16 !bg-raised !shadow-none !backdrop-blur-none"
       title={
-        <h2 id="cookie-settings-title" className="text-xl font-bold text-primary">
+        <h2 id="cookie-settings-title" className="text-xl font-bold tracking-[-0.03em] text-primary">
           {title}
         </h2>
       }
@@ -113,8 +114,8 @@ export default function CookieSettingsModal({
         {options.map((option) => (
           <div key={option.id} className="flex items-start justify-between gap-6 py-5 first:pt-0">
             <div>
-              <p className="mb-1.5 text-[14px] font-bold text-primary">{option.title}</p>
-              <p className="text-sm leading-[1.6] text-text-66">{option.description}</p>
+              <p className="mb-1.5 text-15 font-bold leading-6 text-primary">{option.title}</p>
+              <p className="text-15 leading-6 text-secondary">{option.description}</p>
             </div>
             <CookieToggle
               checked={
@@ -134,7 +135,7 @@ export default function CookieSettingsModal({
         ))}
       </div>
       <div className="flex justify-end pt-6">
-        <Button variant="primary" size="md" onClick={() => onSave(preferences)}>
+        <Button variant="primary" size="md" onClick={() => onSave(preferences)} className="!rounded-12 !bg-cookie-save !px-[26px] !py-[14px] !text-15 !font-bold !leading-[21.4286px] !text-pure-white !shadow-cookie-save">
           {saveLabel}
         </Button>
       </div>
