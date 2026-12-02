@@ -1,45 +1,33 @@
-import Image from "next/image";
 import type { ValuesSection } from "@/cms/types/our-story-types";
-import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
-import { SectionEyebrow } from "@/components/ui/section-eyebrow";
 
-export function AboutUsValues({ section }: { section: ValuesSection }) {
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** Values (v2): sticky intro left from lg, numbered hairline rows right (number, title, description; no icon, as in the design). */
+export function AboutUsValues({ section, alt }: { section: ValuesSection; alt?: boolean }) {
   return (
-    <section id="values" className="relative scroll-mt-[96px]">
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) py-[64px]">
-        <RevealOnScroll>
-          <div className="mx-auto mb-[48px] max-w-[680px] text-center">
-            <SectionEyebrow showAccent={false} className="mb-4 justify-center">
-              {section.eyebrow}
-            </SectionEyebrow>
-            <h2 className="text-[clamp(30px,3.6vw,42px)] font-bold leading-[1.1] tracking-[-0.03em] text-white">
-              {section.title}
-            </h2>
-          </div>
-          <div className="grid grid-cols-2 gap-y-0 gap-x-[64px] border-b border-white/10 max-[920px]:grid-cols-2 max-[560px]:grid-cols-1">
-            {section.values.map((value) => (
-              <div
-                key={value.order}
-                className="flex gap-[20px] border-t border-white/10 px-[4px] py-[32px] transition-all duration-[250ms] ease-in-out hover:pl-[12px]"
-              >
-                <span className="w-[24px] shrink-0 pt-[4px] text-[14px] font-bold tracking-[0.05em] text-orange">
-                  {String(value.order).padStart(2, "0")}
+    <section id="values" className={`${alt ? "tg-band " : ""}px-(--container-padding) py-[32px] lg:py-[120px]`}>
+      <div className="flex flex-col gap-7 lg:flex-row lg:gap-20">
+        <div className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-28 lg:w-[400px] lg:shrink-0 lg:self-start">
+          <p data-tg="rise-sm" className="tg-eyebrow tg-grad-text m-0">
+            {section.eyebrow}
+          </p>
+          <h2 data-tg="rise" style={{ ["--tg-d" as string]: "80ms" }} className="m-0 text-h2-fluid leading-[1.17] font-bold tracking-[-0.02em] text-primary">
+            {section.title}
+          </h2>
+        </div>
+        <ul data-tg="fade" className="tg-rows m-0 min-w-0 flex-1 list-none border-t border-border p-0">
+          {section.values.map((value, i) => (
+            <li key={`${value.title}-${i}`} className="tg-rv" style={{ ["--tg-d" as string]: `${i * 60}ms` }}>
+              <div className="tg-row tg-row-static">
+                <span className="tg-mono-label tg-grad-text">{pad(i + 1)}</span>
+                <span className="flex min-w-0 flex-col gap-1">
+                  <span className="text-[22px] font-semibold leading-[28px] text-primary sm:text-[26px] sm:leading-[32px]">{value.title}</span>
+                  <span className="text-sm leading-6 text-secondary">{value.description}</span>
                 </span>
-                <div>
-                  <div className="flex items-center gap-[12px]">
-                    {value.icon ? (
-                      <Image className="tg-icon" src={value.icon.url} alt={value.icon.alt} width={19} height={19} aria-hidden="true" />
-                    ) : null}
-                    <h3 className="text-[18px] font-bold leading-normal tracking-[-0.01em] text-white">{value.title}</h3>
-                  </div>
-                  <p className="mt-[8px] text-[14px] leading-[1.6] text-white/58">
-                    {value.description}
-                  </p>
-                </div>
               </div>
-            ))}
-          </div>
-        </RevealOnScroll>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

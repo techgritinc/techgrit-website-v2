@@ -14,6 +14,8 @@ type YouTubePreviewProps = {
   showThumbnail?: boolean;
   /** Extra classes for the thumbnail image, e.g. an object-position. */
   thumbnailClassName?: string;
+  /** For a square video letterboxed inside YouTube's 16:9 frame: scales the frame so the square fills the tile's width (design: object-cover on the square file). */
+  fillSquare?: boolean;
 };
 
 export default function YouTubePreview({
@@ -22,6 +24,7 @@ export default function YouTubePreview({
   thumbnailUrl,
   showThumbnail = false,
   thumbnailClassName = "",
+  fillSquare = false,
 }: YouTubePreviewProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const withThumbnail = showThumbnail || Boolean(thumbnailUrl);
@@ -41,7 +44,7 @@ export default function YouTubePreview({
     };
   }, [id, playing, withThumbnail]);
 
-  return (
+  const content = (
     <>
       {withThumbnail && (
         <Image
@@ -73,9 +76,15 @@ export default function YouTubePreview({
           loading={withThumbnail ? undefined : "lazy"}
           allow="autoplay; encrypted-media; picture-in-picture"
           referrerPolicy="strict-origin-when-cross-origin"
-          className={`pointer-events-none absolute left-1/2 top-1/2 aspect-video h-[120%] max-w-none -translate-x-1/2 -translate-y-1/2 border-0 ${visible ? "opacity-100 transition-opacity duration-500" : "opacity-0"}`}
+          className={`pointer-events-none absolute border-0 ${
+            fillSquare ? "inset-0 h-full w-full" : "left-1/2 top-1/2 aspect-video h-[120%] max-w-none -translate-x-1/2 -translate-y-1/2"
+          } ${visible ? "opacity-100 transition-opacity duration-500" : "opacity-0"}`}
         />
       )}
     </>
   );
+
+  if (!fillSquare) return content;
+  // 16:9 frame at 16/9 of the tile's width → its height equals the tile width, so the square video inside fills the width.
+  return <div className="absolute left-1/2 top-1/2 aspect-video w-[177.78%] max-w-none -translate-x-1/2 -translate-y-1/2">{content}</div>;
 }

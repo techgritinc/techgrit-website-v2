@@ -1,57 +1,23 @@
 import type { PartnerSection } from "@/cms/types/our-story-types";
-import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
-import { SectionEyebrow } from "@/components/ui/section-eyebrow";
+import SectionHeader from "@/components/ui/SectionHeader";
+import { CheckCircleFillIcon } from "@/components/ui/icons";
 
-export function AboutUsPartner({ section }: { section: PartnerSection }) {
+/** Partner (v2): shared two-column header, check columns for each outcome, closing note in a feature card. */
+export function AboutUsPartner({ section, alt }: { section: PartnerSection; alt?: boolean }) {
   return (
-    <section className="relative">
-      <div className="mx-auto max-w-[1180px] px-[32px] py-[64px]">
-        <RevealOnScroll>
-          <div className="grid grid-cols-[0.9fr_1.1fr] gap-[64px] max-[920px]:grid-cols-1 max-[920px]:gap-[32px] items-center">
-            <div>
-              <SectionEyebrow showAccent={false} className="!flex">
-                {section.eyebrow}
-              </SectionEyebrow>
-              <h2 className="text-[clamp(30px,3.6vw,40px)] font-bold leading-[1.1] tracking-[-0.03em] text-white">
-                {section.title}
-              </h2>
-              <p className="mt-[20px] text-[16px] leading-[1.7] text-white/66">
-                {section.description}
-              </p>
-            </div>
-            <div className="flex flex-col gap-[12px]">
-              {section.outcomes.map((outcome) => (
-                <div key={outcome.order} className="flex items-center gap-[12px] rounded-[14px] border border-white/10 bg-white/4 px-[20px] py-[20px]">
-                  <span className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full bg-overlay-orange">
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      className="stroke-amber-light"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                  </span>
-                  <span className="text-[16px] font-semibold text-white">
-                    {outcome.text}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="mt-9 flex flex-col gap-2.5 rounded-[16px] border border-white/10 border-l-[3px] border-l-orange bg-white/4 px-7 py-5.5 backdrop-blur-[8px] max-[560px]:gap-1.5 sm:flex-row sm:items-center sm:gap-5">
-            <span className="shrink-0 text-[14px] font-bold uppercase leading-normal tracking-[1.3px] text-amber-light">
-              {section.closingLabel}
-            </span>
-            <p className="text-[16px] leading-[1.6] text-white/80">{section.closingText}</p>
-          </div>
-        </RevealOnScroll>
+    <section className={`${alt ? "tg-band " : ""}px-(--container-padding) py-[32px] lg:py-[120px]`}>
+      <SectionHeader eyebrow={section.eyebrow} title={section.title} lede={section.description} wide />
+      <ul data-tg="fade" className="m-0 mt-8 grid list-none gap-x-10 gap-y-7 p-0 md:mt-12 md:grid-cols-2 md:gap-y-10 xl:grid-cols-3">
+        {section.outcomes.map((outcome, i) => (
+          <li key={outcome.order} className="tg-req tg-rv flex flex-col gap-3 pt-6" style={{ ["--tg-d" as string]: `${i * 80}ms` }}>
+            <CheckCircleFillIcon width={32} height={32} fill="url(#tg-grad-deep)" />
+            <p className="m-0 text-[22px] font-semibold leading-[28px] text-primary">{outcome.text}</p>
+          </li>
+        ))}
+      </ul>
+      <div data-tg="rise" className="tg-feat mt-8 flex flex-col gap-2 p-6 sm:flex-row sm:items-center sm:gap-6 sm:p-8 md:mt-12">
+        <span className="tg-eyebrow tg-grad-text relative z-[1] shrink-0">{section.closingLabel}</span>
+        <p className="relative z-[1] m-0 text-body-fluid leading-[1.55] text-primary">{section.closingText}</p>
       </div>
     </section>
   );

@@ -41,12 +41,12 @@ export function ClosingCta({
             <h2 className="m-0 max-w-[760px] text-[clamp(24px,calc(2.2vw+16px),52px)] font-bold leading-[1.17] tracking-[-0.02em] text-primary">
               {section.title}
             </h2>
-            {section.description && <p className="m-0 max-w-[760px] text-base leading-7 text-secondary">{section.description}</p>}
+            {section.description && <p className="m-0 max-w-[760px] text-body-fluid leading-[1.55] text-secondary">{section.description}</p>}
           </div>
 
           <div
             className={`relative z-[1] flex shrink-0 flex-col lg:items-end ${
-              secondary && secondaryStyle === "link" ? "items-start gap-5" : "items-stretch gap-3"
+              secondary && secondaryStyle === "button" ? "items-stretch gap-3" : "items-start gap-5"
             }`}
           >
             <Button href={section.ctaLink} variant="primary" size="lg" className="!bg-brand-70 !leading-6 justify-center">
