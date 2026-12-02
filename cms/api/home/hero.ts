@@ -33,10 +33,6 @@ export type HeroVisualSource = { light: string; dark: string };
 /** Hero animated visual, one source per device size (phone / tablet / desktop card widths). */
 export type HeroVisualSources = { mobile: HeroVisualSource; tablet: HeroVisualSource; desktop: HeroVisualSource };
 
-// Bundled with the site, so the hero still has a background when the CMS hero has no
-// video in `backgroundImage`.
-export const HERO_FALLBACK_VIDEO = "/assets/hero/wave.mp4";
-
 export type HeroStat = {
   id: string;
   label: string;
@@ -55,7 +51,6 @@ export type HeroData = {
   subtitle: string;
   primaryBtn: { label: string; href: string };
   secondaryBtn: { label: string; href: string };
-  background: { videoSrc: string; posterSrc?: string };
   /** Null when the CMS has no Hero Visual files. */
   visual: HeroVisualSources | null;
   stats: HeroStat[];
@@ -81,21 +76,6 @@ export function toHeroStats(statistics: StrapiStatistic[] | undefined): HeroStat
       postSuffixClassName: parsed.postSuffix ? "text-amber-light text-stat ml-2" : undefined,
     };
   });
-}
-
-// The CMS field is named backgroundImage but accepts videos too: the first video is the
-// hero background and the first image its poster (shown until the video can play). The
-// poster is only used alongside a CMS video, so an image meant for something else never
-// sits over the bundled fallback video.
-function toHeroBackground(media: StrapiMedia[] | null | undefined): HeroData["background"] {
-  const items = media ?? [];
-  const video = items.find((m) => m.mime?.startsWith("video/"));
-  if (!video) return { videoSrc: HERO_FALLBACK_VIDEO };
-  const poster = items.find((m) => m.mime?.startsWith("image/"));
-  return {
-    videoSrc: resolveMediaUrl(video.url),
-    posterSrc: poster ? resolveMediaUrl(poster.url) : undefined,
-  };
 }
 
 // A theme with no file falls back to the same size's other theme; a size with no files falls back to the
@@ -129,7 +109,6 @@ export function toHero(section: StrapiHeroSection, badgeStat: StrapiStatistic | 
     subtitle: section.subtitle,
     primaryBtn: { label: section.primaryBtnLabel, href: section.primaryBtnLink },
     secondaryBtn: { label: section.secondaryBtnLabel, href: section.secondaryBtnLink },
-    background: toHeroBackground(section.backgroundImage),
     visual: toHeroVisual(section.visual),
     stats: [],
   };
