@@ -13,6 +13,7 @@ export default function PageHero({
   lede,
   centered,
   fit,
+  roomy,
   children,
   aside,
 }: {
@@ -22,6 +23,8 @@ export default function PageHero({
   lede?: string;
   centered?: boolean;
   fit?: boolean;
+  /** Industries heroes (design: industries/_light/Hero.tsx): a little more air — 24/32 copy gap and taller bottom padding. */
+  roomy?: boolean;
   children?: ReactNode;
   aside?: ReactNode;
 }) {
@@ -34,12 +37,12 @@ export default function PageHero({
   return (
     <section
       id="top"
-      className={`relative flex flex-col items-center gap-8 px-(--container-padding) pb-14 pt-16 xl:gap-16 ${
-        fit ? "xl:min-h-[calc(100svh-var(--nav-bar-height))] xl:justify-center xl:py-10" : "xl:pb-20 xl:pt-[104px]"
+      className={`relative flex flex-col items-center px-(--container-padding) pt-16 xl:gap-16 ${roomy ? "gap-9 pb-12 lg:pb-20" : "gap-8 pb-14"} ${
+        fit ? "xl:min-h-[calc(100svh-var(--nav-bar-height))] xl:justify-center xl:py-10" : roomy ? "xl:pb-24 xl:pt-[104px]" : "xl:pb-20 xl:pt-[104px]"
       } ${aside ? "xl:flex-row" : ""}`}
     >
       <div aria-hidden="true" className="tg-hero-glow" />
-      <div className={`relative z-[1] flex w-full min-w-0 flex-col gap-7 ${centered ? "mx-auto max-w-[860px] items-center text-center" : "items-start xl:flex-1"}`}>
+      <div className={`relative z-[1] flex w-full min-w-0 flex-col ${roomy ? "gap-6 md:gap-8" : "gap-7"} ${centered ? "mx-auto max-w-[860px] items-center text-center" : "items-start xl:flex-1"}`}>
         {eyebrow && (
           <span
             data-tg="rise-sm"
@@ -52,7 +55,7 @@ export default function PageHero({
         )}
         <HeroTitle parts={parts} />
         {lede && (
-          <p data-tg="rise" data-load style={{ ["--tg-d" as string]: "300ms" }} className="m-0 max-w-[640px] text-body-l-fluid leading-[1.5] text-secondary">
+          <p data-tg="rise" data-load style={{ ["--tg-d" as string]: "300ms" }} className={`m-0 ${roomy ? "max-w-[620px]" : "max-w-[640px]"} text-body-l-fluid leading-[1.5] text-secondary`}>
             {lede}
           </p>
         )}

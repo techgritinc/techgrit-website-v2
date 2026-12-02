@@ -110,6 +110,8 @@ export type StrapiFaqSection = {
   title: string;
   subtitle: string | null;
   questions: StrapiFaqQuestion[];
+  linkLabel?: string | null;
+  linkUrl?: string | null;
   __component: "page-reusable-sections.pd-faq";
 };
 

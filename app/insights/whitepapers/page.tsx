@@ -6,7 +6,7 @@ import MotionShell from "@/components/ui/MotionShell";
 import PageHero from "@/components/ui/PageHero";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { LeadershipProfilesGrid } from "@/app/about/leadership-advisory/_components/leadership-profiles-grid";
-import { TileGrid } from "../_components/tile-grid";
+import { TileGrid } from "@/components/ui/TileGrid";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getInsightsPageContent("whitepapers");
