@@ -727,7 +727,6 @@
   --color-border-12:      rgb(var(--tg-contrast-rgb) / 0.12);  /* stat dividers, tracker pips (design: ink 12%) */
   --color-overlay-orange-35: rgb(var(--tg-accent-tint-rgb) / 0.35); /* Sprint-to-Scale card + active week border, form success border */
   --color-overlay-orange-40: rgb(var(--tg-accent-tint-rgb) / 0.40); /* featured case-study border, last orbit node */
-  --color-overlay-orange-80: rgb(var(--tg-accent-tint-rgb) / 0.80); /* orbit node border */
   --color-error-input:    #D92D20;                             /* newsletter field error text/border (design literal) */
   --color-on-grad:        #0F0F0F;                             /* glyph on a brand-gradient circle (ink on dark, white on light) */
   --color-grad-deep-a:    #FFAA00;                             /* SVG gradient stroke start (design #hl-grad-deep) */
@@ -739,10 +738,8 @@
   --shadow-card-lift:     0 16px 40px rgba(0, 0, 0, 0.5);       /* case-study card hover (dark) */
   --shadow-photo-lift:    0 16px 40px rgba(0, 0, 0, 0.5);       /* gallery tile hover (dark) */
   --shadow-floating-ink:  0 24px 60px rgba(15, 15, 15, 0.10);   /* hero visual panel, same in both themes */
-  --shadow-orbit-core:    0 0 48px rgb(var(--tg-accent-tint-rgb) / 0.27); /* OrbitAI core glow */
   --shadow-play:          0 0 30px rgb(var(--tg-accent-tint-rgb) / 0.27); /* testimonial play button */
   --shadow-play-hover:    0 0 56px rgb(var(--tg-accent-tint-rgb) / 0.40);
-  --shadow-orbit-node:    0 6px 20px rgb(var(--tg-accent-tint-rgb) / 0.25);  /* active orbit node */
   --shadow-input-focus:   0 0 0 4px rgb(var(--tg-accent-tint-rgb) / 0.12);   /* newsletter field focus ring */
   /* Fluid type scale (design .home-light --t-*): phone min -> Figma size at 1440 -> soft cap */
   --text-fluid-display:   clamp(28px, 3.2vw + 14px, 64px);

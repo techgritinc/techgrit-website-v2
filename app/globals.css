@@ -564,7 +564,6 @@
   --color-border-12: var(--color-border-12);
   --color-overlay-orange-35: var(--color-overlay-orange-35);
   --color-overlay-orange-40: var(--color-overlay-orange-40);
-  --color-overlay-orange-80: var(--color-overlay-orange-80);
   --color-error-input: var(--color-error-input);
   --color-on-grad: var(--color-on-grad);
   --color-grad-deep-a: var(--color-grad-deep-a);
@@ -578,10 +577,8 @@
   --shadow-card-lift: var(--shadow-card-lift);
   --shadow-photo-lift: var(--shadow-photo-lift);
   --shadow-floating-ink: var(--shadow-floating-ink);
-  --shadow-orbit-core: var(--shadow-orbit-core);
   --shadow-play: var(--shadow-play);
   --shadow-play-hover: var(--shadow-play-hover);
-  --shadow-orbit-node: var(--shadow-orbit-node);
   --shadow-input-focus: var(--shadow-input-focus);
   --text-fluid-display: var(--text-fluid-display);
   --text-fluid-display--line-height: var(--lh-fluid-display);
@@ -1766,16 +1763,11 @@
   [data-theme="dark"] .tg-marquee { mix-blend-mode: screen; }
   [data-theme="dark"] .tg-client-logo:hover { opacity: 1; }
 
-  /* ---- S3 OrbitAI ---- */
-  .tg-orbit-layer { transform-origin: 50% 50%; animation: tgspin var(--orb-d, 60s) linear infinite; animation-direction: var(--orb-dir, normal); }
-  .tg-orbit-anchor { transform-origin: 50% 50%; animation: tgspin var(--orb-d, 60s) linear infinite; animation-direction: var(--orb-inv, reverse); }
-  .tg-orbit:hover .tg-orbit-layer, .tg-orbit:hover .tg-orbit-anchor { animation-play-state: paused; }
-  /* rotation reuses the existing tgspin keyframe */
-  .tg-orbit-glow { background: radial-gradient(circle, rgba(255, 123, 0, 0.28) 0%, rgba(255, 123, 0, 0) 70%); transform: scale(1.8); }
-  .tg-orbit-core { box-shadow: var(--shadow-orbit-core); animation: tgcore 3.2s ease-in-out infinite; }
-  @keyframes tgcore { 50% { box-shadow: 0 0 72px rgba(255, 123, 0, 0.4); transform: scale(1.04); } }
-  .tg-orbit-node { transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1); }
-  .tg-orbit-node:hover, .tg-orbit-node[data-active="true"] { transform: translateY(-2px) scale(1.06); box-shadow: var(--shadow-orbit-node); }
+  /* ---- S3 OrbitAI (animation is a CMS asset; rows only) ---- */
+  /* Theme-specific stills (OrbitAI fallback): show the one matching the active theme. */
+  .tg-theme-dark-only { display: none; }
+  [data-theme="dark"] .tg-theme-dark-only { display: block; }
+  [data-theme="dark"] .tg-theme-light-only { display: none; }
   .tg-fw { position: relative; transition: background 250ms cubic-bezier(0.4, 0, 0.2, 1), padding 250ms cubic-bezier(0.4, 0, 0.2, 1); }
   .tg-fw[data-active="true"] { background: linear-gradient(90deg, rgb(var(--tg-accent-tint-rgb) / 0.08), rgb(var(--tg-accent-tint-rgb) / 0)); padding-left: 20px; padding-right: 20px; }
 
@@ -1857,7 +1849,7 @@
   .tg-cta-home-glow { background-image: radial-gradient(ellipse 480px 100px at 0% 40%, rgba(255, 123, 0, 0.24), rgba(255, 123, 0, 0)); }
 
   @media (prefers-reduced-motion: reduce) {
-    .tg-marquee-track, .tg-orbit-layer, .tg-orbit-anchor, .tg-orbit-core { animation: none; }
+    .tg-marquee-track { animation: none; }
     .tg-track-bar { transform: none !important; transition: none; }
     .tg-modal-in { animation: none; }
   }

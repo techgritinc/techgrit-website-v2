@@ -8,3 +8,7 @@ import type { HeroVisualSources } from "@/cms/api/home/hero";
  * one light/dark pair used at every size. HeroVisual sizes its box to whichever file loads. */
 const HERO_FALLBACK = { light: "/assets/hero/home-hero-tracker-light.webm", dark: "/assets/hero/home-hero-tracker-dark.webm" };
 export const HERO_VISUAL: HeroVisualSources = { mobile: HERO_FALLBACK, tablet: HERO_FALLBACK, desktop: HERO_FALLBACK };
+
+/** Fallback for the OrbitAI animation (Strapi: DeliveryEngine -> Orbit Video Light / Dark) until it is published: a still of the
+ * design's orbit at rest, one per theme (transparent PNG, 896x896 @2x of the 448px drawing). */
+export const ORBIT_FALLBACK = { light: "/assets/home/orbit-fallback-light.png", dark: "/assets/home/orbit-fallback-dark.png" };

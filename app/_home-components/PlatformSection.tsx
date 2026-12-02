@@ -1,60 +1,33 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import type { DeliveryEngineData } from "@/cms/api/home/delivery-engine";
+import { ORBIT_FALLBACK } from "./cms-gaps";
 import { HomeEyebrow, tgDelay } from "./home-ui";
 
-// S3 · Meet OrbitAI (design: app/_home-light/OrbitAI.tsx). Left: copy + orbit visual. Right: the CMS
-// framework rows. Hovering a row tints it and lifts the matching orbit node; rings rotate slowly.
-// The orbit is a fixed 448px drawing scaled down to fit narrow screens.
-const SLOTS: [number, number][] = [[79.84, 95.29], [314.12, 156.35], [31.48, 254.85], [181.88, 284.58], [133.6, 413.6]];
-const ORBITS = [
-  { r: 208, ringClass: "border border-dashed border-border-ghost", dur: "70s", dir: "normal" },
-  { r: 144, ringClass: "border border-overlay-orange-25", dur: "46s", dir: "reverse" },
-  { r: 76.8, ringClass: "border border-border", dur: "30s", dir: "normal" },
-] as const;
-const ringOf = (x: number, y: number) => {
-  const d = Math.hypot(x - 224, y - 224);
-  let best = 0;
-  ORBITS.forEach((o, k) => {
-    if (Math.abs(o.r - d) < Math.abs(ORBITS[best].r - d)) best = k;
-  });
-  return best;
-};
-// Evenly place N nodes on the middle ring for non-default counts.
-const ringPos = (i: number, n: number): [number, number] => {
-  const a = (-135 + (360 / n) * i) * (Math.PI / 180);
-  return [224 + 150 * Math.cos(a) - 60, 224 + 150 * Math.sin(a) - 16];
-};
-const PARTICLES: [number, number, number][] = [
-  [85.48, 171.55, 6.4], [331.91, 129.04, 4.8], [183.2, 288.11, 4.8], [401.73, 325.6, 4.8], [149.66, 25.34, 6.4],
-];
-const orbitVars = (dur: string, dir: string) =>
-  ({ "--orb-d": dur, "--orb-dir": dir, "--orb-inv": dir === "normal" ? "reverse" : "normal" }) as CSSProperties;
+// S3 · Meet OrbitAI (design: app/_home-light/OrbitAI.tsx). Left: copy + the OrbitAI animation, which ships as
+// CMS assets (DeliveryEngine -> Orbit Video Light / Dark: GIF/image or video) in the design's 448px square slot.
+// Right: the CMS framework rows; hovering a row tints it.
+
+/** One theme's animation, shown only while that theme is active. */
+function OrbitMedia({ src, isVideo, themeClass }: { src: string; isVideo: boolean; themeClass: string }) {
+  return isVideo ? (
+    <video src={src} autoPlay muted loop playsInline className={`${themeClass} absolute inset-0 size-full object-contain`} />
+  ) : (
+    <Image src={src} alt="" fill sizes="448px" className={`${themeClass} object-contain`} />
+  );
+}
 
 export default function PlatformSection({ data }: { data: DeliveryEngineData }) {
   const [active, setActive] = useState(0);
-  const holder = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
+  const { visual } = data;
 
-  useEffect(() => {
-    const el = holder.current;
-    if (!el) return;
-    const fit = () => setScale(Math.min(1, el.clientWidth / 448));
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  const rows = data.capabilities.map((c, i, all) => ({
+  const rows = data.capabilities.map((c, i) => ({
     n: String(i + 1).padStart(2, "0"),
     title: c.title,
     desc: c.description,
     icon: c.icon,
-    pos: (all.length === SLOTS.length ? SLOTS[i] : ringPos(i, all.length)) as [number, number],
   }));
   if (!rows.length) return null;
 
@@ -69,45 +42,21 @@ export default function PlatformSection({ data }: { data: DeliveryEngineData }) 
           {data.subtitle}
         </p>
 
-        <div ref={holder} data-tg="settle" className="mt-2 flex w-full justify-center lg:justify-start" aria-hidden="true">
-          <div style={{ width: 448 * scale, height: 448 * scale }} className="shrink-0">
-            <div className="tg-orbit relative size-[448px] origin-top-left" style={{ transform: `scale(${scale})` }}>
-              <div className="tg-orbit-glow absolute left-[104px] top-[104px] size-[240px] rounded-full" />
-              {ORBITS.map((o, k) => (
-                <div key={k} className="tg-orbit-layer absolute inset-0" style={orbitVars(o.dur, o.dir)}>
-                  <div
-                    className={`absolute rounded-full ${o.ringClass}`}
-                    style={{ left: 224 - o.r, top: 224 - o.r, width: o.r * 2, height: o.r * 2 }}
-                  />
-                  {PARTICLES.filter(([x, y, s]) => ringOf(x + s / 2, y + s / 2) === k).map(([x, y, s], i) => (
-                    <span key={i} className="absolute rounded-full bg-orange" style={{ left: x, top: y, width: s, height: s }} />
-                  ))}
-                </div>
-              ))}
-              <div className="tg-orbit-core absolute left-[176px] top-[176px] flex size-24 items-center justify-center rounded-full bg-brand-83 text-sm font-semibold text-on-brand">
-                OrbitAI
-              </div>
-              {/* Nodes ride one shared layer so labels never collide; each counter-rotates to stay upright. */}
-              <div className="tg-orbit-layer absolute inset-0" style={orbitVars("60s", "normal")}>
-                {rows.map((f, i) => (
-                  <div key={f.title + i} className="tg-orbit-anchor absolute" style={{ left: f.pos[0], top: f.pos[1] }}>
-                    <div
-                      data-active={active === i}
-                      className={`tg-orbit-node flex items-center gap-2 rounded-full border bg-raised py-2 pl-[9.6px] pr-[12.8px] ${
-                        i === rows.length - 1 ? "border-overlay-orange-40" : "border-overlay-orange-80"
-                      }`}
-                    >
-                      <span className="flex size-[19.2px] items-center justify-center rounded-full bg-brand-83 text-[11.2px] leading-4 text-on-brand">
-                        {i + 1}
-                      </span>
-                      <span className="hidden whitespace-nowrap text-[11.2px] font-medium leading-4 tracking-[0.4px] text-primary sm:inline">
-                        {f.title}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+        {/* Same slot as the design's orbit drawing: 448px square, scaled down to the column width on narrow screens. */}
+        <div data-tg="settle" className="mt-2 flex w-full justify-center lg:justify-start" aria-hidden="true">
+          <div className="relative aspect-square w-full max-w-[448px]">
+            {visual ? (
+              <>
+                <OrbitMedia src={visual.light.url} isVideo={visual.light.isVideo} themeClass="tg-theme-light-only" />
+                <OrbitMedia src={visual.dark.url} isVideo={visual.dark.isVideo} themeClass="tg-theme-dark-only" />
+              </>
+            ) : (
+              <>
+                {/* TODO(cms): remove once the OrbitAI animations are published in Strapi. */}
+                <OrbitMedia src={ORBIT_FALLBACK.light} isVideo={false} themeClass="tg-theme-light-only" />
+                <OrbitMedia src={ORBIT_FALLBACK.dark} isVideo={false} themeClass="tg-theme-dark-only" />
+              </>
+            )}
           </div>
         </div>
       </div>
