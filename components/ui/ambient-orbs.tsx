@@ -77,6 +77,8 @@ export function AmbientOrbs() {
   // Contact is a v2 "light" page (design: lib/light-routes.ts → AmbientOrbs returns null). It draws
   // its own hero glow, so the site-wide orb layer must not paint behind it.
   if (pathname?.startsWith(ROUTES.contactUs)) return null;
+  // Careers (listing + role pages) is a v2 "light" page too: the design draws no ambient orbs.
+  if (pathname?.startsWith(ROUTES.careers)) return null;
 
   // Managed Services' own reference-exact 4-orb set (TechGrit Managed Services.dc.html lines
   // 141-146) — same geometry/opacities as the shared /what-we-do/ set below, but with a violet
@@ -144,15 +146,10 @@ export function AmbientOrbs() {
   // (`TechGrit Careers.dc.html`/`TechGrit About.dc.html`/`TechGrit Services.dc.html` all use the same
   // top-right/mid-left/mid-right/bottom-center orange-amber-orange-orange geometry byte-for-byte).
   if (
-    pathname?.startsWith(ROUTES.careers) ||
     pathname?.startsWith(ROUTES.about) ||
     pathname?.startsWith("/services")
   ) {
-    const className = pathname.startsWith(ROUTES.careers)
-      ? "bg-ambient-orbs-careers"
-      : pathname.startsWith(ROUTES.about)
-        ? "bg-ambient-orbs-about"
-        : "bg-ambient-orbs-services";
+    const className = pathname.startsWith(ROUTES.about) ? "bg-ambient-orbs-about" : "bg-ambient-orbs-services";
     return (
       <div key={className} aria-hidden="true" className={`${className} fixed inset-0 z-0 pointer-events-none`}>
         <span className="absolute -top-45 -right-35 h-155 w-155 rounded-full bg-overlay-orange-18 blur-[130px] animate-[tgorb_16s_ease-in-out_infinite]" />

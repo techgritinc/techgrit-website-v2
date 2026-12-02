@@ -1,18 +1,32 @@
+import AnimatedStat from "@/components/ui/AnimatedStat";
 import type { Stat } from "@/cms/types/careers-types";
 
-export function StatsStrip({ stats }: { stats: Stat[] }) {
+// Whole-number values with an optional prefix/suffix ("50+", "$2M") count up; years and anything with decimals render as-is.
+function StatValue({ value }: { value: string }) {
+  const m = /^(\D*)(\d+)(\D*)$/.exec(value.trim());
+  if (!m || /^\d{4}$/.test(m[2])) return <>{value}</>;
   return (
-    <section>
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) py-5">
-        <div className="grid grid-cols-4 gap-[16px] border-t border-b border-border-image py-[32px] max-tg-md:grid-cols-2 max-tg-sm:grid-cols-1">
-          {stats.map((stat) => (
-            <div key={stat.label}>
-              <div className="font-display text-[32px] font-bold leading-[normal] text-amber-light">{stat.value}</div>
-              <div className="mt-1 text-[14px] leading-[normal] text-text-60">{stat.label}</div>
-            </div>
-          ))}
+    <>
+      {m[1]}
+      <AnimatedStat target={Number(m[2])} />
+      {m[3]}
+    </>
+  );
+}
+
+/** Stats (v2): compact row inside the hero: the CMS Statistics block, counting up. */
+export function StatsStrip({ stats }: { stats: Stat[] }) {
+  if (!stats.length) return null;
+  return (
+    <dl className="m-0 grid w-full max-w-[560px] grid-cols-2 gap-x-8 gap-y-5 border-t border-border pt-6 sm:grid-cols-4">
+      {stats.map((s, i) => (
+        <div key={`${s.label}-${i}`} className="flex min-w-0 flex-col gap-1">
+          <dt className="tg-caption order-2 text-secondary">{s.label}</dt>
+          <dd className="tg-grad-text m-0 text-[30px] leading-9 font-semibold tracking-[-0.5px]">
+            <StatValue value={s.value} />
+          </dd>
         </div>
-      </div>
-    </section>
+      ))}
+    </dl>
   );
 }

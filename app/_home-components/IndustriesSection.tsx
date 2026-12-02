@@ -44,14 +44,14 @@ export default function IndustriesSection({ data }: { data: FutureIndustryData }
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
               style={tgDelay(i * 80)}
-              className="tg-row flex items-start gap-4 border-b border-border-14 py-6 sm:items-center sm:gap-8 sm:py-8"
+              className="tg-ind-row flex items-start gap-4 border-b border-border-14 py-6 sm:items-center sm:gap-8 sm:py-8"
             >
               {r.icon && <Image className="tg-cms-icon mt-1 shrink-0 sm:mt-0" src={r.icon.url} alt={r.icon.alt} width={28} height={28} />}
               <span className="flex min-w-0 flex-1 flex-col gap-2">
                 <span className={`tg-h4 ${on ? "tg-grad-text" : ""}`}>{r.title}</span>
                 <span className="tg-body-s max-w-[560px] text-secondary">{r.description}</span>
               </span>
-              <span className="tg-row-arrow hidden size-12 shrink-0 items-center justify-center rounded-full border border-border-ghost sm:flex">
+              <span className="tg-ind-row-arrow hidden size-12 shrink-0 items-center justify-center rounded-full border border-border-ghost sm:flex">
                 {on ? <ArrowRightIcon width={24} height={24} strokeWidth={1.6} /> : <ArrowUpRightStrokeIcon width={24} height={24} strokeWidth={1.6} />}
               </span>
             </a>

@@ -26,6 +26,7 @@ export type StrapiJobHeaderSection = {
   badgeLabel: string;
   title: string;
   ctaLabel: string;
+  backLinkLabel: string | null;
   jobType: string;
   location: string;
   publishedDateLabel: string;
@@ -96,6 +97,8 @@ export type JobDetailHeaderContent = {
   badgeLabel: string;
   title: string;
   ctaLabel: string;
+  /** CMS `backLinkLabel`; empty = no back link rendered. */
+  backLinkLabel: string;
   jobType: string;
   jobTypeIcon: SectionIcon | null;
   location: string;
