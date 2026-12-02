@@ -1,9 +1,8 @@
-import Image from "next/image";
 import type { ValuesSection } from "@/cms/types/our-story-types";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Values (v2): sticky intro left from lg, numbered hairline rows right. The CMS icon (when supplied) sits before each title. */
+/** Values (v2): sticky intro left from lg, numbered hairline rows right (number, title, description; no icon, as in the design). */
 export function AboutUsValues({ section, alt }: { section: ValuesSection; alt?: boolean }) {
   return (
     <section id="values" className={`${alt ? "tg-band " : ""}px-(--container-padding) py-[32px] lg:py-[120px]`}>
@@ -22,10 +21,7 @@ export function AboutUsValues({ section, alt }: { section: ValuesSection; alt?: 
               <div className="tg-row tg-row-static">
                 <span className="tg-mono-label tg-grad-text">{pad(i + 1)}</span>
                 <span className="flex min-w-0 flex-col gap-1">
-                  <span className="flex items-center gap-3">
-                    {value.icon && <Image className="tg-icon shrink-0" src={value.icon.url} alt="" width={22} height={22} aria-hidden="true" />}
-                    <span className="text-[22px] font-semibold leading-[28px] text-primary sm:text-[26px] sm:leading-[32px]">{value.title}</span>
-                  </span>
+                  <span className="text-[22px] font-semibold leading-[28px] text-primary sm:text-[26px] sm:leading-[32px]">{value.title}</span>
                   <span className="text-sm leading-6 text-secondary">{value.description}</span>
                 </span>
               </div>

@@ -58,7 +58,7 @@ CMS: Strapi Page entry, slug `our-story` (repo `C:\techgrit-website-cms-v2`). Li
 - **Ambient background orbs turn off for `/about/*`.** The design page has none (same call as Contact/Careers). Shared with the Leadership page run.
 - **Hero secondary button** reads the existing CMS secondary fields (empty today → not shown). Nothing to add on the live page.
 - **Stats already CMS-wired** via the Statistics block (value = card title, label = card subtitle), so moving them is layout-only.
-- **Value icons — DECIDED (developer, 2026-12-01): option A, keep the CMS icon.** The design shows no icon in value rows; live shows the CMS icon beside each title. The CMS icon renders as a small mark before each value title, in addition to the design's number.
+- **Value icons — DECIDED (developer, 2026-12-02, revised): follow the design, no icon in the value rows (number, title, description only).** The earlier decision to keep the CMS icon is superseded. The design shows no icon in value rows; live shows the CMS icon beside each title. The CMS value icons stay mapped but are not rendered.
 - **CTA attribution links — DECIDED (developer, 2026-12-01): option A, port it.** The design appends `?source=our-story` to the hero primary and closing CTA links (and falls back to `/contact-us/` if a CMS link is empty). Production has no helper. Ported as a tiny shared helper (also used by Leadership).
 - **Mobile short CTA labels not ported** (the design's `CtaLabel` is itself `TODO(cms)`); Contact/Careers didn't port it, and live labels ("Start a Conversation") are short.
 
@@ -108,7 +108,7 @@ Hero parts enter in sequence on load; sections reveal once on scroll; tiles, row
 - **FR-004**: The stats band MUST sit under the hero, use the existing Statistics block, and count numeric values up once (prefix/suffix preserved) using the existing counter.
 - **FR-005**: "Who you are" MUST render as statement + bento with chrome warning/question glyphs from `icons.tsx` and the gradient closing cell; an odd tile count spans the last tile.
 - **FR-006**: "Our role" MUST render as the statement with the highlight sweep (static gradient for reduced motion); the top rule is shown.
-- **FR-007**: Values MUST render as sticky-intro + numbered hairline rows; each row shows the number plus the CMS icon before the title (decided).
+- **FR-007**: Values MUST render as sticky-intro + numbered hairline rows; each row shows the number, title and description only (decided; no icon).
 - **FR-008**: "How we work" MUST be an accessible stepper (tablist/tabpanel semantics, arrow/Home/End keys, "Next" control) from 1140 and stacked cards below; step labels are generated ("Step 01…"), not read from `stepLabel`.
 - **FR-009**: "Partner" MUST render outcomes as check columns plus the closing-note feature card.
 - **FR-010**: The gallery MUST use `LifeGallery layout="bento"` with the shared section header; YouTube tiles, hover-to-play and the lightbox keep working; the `id="life"` anchor is kept.
@@ -172,7 +172,7 @@ Status: **UI first, CMS second — nothing blocks the UI.** Admin path: Content 
 
 **D. Website code**: `app/about/our-story/page.tsx` (fixed-order composition looked up by section type, plus plain/tinted alternation), the route-local `_components/*` rebuilt in place (hero incl. photo panel, stats band, who-you-are bento, our-role statement, value rows, process stepper, partner columns + note), `components/ui/icons.tsx` (+ `WarningCircleIcon`, `QuestionIcon`), a small shared link-attribution helper (decided), `components/ui/ambient-orbs.tsx` (orbs off for `/about/*`), `app/tokens.css` + `app/globals.css` (new tokens + stepper/stats/statement/bento classes). `cms/api/our-story.ts` and `cms/types/our-story-types.ts` need **no change** (production's version is already ahead of the design's: it adds YouTube gallery links).
 
-**E. Not rendered any more**: the separate "Showcase" section and its "Drop a hero image" placeholder; the bold "highlight" emphasis inside "Who you are" paragraphs; each step's CMS `stepLabel` ("STEP 01"); the gallery's auto-scrolling marquee. All remain mapped (reversible, no type churn). Value icons are kept (decided).
+**E. Not rendered any more**: the separate "Showcase" section and its "Drop a hero image" placeholder; the bold "highlight" emphasis inside "Who you are" paragraphs; each step's CMS `stepLabel` ("STEP 01"); the gallery's auto-scrolling marquee. All remain mapped (reversible, no type churn). Value icons are not rendered (decided; they stay mapped).
 
 ### Components
 | Element | Decision | Detail |
