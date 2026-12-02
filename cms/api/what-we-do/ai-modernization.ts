@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { fetchCms } from "../fetcher";
 import { resolveMediaUrl } from "../../utils/media";
+import { toHeroVisual } from "../../shared/hero-visual";
 import type {
   StrapiAiModernizationCtaBannerSection,
   StrapiAiModernizationFaqSection,
@@ -72,6 +73,10 @@ function toHeroSection(section: StrapiAiModernizationHeroSection, order: number)
     secondaryCtaLabel: section.secondaryBtnLabel ?? undefined,
     secondaryCtaLink: section.secondaryBtnLink ?? undefined,
     image: toImage(section.backgroundImage),
+    visual: toHeroVisual(section.visual),
+    proofStats: (section.proofStats ?? [])
+      .filter((p): p is typeof p & { value: string; label: string } => Boolean(p.value?.trim() && p.label?.trim()))
+      .map((p) => ({ value: p.value.trim(), label: p.label.trim() })),
   };
 }
 
@@ -84,7 +89,8 @@ function toIntroSection(section: StrapiModernizationChallengesSection, order: nu
   return {
     type: "intro",
     order,
-    eyebrow: section.eyebrow ?? section.title,
+    eyebrow: section.eyebrow || section.title,
+    hasEyebrowField: Boolean(section.eyebrow),
     title: section.extraTitle,
     description: section.subtitle,
     blockersLabel: section.blockers.name,
@@ -99,7 +105,8 @@ function toCapabilitiesSection(section: StrapiModernizationCapabilitiesSection, 
     stepLabel: card.categoryLabel,
     title: card.title,
     lede: card.subtitle,
-    note: card.structureInfo?.description,
+    note: card.note || card.structureInfo?.description || undefined,
+    icon: toImage(card.image ?? undefined),
     bullets: card.features.map((f) => ({ id: String(f.id), text: f.title })),
   }));
 
@@ -133,6 +140,7 @@ function toStrategiesSection(section: StrapiServiceDetailSection, order: number)
     order,
     eyebrow: section.serviceLabel ?? "",
     title: section.title,
+    description: section.subtitle ?? "",
     strategies: section.approachSteps.map((step, index) => ({
       order: index + 1,
       name: step.title,
@@ -154,6 +162,8 @@ function toWhySection(section: StrapiServiceDetailSection, order: number): WhySe
     order,
     eyebrow: section.serviceLabel ?? "",
     title: section.title,
+    image: toImage(section.image ?? undefined),
+    visual: toHeroVisual(section.visual),
     tiles,
   };
 }
@@ -164,12 +174,25 @@ function toIndustriesSection(section: StrapiServiceDetailSection, order: number)
     order,
     eyebrow: section.serviceLabel ?? "",
     title: section.title,
+    description: section.subtitle ?? "",
     industries: section.approachSteps.map((step, index) => ({
       order: index + 1,
       icon: toIconImage(step.icon),
       name: step.title,
       description: step.subtitle ?? "",
+      href: step.link?.trim() || undefined,
     })),
+  };
+}
+
+// "Why TechGrit?" authored with the `PD-whyTechGrit` variant: label → serviceLabel, chips → approachSteps titles,
+// closing note → extraTitle. Folded into the closing CTA like the legacy text-only occurrence below.
+function toWhyTechGritSection(section: StrapiServiceDetailSection, order: number): OutcomeSection {
+  return {
+    ...toOutcomeSection(section, order),
+    chipsLabel: section.serviceLabel?.trim() || undefined,
+    chips: section.approachSteps.map((s) => s.title?.trim()).filter(Boolean),
+    note: section.extraTitle?.trim() || undefined,
   };
 }
 
@@ -196,6 +219,8 @@ function toServiceDetailSection(section: StrapiServiceDetailSection, order: numb
       return section.approachSteps.length > 0 ? toWhySection(section, order) : toOutcomeSection(section, order);
     case "PD-IndustriesWeModernize":
       return toIndustriesSection(section, order);
+    case "PD-whyTechGrit":
+      return toWhyTechGritSection(section, order);
     default:
       return null;
   }
@@ -210,6 +235,8 @@ function toFaqSection(section: StrapiAiModernizationFaqSection, order: number): 
     order,
     eyebrow: section.title,
     title: section.subtitle ?? "",
+    ctaLabel: section.ctaLabel?.trim() || undefined,
+    ctaLink: section.ctaLink?.trim() || undefined,
     items: section.questions.map((q, index) => ({
       id: String(q.id),
       question: q.question,

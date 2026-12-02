@@ -1570,3 +1570,42 @@ export function ArrowUpRightStrokeIcon(props: IconProps) {
     </svg>
   );
 }
+
+// ---- v2 AI-Accelerated Modernization chrome glyphs (Phosphor "regular" outlines, drawn as filled shapes) ----
+// Filled on a 256 grid so they take `fill="url(#tg-grad-deep-fill)"` (objectBoundingBox gradient in GradientDefs).
+
+/** Circle with a cross (legacy-reality rows). */
+export function XCircleIcon(props: IconProps) {
+  return (
+    <svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M165.66,101.66,139.31,128l26.35,26.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z" />
+    </svg>
+  );
+}
+
+/** Accordion "closed" toggle. */
+export function PlusIcon(props: IconProps) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
+    </svg>
+  );
+}
+
+/** Accordion "open" toggle. */
+export function MinusIcon(props: IconProps) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z" />
+    </svg>
+  );
+}
+
+/** Circle with a check (comparison "approach" rows). Filled-outline shape, like SparkleIcon. */
+export function CircleCheckIcon(props: IconProps) {
+  return (
+    <svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z" />
+    </svg>
+  );
+}

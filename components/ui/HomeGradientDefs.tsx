@@ -10,6 +10,11 @@ export default function GradientDefs() {
           <stop offset="0%" style={{ stopColor: "var(--color-grad-deep-a)" }} />
           <stop offset="100%" style={{ stopColor: "var(--color-grad-deep-b)" }} />
         </linearGradient>
+        {/* Same stops over each glyph's own bounding box, for filled 256-grid glyphs (SparkleIcon, XCircleIcon…). */}
+        <linearGradient id="tg-grad-deep-fill" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" style={{ stopColor: "var(--color-grad-deep-a)" }} />
+          <stop offset="100%" style={{ stopColor: "var(--color-grad-deep-b)" }} />
+        </linearGradient>
       </defs>
     </svg>
   );

@@ -6,7 +6,7 @@ import YouTubePreview from "@/components/ui/YouTubePreview";
 import { ArrowLeftIcon, ArrowRightIcon, CloseIcon, PlayIcon, QuoteIcon } from "@/components/ui/icons";
 import { disableYouTubeCaptions, youTubePlayerSrc } from "@/cms/utils/youtube";
 import type { ReviewsData } from "@/cms/api/home/reviews";
-import { HomeEyebrow, tgDelay } from "./home-ui";
+import { HomeEyebrow, tgDelay } from "@/components/ui/home-ui";
 
 // S7 · Testimonials (design: app/_home-light/Testimonials.tsx). Carousel with drag/swipe and prev/next
 // buttons; a video card previews on hover and opens a player (Esc / backdrop closes). Video playback

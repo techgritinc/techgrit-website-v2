@@ -8,7 +8,7 @@ import YouTubePreview from "@/components/ui/YouTubePreview";
 import { CloseIcon } from "@/components/ui/icons";
 import { disableYouTubeCaptions, youTubePlayerSrc } from "@/cms/utils/youtube";
 import type { CultureGalleryData, CultureGalleryImage } from "@/cms/api/home/culture-gallery";
-import { HomeButton, HomeEyebrow, tgDelay } from "./home-ui";
+import { HomeButton, HomeEyebrow, tgDelay } from "@/components/ui/home-ui";
 
 // S11 · Life at TechGrit (design: app/_home-light/LifeGallery.tsx). Copy + two CMS buttons beside a
 // three-tile collage: phones = snap carousel, 560–1279px = grid (large tile over two), 1280px+ =

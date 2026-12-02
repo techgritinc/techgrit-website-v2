@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import type { DeliveryEngineData } from "@/cms/api/home/delivery-engine";
 import { ORBIT_FALLBACK } from "./cms-gaps";
-import { HomeEyebrow, tgDelay } from "./home-ui";
+import { HomeEyebrow, tgDelay } from "@/components/ui/home-ui";
 
 // S3 · Meet OrbitAI (design: app/_home-light/OrbitAI.tsx). Left: copy + the OrbitAI animation, which ships as
 // CMS assets (DeliveryEngine -> Orbit Video Light / Dark: GIF/image or video) in the design's 448px square slot.

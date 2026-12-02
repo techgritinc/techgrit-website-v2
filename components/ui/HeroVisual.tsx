@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import type { HeroVisualSources } from "@/cms/api/home/hero";
+import type { HeroVisualSources } from "@/cms/shared/hero-visual";
 
 // Hero right-hand visual: the designer-supplied animated engagement tracker, delivered as transparent
 // WebM videos (one per breakpoint band and theme). It plays once and holds on its last frame, like
@@ -34,12 +34,31 @@ const getBand = (): Band => BANDS.find(([q]) => window.matchMedia(q).matches)?.[
 
 const noop = () => () => {};
 
-export default function HeroVisual({ sources }: { sources: HeroVisualSources }) {
+// `band` pins one file size (What We Do heroes use the desktop files in a fixed box); `boxClassName` replaces the
+// home card's per-band aspect ratios with a fixed box. Image assets (GIF/WebP) render as <img>, videos as <video>.
+const IMAGE_SRC = /\.(gif|webp|png|jpe?g|avif)(\?|$)/i;
+
+export default function HeroVisual({
+  sources,
+  band: pinnedBand,
+  boxClassName,
+  fluid = false,
+  reserveAspect = "16 / 9",
+}: {
+  sources: HeroVisualSources;
+  band?: Band;
+  boxClassName?: string;
+  // `fluid`: full-width box whose height follows the loaded file's own ratio (reserveAspect holds the space until
+  // it loads) — for inline visuals whose dimensions come from the asset, not a fixed card.
+  fluid?: boolean;
+  reserveAspect?: string;
+}) {
   // Server render (and the first client pass) have no band/theme, so the video mounts after hydration;
   // the box reserves the video's aspect ratio per band so nothing shifts.
   const mounted = useSyncExternalStore(noop, () => true, () => false);
   const theme = useSyncExternalStore(subscribeTheme, getTheme, () => "light" as const);
-  const band = useSyncExternalStore(subscribeBand, getBand, () => "desktop" as Band);
+  const liveBand = useSyncExternalStore(subscribeBand, getBand, () => "desktop" as Band);
+  const band = pinnedBand ?? liveBand;
   const [reduced, setReduced] = useState(false);
   // The CSS aspect per band reserves space before load; once a file loads its own ratio wins, so a
   // fallback or a re-exported asset never leaves empty space under the card.
@@ -57,10 +76,30 @@ export default function HeroVisual({ sources }: { sources: HeroVisualSources }) 
 
   return (
     <div
-      className="relative aspect-[650/992] w-full min-[480px]:aspect-[880/1028] min-[820px]:aspect-[660/1000] lg:aspect-[880/1028]"
-      style={ratio ? { aspectRatio: ratio } : undefined}
+      className={
+        boxClassName ??
+        (fluid
+          ? "relative w-full"
+          : "relative aspect-[650/992] w-full min-[480px]:aspect-[880/1028] min-[820px]:aspect-[660/1000] lg:aspect-[880/1028]")
+      }
+      style={
+        boxClassName ? undefined : ratio ? { aspectRatio: ratio } : fluid ? { aspectRatio: reserveAspect } : undefined
+      }
     >
-      {mounted && (
+      {mounted && IMAGE_SRC.test(src) && (
+        // eslint-disable-next-line @next/next/no-img-element -- CMS animated asset (GIF): next/image would freeze it
+        <img
+          key={src}
+          src={src}
+          alt=""
+          onLoad={(e) => {
+            const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
+            if (w && h) setRatio(`${w} / ${h}`);
+          }}
+          className="absolute inset-0 size-full object-contain"
+        />
+      )}
+      {mounted && !IMAGE_SRC.test(src) && (
         <video
           key={src}
           src={src}
