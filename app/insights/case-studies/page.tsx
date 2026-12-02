@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCaseStudiesPageContent } from "@/cms/api/case-studies";
-import { NewsletterPanel } from "@/components/ui/NewsletterPanel";
-import { CaseStudiesHero } from "./_components/case-studies-hero";
+import { ClosingCta } from "@/components/ui/closing-cta";
+import MotionShell from "@/components/ui/MotionShell";
+import PageHero from "@/components/ui/PageHero";
+import { withSource } from "@/lib/routes";
+import { SubscribePanel } from "../_components/subscribe-form";
 import { FeaturedCaseStudy } from "./_components/featured-case-study";
 import { CaseStudiesFilterSection } from "./_components/case-studies-filter-section";
-import { FinalCtaBanner } from "@/components/ui/FinalCtaBanner";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getCaseStudiesPageContent();
@@ -17,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+// v2 light Case Studies page: centred hero, featured case, filter chips + grid, subscribe panel, closing CTA.
 export default async function CaseStudiesPage() {
   const content = await getCaseStudiesPageContent();
   if (!content) notFound();
@@ -29,41 +32,31 @@ export default async function CaseStudiesPage() {
   const featured = cardsSection?.caseStudies.find((caseStudy) => caseStudy.isFeatured);
 
   return (
-    <main>
-      {hero ? (
-        <CaseStudiesHero
-          eyebrow={hero.eyebrow}
-          title={hero.title}
-          titleHighlight={hero.titleHighlight}
-          subtitle={hero.subtitle}
-        />
-      ) : null}
-      {featured ? <FeaturedCaseStudy caseStudy={featured} /> : null}
-      {cardsSection && tabFilters ? (
-        <CaseStudiesFilterSection caseStudies={cardsSection.caseStudies} tabs={tabFilters.tabs} />
-      ) : null}
-      {newsletter ? (
-        <NewsletterPanel
-          content={{
-            heading: newsletter.heading,
-            copy: newsletter.copy,
-            ctaLabel: newsletter.ctaLabel,
-            placeholder: newsletter.placeholder,
-            helperText: newsletter.helperText,
-            successText: newsletter.successText,
-          }}
+    <MotionShell>
+      {hero && <PageHero centered eyebrow={hero.eyebrow} title={hero.title} highlight={hero.titleHighlight} lede={hero.subtitle} />}
+      {featured && <FeaturedCaseStudy caseStudy={featured} />}
+      {cardsSection && tabFilters && <CaseStudiesFilterSection caseStudies={cardsSection.caseStudies} tabs={tabFilters.tabs} />}
+      {newsletter && (
+        <SubscribePanel
           category="case-studies"
+          heading={newsletter.heading}
+          copy={newsletter.copy}
+          cta={newsletter.ctaLabel}
+          placeholder={newsletter.placeholder}
+          helper={newsletter.helperText}
+          success={newsletter.successText}
         />
-      ) : null}
-      {finalCta ? (
-        <FinalCtaBanner
-          title={finalCta.title}
-          titleHighlight={finalCta.titleHighlight}
-          description={finalCta.description}
-          ctaLabel={finalCta.primaryCtaLabel}
-          ctaLink={finalCta.primaryCtaLink}
+      )}
+      {finalCta && (
+        <ClosingCta
+          section={{
+            title: finalCta.title,
+            description: finalCta.description,
+            ctaLabel: finalCta.primaryCtaLabel,
+            ctaLink: withSource(finalCta.primaryCtaLink, "case-studies"),
+          }}
         />
-      ) : null}
-    </main>
+      )}
+    </MotionShell>
   );
 }

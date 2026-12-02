@@ -1,70 +1,32 @@
-import Link from "next/link";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import type { CaseStudyCard } from "@/cms/types/case-studies-types";
-import { ACCENT_VAR, accentMix, categoryAccent } from "@/lib/accent";
-import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
-import { GlassCard } from "@/components/ui/GlassCard";
-import MediaSlot from "@/components/ui/MediaSlot";
+import { CardShell, Media } from "../../_components/card-shell";
+import Badge from "@/components/ui/Badge";
 
+/** Featured case study (v2): large card — copy left, image right from xl; the whole card opens the case study. */
 export function FeaturedCaseStudy({ caseStudy }: { caseStudy: CaseStudyCard }) {
-  const accent = categoryAccent(caseStudy.categorySlug);
-  const accentColor = ACCENT_VAR[accent];
-
   return (
-    <section>
-      <div className="tg-container pt-[32px] pb-[8px] px-[var(--space-15)]">
-        <RevealOnScroll>
-          <Link href={caseStudy.ctaLink} style={{ display: "contents" }}>
-            <GlassCard
-              variant="blogFeatured"
-              hoverBorderColor="hover:border-border-plain"
-              className="relative grid grid-cols-1 tg-md:grid-cols-[1.1fr_0.9fr] !bg-glass-faint !transition-transform !duration-[250ms] !ease-out"
-            >
-              <div className="flex flex-col justify-center gap-4 px-11 py-12">
-                <span
-                  className="inline-flex items-center self-start gap-2 text-[14px] font-bold tracking-[0.1em] uppercase leading-none py-2 px-3 rounded-[30px]"
-                  style={{ background: accentMix(accent, 12), color: accentColor }}
-                >
-                  Featured &middot; {caseStudy.categoryName}
-                </span>
-                <div className="flex flex-wrap items-end gap-3.5">
-                  <span
-                    className="font-display text-[48px] font-bold leading-none tracking-[var(--ls-snug)]"
-                    style={{ color: accentColor }}
-                  >
-                    {caseStudy.featuredValue}
-                  </span>
-                  <span className="pb-2 text-[14px] text-text-soft leading-[normal]">
-                    {caseStudy.featuredLabel}
-                  </span>
-                </div>
-                <h2
-                  title={caseStudy.title}
-                  className="line-clamp-2 text-[clamp(26px,2.8vw,32px)] font-bold leading-[1.15] tracking-[-0.02em]"
-                >
-                  {caseStudy.title}
-                </h2>
-                <p
-                  title={caseStudy.subtitle}
-                  className="line-clamp-2 max-w-[520px] text-[16px] leading-[var(--lh-relaxed)] text-text-dimmer"
-                >
-                  {caseStudy.subtitle}
-                </p>
-                <span className="inline-flex items-center mt-1.5 gap-2 text-[14px] font-bold text-amber-light leading-[normal]">
-                  {caseStudy.ctaLabel} <span aria-hidden="true" className="text-[16px]">&#8594;</span>
-                </span>
-              </div>
-              <div className="relative min-h-[300px]">
-                <MediaSlot
-                  src={caseStudy.image?.url ?? null}
-                  alt={caseStudy.image?.alt || caseStudy.title}
-                  fill
-                  sizes="(max-width: 960px) 100vw, 45vw"
-                />
-              </div>
-            </GlassCard>
-          </Link>
-        </RevealOnScroll>
-      </div>
+    <section className="px-(--container-padding) pb-[48px] pt-2">
+      <CardShell href={caseStudy.ctaLink} className="!grid grid-cols-1 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+        <div className="order-2 flex min-w-0 flex-col justify-center gap-5 p-7 sm:p-10 xl:order-1 xl:p-12">
+          {caseStudy.categoryName && <Badge tone="tag" size="tag">{caseStudy.categoryName}</Badge>}
+          <h2 className="m-0 text-h2-fluid leading-[1.17] font-bold tracking-[-0.02em] text-primary">{caseStudy.title}</h2>
+          {caseStudy.subtitle && <p className="m-0 text-body-fluid leading-[1.55] text-secondary">{caseStudy.subtitle}</p>}
+          {caseStudy.featuredValue && (
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <span className="tg-metric tg-grad-text">{caseStudy.featuredValue}</span>
+              <span className="tg-eyebrow text-muted">{caseStudy.featuredLabel}</span>
+            </div>
+          )}
+          <span className="tg-btn-text w-fit">
+            <span>{caseStudy.ctaLabel}</span>
+            <ArrowRightIcon width={16} height={16} strokeWidth={1.8} />
+          </span>
+        </div>
+        <div className="order-1 min-w-0 xl:order-2">
+          <Media featured image={caseStudy.image ? { url: caseStudy.image.url, alt: caseStudy.image.alt || caseStudy.title } : null} sizes="(min-width: 1140px) 45vw, 100vw" priority />
+        </div>
+      </CardShell>
     </section>
   );
 }

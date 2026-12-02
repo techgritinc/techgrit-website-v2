@@ -1,70 +1,34 @@
-import Link from "next/link";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import type { CaseStudyCard } from "@/cms/types/case-studies-types";
-import { ACCENT_VAR, categoryAccent } from "@/lib/accent";
-import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
-import { GlassCard, GlassCardDescription, GlassCardTitle } from "@/components/ui/GlassCard";
-import MediaSlot from "@/components/ui/MediaSlot";
+import { CardShell, Media } from "../../_components/card-shell";
+import Badge from "@/components/ui/Badge";
 
+function CaseCard({ caseStudy, i }: { caseStudy: CaseStudyCard; i: number }) {
+  return (
+    <CardShell href={caseStudy.ctaLink} i={i}>
+      <Media image={caseStudy.image ? { url: caseStudy.image.url, alt: caseStudy.image.alt || caseStudy.title } : null} sizes="(min-width: 1140px) 33vw, (min-width: 560px) 50vw, 100vw" />
+      <div className="flex flex-1 flex-col gap-3 p-6">
+        {caseStudy.categoryName && <Badge tone="tag" size="tag">{caseStudy.categoryName}</Badge>}
+        {caseStudy.featuredValue && <p className="tg-metric tg-grad-text m-0 mt-2">{caseStudy.featuredValue}</p>}
+        {caseStudy.featuredLabel && <p className="tg-eyebrow m-0 text-muted">{caseStudy.featuredLabel}</p>}
+        <h3 className="m-0 mt-1 line-clamp-3 font-heading-calibri text-[22px] font-semibold leading-[28px] tracking-[-0.02em] text-primary">{caseStudy.title}</h3>
+        {caseStudy.subtitle && <p className="m-0 line-clamp-3 flex-1 text-sm leading-6 text-secondary">{caseStudy.subtitle}</p>}
+        <span className="tg-btn-text mt-auto w-fit">
+          <span>{caseStudy.ctaLabel}</span>
+          <ArrowRightIcon width={16} height={16} strokeWidth={1.8} />
+        </span>
+      </div>
+    </CardShell>
+  );
+}
+
+/** Case-study grid (v2): three-up from 1280, two-up from 560. */
 export function CaseStudiesGrid({ caseStudies }: { caseStudies: CaseStudyCard[] }) {
   return (
-    <section>
-      <div className="tg-container pt-[var(--space-11)] pb-[64px] px-[var(--space-15)]">
-        <RevealOnScroll>
-          <div className="grid grid-cols-1 gap-6 tg-md:grid-cols-3">
-            {caseStudies.map((caseStudy) => {
-              const accent = categoryAccent(caseStudy.categorySlug);
-              const accentColor = ACCENT_VAR[accent];
-
-              return (
-                <Link key={caseStudy.order} href={caseStudy.ctaLink} style={{ display: "contents" }}>
-                  <GlassCard
-                    variant="blogCard"
-                    hoverBorderColor="hover:border-border-plain"
-                    className="flex flex-col !transition-transform !duration-[250ms] !ease-out"
-                  >
-                    <div className="relative h-[150px] overflow-hidden border-b border-border-cover">
-                      <MediaSlot
-                        src={caseStudy.image?.url ?? null}
-                        alt={caseStudy.image?.alt || caseStudy.title}
-                        fill
-                        sizes="(max-width: 960px) 100vw, 33vw"
-                      />
-                    </div>
-                    <div className="flex flex-col flex-1 px-[var(--space-11)] pt-[var(--space-11)] pb-[var(--space-12)]">
-                      <span className="inline-flex items-center gap-2 self-start text-[14px] font-bold tracking-[var(--ls-wider)] uppercase text-text-faded">
-                        <span
-                          className="w-2 h-2 rounded-full inline-block"
-                          style={{ background: accentColor }}
-                        />
-                        {caseStudy.categoryName}
-                      </span>
-                      <GlassCardTitle
-                        variant="blogCard"
-                        title={caseStudy.title}
-                        className="!mt-3 text-primary leading-[1.3] tracking-normal"
-                      >
-                        {caseStudy.title}
-                      </GlassCardTitle>
-                      <div className="flex-1">
-                        <GlassCardDescription
-                          variant="blogCard"
-                          title={caseStudy.subtitle}
-                          className="!mt-[8px] leading-[var(--lh-relaxed)] text-text-soft"
-                        >
-                          {caseStudy.subtitle}
-                        </GlassCardDescription>
-                      </div>
-                      <span className="inline-flex items-center mt-[16px] gap-[8px] text-[14px] font-bold text-amber-light">
-                        {caseStudy.ctaLabel} <span aria-hidden="true">&#8594;</span>
-                      </span>
-                    </div>
-                  </GlassCard>
-                </Link>
-              );
-            })}
-          </div>
-        </RevealOnScroll>
-      </div>
-    </section>
+    <div data-tg="fade" className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+      {caseStudies.map((caseStudy, i) => (
+        <CaseCard key={caseStudy.order} caseStudy={caseStudy} i={i} />
+      ))}
+    </div>
   );
 }

@@ -1,74 +1,39 @@
-import Image from "next/image";
-import { GlassCard, GlassCardDescription, GlassCardTitle } from "@/components/ui/GlassCard";
-import { NetworkNodeIcon } from "@/components/ui/icons";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import type { FeaturedPost as FeaturedPostContent } from "../_data/types";
-import { CardLink } from "@/components/ui/CardLink";
+import { CardShell, Media, meta } from "../../_components/card-shell";
+import Badge from "@/components/ui/Badge";
 
+/** Featured post (v2): large card — copy left, image right from xl; the whole card opens the post. */
 export function FeaturedPost({ post }: { post: FeaturedPostContent }) {
   return (
-    <section>
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) pt-tg-11 pb-tg-4">
-        <CardLink href={post.href} style={{ display: "contents" }}>
-          <GlassCard
-            variant="blogFeatured"
-            hoverBorderColor=""
-            className="grid grid-cols-[1.05fr_0.95fr] items-stretch max-tg-md:grid-cols-1"
-          >
-            <div className="flex flex-col justify-center gap-4 py-12 px-11 leading-[normal]">
-              <span className="self-start inline-flex items-center gap-2 rounded-full bg-overlay-orange px-3 py-1.5 text-12 font-bold tracking-wider text-amber-light uppercase">
-                {post.topic}
+    <section className="px-(--container-padding) pb-[48px] pt-2">
+      <CardShell href={post.href} className="!grid grid-cols-1 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+        <div className="order-2 flex min-w-0 flex-col justify-center gap-5 p-7 sm:p-10 xl:order-1 xl:p-12">
+          <Badge tone="tag" size="tag">{post.topic}</Badge>
+          <h2 className="m-0 text-h2-fluid leading-[1.17] font-bold tracking-[-0.02em] text-primary">{post.title}</h2>
+          <p className="m-0 text-body-fluid leading-[1.55] text-secondary">{post.excerpt}</p>
+          {post.author.name && (
+            <div className="flex items-center gap-3">
+              <span className="tg-avatar" aria-hidden="true">
+                {post.author.initials}
               </span>
-              <GlassCardTitle variant="blogFeatured" title={post.title} className="!mt-0 leading-[var(--lh-snug)]">
-                {post.title}
-              </GlassCardTitle>
-              <GlassCardDescription variant="blogFeatured" title={post.excerpt} className="!mt-0">
-                {post.excerpt}
-              </GlassCardDescription>
-              <div className="mt-2 flex items-center gap-3.5">
-                <div className="flex size-tg-42 shrink-0 items-center justify-center rounded-full bg-[image:var(--gradient-brand)] text-xs font-bold text-on-brand leading-[normal]">
-                  {post.author.initials}
-                </div>
-                <div className="leading-[normal]">
-                  <div className="text-[14px] leading-[normal] font-bold text-primary">{post.author.name}</div>
-                  <div className="text-[14px] leading-[normal] text-muted">
-                    {post.author.role}
-                    {post.author.role && post.readTime && " · "}
-                    {post.readTime}
-                  </div>
-                </div>
+              <div>
+                <p className="m-0 text-[15px] font-semibold leading-5 text-primary">{post.author.name}</p>
+                <p className="tg-caption m-0 text-muted">{meta(post.author.role, post.readTime)}</p>
               </div>
-              <span className="mt-2 inline-flex w-fit items-center gap-2 text-[14px] font-bold text-amber-light">
-                {post.ctaLabel} <span aria-hidden="true" className="text-[16px]">&rarr;</span>
-              </span>
             </div>
-
-            <div className="relative flex min-h-tg-320 items-center justify-center overflow-hidden bg-[image:var(--gradient-blog-featured)]">
-              {post.image ? (
-                <Image
-                  src={post.image.url}
-                  alt={post.image.alternativeText}
-                  fill
-                  sizes="(min-width: 960px) 45vw, 100vw"
-                  priority
-                  className="object-cover"
-                />
-              ) : (
-                <>
-                  <div
-                    aria-hidden="true"
-                    className="absolute size-tg-300 rounded-full bg-overlay-orange-22 blur-glow-md"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 [background-image:radial-gradient(var(--color-glass-strong)_1px,transparent_1.5px)] [background-size:22px_22px]"
-                  />
-                  <NetworkNodeIcon className="relative" />
-                </>
-              )}
-            </div>
-          </GlassCard>
-        </CardLink>
-      </div>
+          )}
+          {post.href && (
+            <span className="tg-btn-text w-fit">
+              <span>{post.ctaLabel}</span>
+              <ArrowRightIcon width={16} height={16} strokeWidth={1.8} />
+            </span>
+          )}
+        </div>
+        <div className="order-1 min-w-0 xl:order-2">
+          <Media featured image={post.image ? { url: post.image.url, alt: post.image.alternativeText } : null} sizes="(min-width: 1140px) 45vw, 100vw" priority />
+        </div>
+      </CardShell>
     </section>
   );
 }

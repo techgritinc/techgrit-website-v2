@@ -5,8 +5,8 @@ import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
 
 // v2 closing CTA ("Step into an AI-first Future") — global component, ported from the design's shared closing-CTA
 // card (what-we-do/_light-shared/Cta.tsx, industries/_light IndCta, dai-cta styling). Content comes from the
-// page's CMS `cta-banner` section; every part renders only when the CMS supplies it. The old `final-cta.tsx` /
-// `FinalCtaBanner.tsx` keep serving pages until each one is revamped onto this component.
+// page's CMS `cta-banner` section; every part renders only when the CMS supplies it. The old `final-cta.tsx`
+// keeps serving pages until each one is revamped onto this component.
 export interface ClosingCtaContent {
   eyebrow?: string;
   title: string;

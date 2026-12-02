@@ -1,13 +1,10 @@
 import Button from "@/components/ui/Button";
 import { ArrowUpRightIcon, PlayIcon } from "@/components/ui/icons";
+import Badge from "@/components/ui/Badge";
 import type { ReleasedSession } from "../_data/types";
 import { SessionThumb } from "./session-thumb";
 
 const isLink = (href: string) => /^https?:/i.test(href);
-
-// Tag pill (design: .ins-tag).
-const TAG =
-  "inline-flex w-fit max-w-full items-center rounded-full border border-border-orange-40 bg-overlay-orange-08 px-3 py-1.5 text-[12px] font-semibold uppercase leading-4 tracking-[0.08em] text-primary";
 
 function PlayBadge({ big }: { big?: boolean }) {
   return (
@@ -44,7 +41,7 @@ export function SessionCard({ s, i }: { s: ReleasedSession; i: number }) {
     <>
       <Thumb s={s} />
       <div className="flex flex-1 flex-col gap-3 p-6">
-        <span className={TAG}>{s.statusLabel}</span>
+        <Badge tone="tag" size="tag">{s.statusLabel}</Badge>
         <h3 className="line-clamp-3 m-0 font-heading-calibri tracking-[-0.02em] text-[22px] font-semibold leading-[28px] text-primary">{s.title}</h3>
         <p className="line-clamp-3 m-0 flex-1 text-sm leading-6 text-secondary">{s.description}</p>
         {live && (
@@ -85,7 +82,7 @@ export function LatestSession({ s }: { s: ReleasedSession }) {
           </div>
         )}
         <div className="flex min-w-0 flex-col justify-center gap-5 p-7 sm:p-10 xl:p-12">
-          <span className={TAG}>{s.statusLabel}</span>
+          <Badge tone="tag" size="tag">{s.statusLabel}</Badge>
           <h2 className="m-0 text-h2-fluid leading-[1.17] font-bold tracking-[-0.02em] text-primary">{s.title}</h2>
           <p className="m-0 text-body-fluid leading-[1.55] text-secondary">{s.description}</p>
           {live && (

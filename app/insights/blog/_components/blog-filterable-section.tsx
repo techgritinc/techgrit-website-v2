@@ -1,6 +1,6 @@
-import Button from "@/components/ui/Button";
+import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
-import { BlogFilterBar } from "./blog-filter-bar";
+import { TopicFilter } from "./topic-filter";
 import { BlogPostGrid } from "./blog-post-grid";
 import type { BlogPost, Topic } from "../_data/types";
 
@@ -17,27 +17,23 @@ export function BlogFilterableSection({
   activeCategory: string;
   defaultCategory: string;
 }) {
-  const resetHref =
-    defaultCategory === "all" ? `${ROUTES.blog}/` : `${ROUTES.blog}/?category=${defaultCategory}`;
+  const resetHref = defaultCategory === "all" ? `${ROUTES.blog}/` : `${ROUTES.blog}/?category=${defaultCategory}`;
 
   return (
-    <>
-      <BlogFilterBar topics={topics} activeCategory={activeCategory} />
-
+    <section className="px-(--container-padding) pb-[36px] pt-4 lg:pb-[96px]">
+      {topics.length > 0 && <TopicFilter topics={topics} activeCategory={activeCategory} />}
       <div aria-live="polite" aria-atomic="true">
         {posts.length === 0 ? (
-          <section>
-            <div className="tg-container py-[var(--space-11)] px-[var(--space-15)] flex flex-col items-center gap-4 text-center">
-              <p className="text-[16px] text-text-soft">No posts match this topic yet.</p>
-              <Button href={resetHref} variant="ghost" size="sm">
-                Reset filter
-              </Button>
-            </div>
-          </section>
+          <div className="flex flex-col items-center gap-4 py-16 text-center">
+            <p className="m-0 text-body-fluid leading-[1.55] text-secondary">No posts match this topic yet.</p>
+            <Link href={resetHref} className="tg-btn-text">
+              Reset filter
+            </Link>
+          </div>
         ) : (
           <BlogPostGrid posts={posts} />
         )}
       </div>
-    </>
+    </section>
   );
 }

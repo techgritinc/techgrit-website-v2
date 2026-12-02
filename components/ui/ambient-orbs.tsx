@@ -27,31 +27,11 @@ export function AmbientOrbs() {
     );
   }
 
-  if (pathname === `${ROUTES.caseStudies}/`) {
-    return (
-      <div key="case-studies" aria-hidden="true" className="bg-ambient-orbs fixed inset-0 z-0 pointer-events-none">
-        <span className="absolute top-[-160px] right-[-120px] w-[560px] h-[560px] rounded-full bg-overlay-orange blur-[120px] animate-[tgorb_16s_ease-in-out_infinite]" />
-        <span className="absolute top-[1100px] left-[-180px] w-[520px] h-[520px] rounded-full bg-overlay-orange-10 blur-[130px] animate-[tgorb_20s_ease-in-out_infinite_reverse]" />
-        <span className="absolute bottom-[-160px] left-[40%] w-[600px] h-[600px] rounded-full bg-overlay-teal-08 blur-[140px] animate-[tgorb_22s_ease-in-out_infinite]" />
-      </div>
-    );
-  }
-
-  // detail page's own 2-orb set (distinct from the list page's 3-orb set above).
-  if (pathname?.startsWith(ROUTES.caseStudies)) {
-    return (
-      <div key="case-study-detail" aria-hidden="true" className="bg-ambient-orbs fixed inset-0 z-0 pointer-events-none">
-        <span className="absolute top-[-160px] right-[-120px] w-[560px] h-[560px] rounded-full bg-overlay-orange blur-[120px] animate-[tgorb_16s_ease-in-out_infinite]" />
-        <span className="absolute top-[35%] left-[-220px] w-[560px] h-[560px] rounded-full bg-overlay-amber-light-10 blur-[140px] animate-[tgorb_20s_ease-in-out_infinite_reverse]" />
-      </div>
-    );
-  }
-
   // The homepage renders its own reference-exact 4-orb, all-warm-toned variant
   // below instead of the default 3-orb set (which includes a blue orb the
   // homepage reference explicitly avoids) — see TechGrit Homepage.dc.html
   // lines 148-158 and plan.md's "Homepage ambient orbs" item.
-  if (pathname === "/" || pathname?.startsWith("/insights/blog")) {
+  if (pathname === "/") {
     return (
       <div key="home" aria-hidden="true" className="bg-ambient-orbs fixed inset-0 z-0 pointer-events-none">
         <span className="absolute -top-45 -right-35 h-155 w-155 rounded-full bg-overlay-orange-18 blur-[130px] animate-[tgorb_16s_ease-in-out_infinite]" />
@@ -61,6 +41,9 @@ export function AmbientOrbs() {
       </div>
     );
   }
+
+  // Blog and Case Studies (listings, articles and their drafts) are v2 "light" pages: the design draws no ambient orbs.
+  if (pathname?.startsWith("/insights/blog") || pathname?.startsWith(ROUTES.caseStudies) || pathname?.startsWith("/preview/insights/")) return null;
 
   // Webinar and Whitepapers are v2 "light" pages: the design draws no ambient orbs.
   if (pathname?.startsWith("/insights/webinar") || pathname?.startsWith("/insights/whitepapers")) return null;
