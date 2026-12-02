@@ -74,14 +74,9 @@ export function AmbientOrbs() {
     );
   }
 
-  if (pathname?.startsWith(ROUTES.contactUs)) {
-    return (
-      <div key="contact" aria-hidden="true" className="bg-ambient-orbs-contact fixed inset-0 z-0 pointer-events-none">
-        <span className="absolute -top-40 -right-30 h-140 w-140 rounded-full bg-overlay-orange-13 blur-[120px] animate-[tgorb_16s_ease-in-out_infinite]" />
-        <span className="absolute -bottom-50 -left-45 h-140 w-140 rounded-full bg-overlay-amber-light-10 blur-[140px] animate-[tgorb_20s_ease-in-out_infinite_reverse]" />
-      </div>
-    );
-  }
+  // Contact is a v2 "light" page (design: lib/light-routes.ts → AmbientOrbs returns null). It draws
+  // its own hero glow, so the site-wide orb layer must not paint behind it.
+  if (pathname?.startsWith(ROUTES.contactUs)) return null;
 
   // Managed Services' own reference-exact 4-orb set (TechGrit Managed Services.dc.html lines
   // 141-146) — same geometry/opacities as the shared /what-we-do/ set below, but with a violet

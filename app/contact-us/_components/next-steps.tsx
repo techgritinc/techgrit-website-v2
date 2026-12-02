@@ -1,27 +1,22 @@
+import SectionHeader from "@/components/ui/SectionHeader";
 import type { NextStepsSection } from "@/cms/types/contact-types";
 
+/** "What happens next": hairline numbered columns on a tinted band (v2 "Principle" columns). */
 export default function NextSteps({ section }: { section: NextStepsSection }) {
+  const grid =
+    section.steps.length === 4 ? "sm:grid-cols-2 xl:grid-cols-4" : section.steps.length === 2 ? "sm:grid-cols-2" : "md:grid-cols-2 xl:grid-cols-3";
   return (
-    <div className="border-t border-border-subtle pt-11 leading-[normal]">
-      <h2 className="text-[clamp(24px,2.8vw,32px)] tracking-[-0.03em] text-center leading-[normal]">
-        {section.title}
-      </h2>
-      <div className="grid grid-cols-1 tg-md:grid-cols-[repeat(3,1fr)] mt-8.5 gap-6">
-        {section.steps.map((step) => (
-          <div
-            key={step.order}
-            className="relative bg-glass border border-border rounded-[18px] px-6.5 py-7 leading-[normal]"
-          >
-            <span className="text-[14px] font-bold text-amber-light leading-[normal] tracking-normal">
-              {step.stepLabel}
-            </span>
-            <h3 className="mt-3 text-[18px] leading-[normal] tracking-normal">{step.title}</h3>
-            <p className="mt-2 text-[14px] leading-[1.6] text-white/[0.62] tracking-normal">
-              {step.subtitle}
-            </p>
-          </div>
+    <section className="tg-band px-(--container-padding) py-[28px] lg:py-[88px]">
+      <SectionHeader title={section.title} wide />
+      <ul data-tg="fade" className={`m-0 mt-8 grid list-none gap-x-10 gap-y-7 p-0 md:mt-12 md:gap-y-10 ${grid}`}>
+        {section.steps.map((s, i) => (
+          <li key={s.order} className="tg-req tg-rv flex flex-col gap-3 pt-6" style={{ ["--tg-d" as string]: `${i * 80}ms` }}>
+            <span className="tg-mono-label tg-grad-text">{s.stepLabel}</span>
+            <p className="m-0 text-[22px] font-semibold leading-[28px] text-primary">{s.title}</p>
+            {s.subtitle && <p className="m-0 text-[16px] leading-6 text-secondary">{s.subtitle}</p>}
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 }

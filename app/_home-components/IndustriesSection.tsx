@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/icons";
+import { ArrowRightIcon, ArrowUpRightStrokeIcon } from "@/components/ui/icons";
 import type { FutureIndustryData } from "@/cms/api/home/future-industry";
 import { HomeEyebrow, HomeGradLink, tgDelay } from "./home-ui";
 
@@ -52,7 +52,7 @@ export default function IndustriesSection({ data }: { data: FutureIndustryData }
                 <span className="tg-body-s max-w-[560px] text-secondary">{r.description}</span>
               </span>
               <span className="tg-row-arrow hidden size-12 shrink-0 items-center justify-center rounded-full border border-border-ghost sm:flex">
-                {on ? <ArrowRightIcon width={24} height={24} strokeWidth={1.6} /> : <ArrowUpRightIcon width={24} height={24} strokeWidth={1.6} />}
+                {on ? <ArrowRightIcon width={24} height={24} strokeWidth={1.6} /> : <ArrowUpRightStrokeIcon width={24} height={24} strokeWidth={1.6} />}
               </span>
             </a>
           );

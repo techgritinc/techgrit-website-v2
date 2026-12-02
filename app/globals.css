@@ -111,12 +111,21 @@
   --color-nav-glass-scrolled: var(--color-nav-glass-scrolled);
   --color-nav-hover-06: var(--color-nav-hover-06);
   --color-border-25: var(--color-border-25);
+  --color-border-orange-40: var(--color-border-orange-40);
+  --color-error-warm: var(--color-error-warm);
+  --text-hero-fluid: var(--text-hero-fluid);
+  --text-h2-fluid: var(--text-h2-fluid);
+  --text-body-l-fluid: var(--text-body-l-fluid);
+  --text-body-fluid: var(--text-body-fluid);
+  --ease-enter: var(--ease-enter);
+  --ease-standard: var(--ease-standard);
   --color-live-pill: var(--color-live-pill);
   --color-border-16: var(--color-border-16);
   --background-image-cta-eyebrow: var(--gradient-text-70);
   --background-image-cookie-save: var(--gradient-cookie-save);
   --color-nav-active: var(--tg-bg-nav-active);
   --background-image-brand-70: var(--gradient-brand-70);
+  --background-image-text-70: var(--gradient-text-70);
   --background-image-announce-tint: var(--gradient-announce-tint);
   --color-overlay-orange: var(--color-overlay-orange);
   --color-overlay-orange-soft: var(--color-overlay-orange-soft);
@@ -1638,6 +1647,139 @@
     0% { box-shadow: 0 0 0 0 rgba(30, 123, 52, 0.45); }
     70%, 100% { box-shadow: 0 0 0 8px rgba(30, 123, 52, 0); }
   }
+}
+
+/* ----------------------------------------------------------
+ * v2 PAGE FOUNDATION — shared by the light v2 pages (first consumer: Contact).
+ * Ported from the design repo's home-light.css / dai.css / ind.css / ins.css;
+ * every value is routed through production tokens (no --hl-* / --am-* / --dai-*).
+ * ---------------------------------------------------------- */
+@layer components {
+  /* Entrance system. ScrollMotion adds .tg-js to the .tg-motion root; the hidden pre-enter
+     state only exists under .tg-js, so nothing stays invisible if JS fails. */
+  [data-tg] {
+    transition:
+      opacity 600ms var(--ease-enter) var(--tg-d, 0ms),
+      transform 600ms var(--ease-enter) var(--tg-d, 0ms);
+  }
+  .tg-js [data-tg]:not([data-in]) { opacity: 0; }
+  .tg-js [data-tg="rise"]:not([data-in]) { transform: translateY(24px); }
+  .tg-js [data-tg="rise-sm"]:not([data-in]) { transform: translateY(12px); }
+  .tg-js [data-tg="settle"]:not([data-in]) { transform: scale(0.98); }
+  .tg-js [data-tg="fade"]:not([data-in]) { transform: none; }
+
+  /* Staggered child reveal inside a [data-tg] parent (design: .ind-rv). */
+  [data-tg][data-in] .tg-rv { animation: tgrv 600ms var(--ease-enter) var(--tg-d, 0ms) backwards; }
+  .tg-js [data-tg]:not([data-in]) .tg-rv { opacity: 0; }
+  @keyframes tgrv { from { opacity: 0; transform: translateY(24px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-tg] { transition: opacity 150ms linear !important; transition-delay: 0ms !important; }
+    .tg-js [data-tg]:not([data-in]) { transform: none !important; }
+    [data-tg][data-in] .tg-rv { animation: none; }
+    .tg-js [data-tg]:not([data-in]) .tg-rv { opacity: 1; }
+  }
+
+  /* Focus ring on the v2 page surface: 2px accent, 2px offset, never removed. */
+  .tg-motion :is(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 2px;
+  }
+
+  /* Type helpers (design: hl-mono-label / hl-caption / hl-eyebrow). */
+  .tg-mono-label { font: 500 14px/20px var(--font-body); letter-spacing: 0.5px; }
+  .tg-caption { font: 400 14px/20px var(--font-body); }
+  .tg-eyebrow { font: 600 14px/20px var(--font-body); letter-spacing: 2px; text-transform: uppercase; }
+  .tg-grad-text {
+    background-image: var(--gradient-text-70);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Hero corner glow — one-off decorative radial (design --am-glow, accent tint at 20%). */
+  .tg-hero-glow {
+    pointer-events: none;
+    position: absolute;
+    right: -120px;
+    top: -120px;
+    height: 600px;
+    width: 900px;
+    background: radial-gradient(50% 50% at 50% 50%, rgb(var(--tg-accent-tint-rgb) / 0.2) 0%, rgb(var(--tg-accent-tint-rgb) / 0.06) 50%, rgb(var(--tg-accent-tint-rgb) / 0) 100%);
+  }
+
+  /* Text CTA: label + arrow, underline grows on hover (design: hl-btn-text). */
+  .tg-btn-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    font: 600 18px/24px var(--font-body);
+    color: var(--color-text-primary);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    background: none;
+    border: 0;
+  }
+  .tg-btn-text > span {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 220ms var(--ease-standard);
+  }
+  .tg-btn-text:hover > span, .tg-btn-text:focus-visible > span { background-size: 100% 1.5px; }
+  .tg-btn-text svg { flex: none; transition: transform 150ms var(--ease-standard); }
+  .tg-btn-text:hover svg { transform: translateX(4px); }
+  @media (max-width: 559px) {
+    .tg-btn-text { max-width: 100%; text-align: left; font-size: 16px; }
+  }
+  @media (max-width: 1139px) {
+    .tg-btn-text { min-height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tg-btn-text > span, .tg-btn-text svg { transition: none; }
+  }
+
+  /* Surfaces */
+  .tg-panel { position: relative; overflow: hidden; border-radius: var(--radius-28); border: 1px solid var(--color-border); background: var(--tg-bg-raised); }
+  .tg-panel::before { content: ""; position: absolute; right: -60px; bottom: -80px; width: 460px; height: 340px; background: radial-gradient(closest-side, var(--color-overlay-orange-12), rgb(var(--tg-accent-tint-rgb) / 0)); pointer-events: none; }
+  .tg-feat { position: relative; overflow: hidden; border: 1px solid var(--color-border-orange-40); border-radius: var(--radius-28); background: var(--tg-bg-surface); }
+  .tg-feat::before { content: ""; position: absolute; left: 50%; top: 50%; width: 520px; height: 360px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, var(--color-overlay-orange-13), rgb(var(--tg-accent-tint-rgb) / 0)); pointer-events: none; }
+  .tg-chipico { flex: none; display: flex; width: 44px; height: 44px; padding: 10px; border-radius: var(--radius-lg); background: var(--color-overlay-orange-10); }
+  .tg-band { background: var(--tg-bg-section-alt); border-top: 1px solid var(--color-border-subtle); border-bottom: 1px solid var(--color-border-subtle); }
+  .tg-req { border-top: 1px solid var(--color-border-14); }
+
+  /* Form controls */
+  .tg-input {
+    width: 100%;
+    min-width: 0;
+    padding: 15px 18px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-18);
+    background: var(--tg-bg-surface);
+    font: 400 16px/24px var(--font-body);
+    color: var(--color-text-primary);
+    transition: border-color 150ms var(--ease-standard), box-shadow 150ms var(--ease-standard);
+  }
+  .tg-input::placeholder { color: var(--color-text-placeholder); }
+  .tg-input:focus { outline: none; border-color: var(--color-orange); box-shadow: 0 0 0 3px var(--color-overlay-orange-18); }
+  .tg-input[aria-invalid="true"] { border-color: var(--color-error-warm); }
+  .tg-chip {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-14);
+    background: var(--color-glass);
+    font: 500 15px/20px var(--font-body);
+    color: var(--color-text-primary);
+    white-space: nowrap;
+    transition: border-color 150ms var(--ease-standard), background-color 150ms var(--ease-standard);
+  }
+  .tg-chip:hover { border-color: var(--color-orange); }
+  .tg-chip[aria-pressed="true"] { background: var(--gradient-brand-70); border-color: transparent; color: var(--color-badge-text); font-weight: 600; }
 }
 
 /* ----------------------------------------------------------
