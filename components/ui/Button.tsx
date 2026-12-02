@@ -9,6 +9,8 @@ type SharedProps = {
   size?: ButtonSize;
   children: ReactNode;
   className?: string;
+  /** "v2" paints the primary fill at the v2 design's own 70.9° Linear Primary angle instead of the shared 135°. */
+  gradient?: "default" | "v2";
 };
 
 type ButtonAsButton = SharedProps &
@@ -62,10 +64,14 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
  * markup; styling is Tailwind utility classes referencing tokens.css custom
  * properties, not globals.css's .btn* classes (see plan.md Constitution Check). */
 export default function Button(props: ButtonProps) {
-  const { variant = "primary", size = "md", className, children, href, ...rest } = props;
+  const { variant = "primary", size = "md", gradient = "default", className, children, href, ...rest } = props;
+  const variantClasses =
+    variant === "primary" && gradient === "v2"
+      ? VARIANT_CLASSES.primary.replace("bg-[image:var(--gradient-brand)]", "bg-brand-70")
+      : VARIANT_CLASSES[variant];
   const classes = [
     BASE,
-    VARIANT_CLASSES[variant],
+    variantClasses,
     variant === "primary" ? PRIMARY_SHADOW_CLASSES[size] : "",
     SIZE_CLASSES[size],
     className,

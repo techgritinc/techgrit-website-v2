@@ -14,6 +14,8 @@ type FormFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "id" | "classN
   inputClassName?: string;
   /** When provided, completely replaces the default INPUT_BASE styles instead of appending. */
   inputBaseClassName?: string;
+  /** Marks a non-required field "· optional" next to its (visible) label. */
+  optional?: boolean;
 };
 
 export const INPUT_BASE =
@@ -32,6 +34,7 @@ export default function FormField({
   reserveErrorSpace = false,
   inputClassName,
   inputBaseClassName,
+  optional = false,
   type = "text",
   multiline = false,
   rows = 4,
@@ -55,6 +58,7 @@ export default function FormField({
       >
         {label}
         {required && !hideLabel && REQUIRED_ASTERISK}
+        {optional && !required && !hideLabel && <span className="font-normal text-muted"> · optional</span>}
       </label>
       {multiline ? (
         <textarea
