@@ -6,6 +6,7 @@ import MediaSlot from "@/components/ui/MediaSlot";
 import AutoplayVideo from "@/components/ui/AutoplayVideo";
 import YouTubePreview from "@/components/ui/YouTubePreview";
 import { SectionEyebrow } from "@/components/ui/section-eyebrow";
+import SectionHeader from "@/components/ui/SectionHeader";
 import { CloseIcon, PlayIcon } from "@/components/ui/icons";
 import { DEFAULT_CULTURE_GALLERY_DATA } from "@/cms/api/home/culture-gallery";
 import { disableYouTubeCaptions, youTubePlayerSrc } from "@/cms/utils/youtube";
@@ -45,6 +46,8 @@ interface LifeGalleryProps {
    * auto-scrolling strip that drifts leftward (tgmarquee keyframe). Home/Careers don't
    * pass this and keep the plain grid. */
   autoScroll?: boolean;
+  /** v2 bento collage (first tile large) under the shared two-column section header. Default keeps the existing layouts. */
+  layout?: "default" | "bento";
 }
 
 /** Every video tile (in any of the three layout modes below) is clickable — it opens the
@@ -57,7 +60,11 @@ function GalleryTile({
   aspectClassName = "aspect-[3/4]",
   videoFit = "cover",
   previewPortalTarget,
+  bento = false,
+  style,
 }: {
+  bento?: boolean;
+  style?: React.CSSProperties;
   item: LifeGalleryImage;
   /** Identifies this specific tile, distinct from `item.id` when the same item renders
    * more than once (the autoScroll marquee duplicates its list) — without it, opening
@@ -91,8 +98,11 @@ function GalleryTile({
       role={isVideo ? "button" : undefined}
       tabIndex={isVideo ? 0 : undefined}
       aria-label={isVideo ? `Play ${item.alt || "video"} with sound` : undefined}
+      style={style}
       className={[
-        "group relative m-0 overflow-hidden rounded-xl border border-border-8 bg-glass-3 transition-transform duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] hover:-translate-y-1",
+        bento
+          ? "tg-tile tg-rv group m-0 !p-0"
+          : "group relative m-0 overflow-hidden rounded-xl border border-border-8 bg-glass-3 transition-transform duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] hover:-translate-y-1",
         aspectClassName,
         isVideo ? "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-orange" : "",
       ]
@@ -119,9 +129,69 @@ function GalleryTile({
           </div>
         </>
       ) : (
-        <MediaSlot src={item.src} alt={item.alt} fill sizes="(max-width: 960px) 50vw, 25vw" />
+        <MediaSlot
+          src={item.src}
+          alt={item.alt}
+          fill
+          sizes={bento ? "(min-width: 1140px) 25vw, 50vw" : "(max-width: 960px) 50vw, 25vw"}
+          className={bento ? "transition-transform duration-500 group-hover:scale-[1.04]" : undefined}
+        />
       )}
     </figure>
+  );
+}
+
+/** Click-to-play lightbox shared by every layout (plays the tile's video with sound). */
+function PreviewLightbox({
+  item: previewItem,
+  onClose,
+  setContainer,
+  aboveCookie = false,
+}: {
+  /** Keep the cookie banner visible above the lightbox (Careers). Default keeps the modal layer. */
+  aboveCookie?: boolean;
+  item: LifeGalleryImage;
+  onClose: () => void;
+  setContainer: (node: HTMLDivElement | null) => void;
+}) {
+  const item = previewItem;
+  return (
+    <div
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${item.alt || "Video"} preview`}
+      // Backdrop is dark in both themes (--color-modal-backdrop), so pin the dark theme
+      // for the close button inside it.
+      data-theme="dark"
+      className={`fixed inset-0 ${aboveCookie ? "z-[var(--z-lightbox)]" : "z-[var(--z-modal)]"} flex items-center justify-center bg-modal-backdrop p-6 backdrop-blur-md`}
+    >
+      <div onClick={(event) => event.stopPropagation()} className="relative w-full max-w-[900px]">
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="absolute -top-12 right-0 flex h-10.5 w-10.5 items-center justify-center rounded-full border border-border-22 bg-glass-10 text-white outline-none"
+        >
+          <CloseIcon />
+        </button>
+        {item.youtubeId ? (
+          <div className="relative aspect-video overflow-hidden rounded-xl bg-ink">
+            <iframe
+              src={youTubePlayerSrc(item.youtubeId)}
+              onLoad={disableYouTubeCaptions}
+              title={`${item.alt || "Life at TechGrit"} video`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              className="absolute inset-0 h-full w-full border-0"
+            />
+          </div>
+        ) : (
+          <div ref={setContainer} className="relative aspect-video overflow-hidden rounded-xl bg-ink" />
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -140,6 +210,7 @@ export default function LifeGallery({
   secondaryBtnLink = DEFAULT_CULTURE_GALLERY_DATA.secondaryBtn.href,
   videoOnly = false,
   autoScroll = false,
+  layout = "default",
 }: LifeGalleryProps) {
   const displayImages = videoOnly ? images.filter((item) => item.type === "video") : images;
   const [previewItem, setPreviewItem] = useState<LifeGalleryImage | null>(null);
@@ -164,6 +235,40 @@ export default function LifeGallery({
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [previewItem]);
+
+  if (layout === "bento") {
+    // Tiles need a file or a YouTube link; the first is large, and an even count ends on a wide tile.
+    const items = displayImages.filter((p) => p.src || p.youtubeId).slice(0, 7);
+    if (!items.length) return null;
+    return (
+      <section id={id} className="px-(--container-padding) py-[32px] lg:py-[120px]">
+        <SectionHeader eyebrow={eyebrow} title={heading.replace(/\.$/, "")} lede={description} wide />
+        <div data-tg="fade" className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:mt-12 lg:grid-cols-4">
+          {items.map((item, i) => {
+            const aspect =
+              i === 0
+                ? "col-span-2 row-span-2 aspect-square sm:aspect-[4/3] lg:aspect-auto"
+                : i === items.length - 1 && items.length % 2 === 0
+                  ? "col-span-2 aspect-[8/3]"
+                  : "aspect-[4/3]";
+            return (
+              <GalleryTile
+                key={item.id}
+                bento
+                item={item}
+                tileKey={item.id}
+                onPreview={openPreview}
+                aspectClassName={aspect}
+                style={{ ["--tg-d" as string]: `${i * 70}ms` }}
+                previewPortalTarget={previewTileKey === item.id ? modalVideoContainer : undefined}
+              />
+            );
+          })}
+        </div>
+        {previewItem && <PreviewLightbox item={previewItem} onClose={closePreview} setContainer={setModalVideoContainer} aboveCookie />}
+      </section>
+    );
+  }
 
   return (
     <section id={id} className="relative scroll-mt-[96px]">
@@ -249,44 +354,7 @@ export default function LifeGallery({
         )}
       </div>
 
-      {previewItem && (
-        <div
-          onClick={closePreview}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${previewItem.alt || "Video"} preview`}
-          // Backdrop is dark in both themes (--color-modal-backdrop), so pin the dark theme
-          // for the close button inside it.
-          data-theme="dark"
-          className="fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-modal-backdrop p-6 backdrop-blur-md"
-        >
-          <div onClick={(event) => event.stopPropagation()} className="relative w-full max-w-[900px]">
-            <button
-              type="button"
-              onClick={closePreview}
-              aria-label="Close"
-              className="absolute -top-12 right-0 flex h-10.5 w-10.5 items-center justify-center rounded-full border border-border-22 bg-glass-10 text-white outline-none"
-            >
-              <CloseIcon />
-            </button>
-            {previewItem.youtubeId ? (
-              <div className="relative aspect-video overflow-hidden rounded-xl bg-ink">
-                <iframe
-                  src={youTubePlayerSrc(previewItem.youtubeId)}
-                  onLoad={disableYouTubeCaptions}
-                  title={`${previewItem.alt || "Life at TechGrit"} video`}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                  className="absolute inset-0 h-full w-full border-0"
-                />
-              </div>
-            ) : (
-              <div ref={setModalVideoContainer} className="relative aspect-video overflow-hidden rounded-xl bg-ink" />
-            )}
-          </div>
-        </div>
-      )}
+      {previewItem && <PreviewLightbox item={previewItem} onClose={closePreview} setContainer={setModalVideoContainer} />}
     </section>
   );
 }

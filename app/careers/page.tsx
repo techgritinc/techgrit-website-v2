@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import MotionShell from "@/components/ui/MotionShell";
 import LifeGallery from "../_home-components/LifeGallery";
 import { CareersHero } from "./_components/CareersHero";
-import { StatsStrip } from "./_components/StatsStrip";
 import { WhyJoinSection } from "./_components/WhyJoinSection";
 import { OpenRolesSection } from "./_components/open-roles-section";
 import { CareersCta } from "./_components/CareersCta";
@@ -14,28 +14,26 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: content.seo.metaTitle, description: content.seo.metaDescription };
 }
 
+// v2 light Careers page: hero + collage panel (stats inside the hero), benefit tiles, role rows with
+// filter chips, life gallery, closing CTA.
 export default async function CareersPage() {
   const content = await getCareersPageContent();
   if (!content) notFound();
 
   return (
-    <>
-      <CareersHero content={content.hero} />
-      <StatsStrip stats={content.stats} />
-      <WhyJoinSection
-        heading={content.whyJoin.heading}
-        subtitle={content.whyJoin.subtitle}
-        benefits={content.benefits}
-      />
+    <MotionShell>
+      <CareersHero content={content.hero} stats={content.stats} />
+      <WhyJoinSection heading={content.whyJoin.heading} subtitle={content.whyJoin.subtitle} benefits={content.benefits} />
       <OpenRolesSection content={content.openRoles} filters={content.filters} roles={content.roles} />
-      {/* <LifeGallery
+      <LifeGallery
+        layout="bento"
         id="life"
         heading={content.lifeAtTechGrit.heading}
         description={content.lifeAtTechGrit.description}
         eyebrow={content.lifeAtTechGrit.eyebrow}
         images={content.lifeAtTechGrit.images}
-      /> */}
+      />
       <CareersCta content={content.cta} />
-    </>
+    </MotionShell>
   );
 }

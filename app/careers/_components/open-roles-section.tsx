@@ -5,6 +5,7 @@ import { RoleFilters } from "./role-filters";
 import { RoleCard } from "./role-card";
 import type { DepartmentFilter, OpenRole, OpenRolesContent } from "@/cms/types/careers-types";
 
+/** Open roles (v2): intro + filter chips left (sticky from xl), hairline role rows right, on a tinted band. */
 export function OpenRolesSection({
   content,
   filters,
@@ -14,45 +15,39 @@ export function OpenRolesSection({
   filters: DepartmentFilter[];
   roles: OpenRole[];
 }) {
-  const [activeFilter, setActiveFilter] = useState<string>(
-    filters.find((filter) => filter.isDefault)?.value ?? filters[0]?.value ?? "all",
-  );
-
+  const [activeFilter, setActiveFilter] = useState<string>(filters.find((f) => f.isDefault)?.value ?? filters[0]?.value ?? "all");
   const visibleRoles = useMemo(
-    () =>
-      activeFilter === "all" ? roles : roles.filter((role) => role.department === activeFilter),
+    () => (activeFilter === "all" ? roles : roles.filter((role) => role.department === activeFilter)),
     [activeFilter, roles],
   );
 
   return (
-    <section id="roles" className="relative scroll-mt-[96px]">
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) pt-[48px] pb-[12px]">
-        <h2 className="font-body text-[clamp(28px,3.4vw,40px)] font-bold leading-[normal] tracking-[-0.03em] text-white">
-          {content.heading}
-        </h2>
-        {content.subtitle && (
-          <p className="mt-4 max-w-[680px] text-[16px] leading-[1.6] text-text-60">{content.subtitle}</p>
-        )}
-      </div>
-
-      <div className="sticky top-[80px] z-[60] mt-[20px] border-y border-white/[0.06] bg-black/[0.72] backdrop-blur-[14px]">
-        <div className="mx-auto flex max-w-(--container-max) items-center gap-[8px] overflow-x-auto px-(--container-padding) py-[12px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <span className="mr-[4px] shrink-0 whitespace-nowrap text-[14px] font-bold tracking-[0.14em] text-white/[0.42] uppercase">
-            {content.filterLabel}
-          </span>
-          <RoleFilters filters={filters} activeFilter={activeFilter} onSelect={setActiveFilter} />
-        </div>
-      </div>
-
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) pt-[24px] pb-[32px]">
-        <div className="flex flex-col gap-[12px]">
-          {visibleRoles.length > 0 ? (
-            visibleRoles.map((role) => <RoleCard key={role.slug} role={role} />)
-          ) : (
-            <p className="py-10 text-center text-[14px] text-text-60">
-              No roles match this filter right now.
+    <section id="roles" className="tg-band px-(--container-padding) py-[32px] lg:py-[96px]">
+      <div className="flex flex-col gap-6 xl:flex-row xl:gap-14">
+        <div className="flex min-w-0 flex-col gap-5 xl:sticky xl:top-28 xl:w-[400px] xl:shrink-0 xl:self-start">
+          <h2 data-tg="rise" className="m-0 text-h2-fluid leading-[1.17] font-bold tracking-[-0.02em] text-primary">
+            {content.heading}
+          </h2>
+          {content.subtitle && (
+            <p data-tg="rise" style={{ ["--tg-d" as string]: "100ms" }} className="m-0 text-body-fluid leading-[1.55] text-secondary">
+              {content.subtitle}
             </p>
           )}
+          {filters.length > 1 && (
+            <div data-tg="fade" className="mt-2 flex flex-col gap-3">
+              <p className="tg-mono-label m-0 text-muted">{content.filterLabel}</p>
+              <RoleFilters filters={filters} activeFilter={activeFilter} onSelect={setActiveFilter} />
+            </div>
+          )}
+        </div>
+
+        <div className="min-w-0 flex-1">
+          <ul data-tg="fade" className="tg-rows m-0 list-none border-t border-border p-0">
+            {visibleRoles.map((role, index) => (
+              <RoleCard key={role.slug} role={role} index={index} />
+            ))}
+          </ul>
+          {visibleRoles.length === 0 && <p className="m-0 py-10 text-body-fluid leading-[1.55] text-secondary">No roles match this filter right now.</p>}
         </div>
       </div>
     </section>

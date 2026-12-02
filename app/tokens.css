@@ -366,6 +366,7 @@
   /* v2 collapses the body/display split into one family; both names retained per FR-022 */
   --font-body: var(--font-outfit, "Outfit"), "Segoe UI", system-ui, -apple-system, sans-serif; /* Figma TG/* text styles: Outfit everywhere */
   --font-display: var(--font-outfit, "Outfit"), "Segoe UI", system-ui, -apple-system, sans-serif; /* Figma TG/* text styles: Outfit everywhere */
+  --font-heading-calibri: "Calibri", "Carlito", "Segoe UI", system-ui, -apple-system, sans-serif; /* v2 design renders un-classed h3 (leader names, stepper step titles) in Calibri, not Outfit */
 
   /* Fluid type scale — uses clamp() for responsive sizing */
   /* v2 canonical hero cap 62px absorbs per-page deltas (Frameworks 64, About 60, Industries/Services/Careers/Case Studies/Blog 58) — consciously absorbed, not missed (FR-010, FR-032, FR-034) */
@@ -621,10 +622,6 @@
   --shadow-glow-teal:     0 0 16px 3px rgba(45, 212, 191, 0.70);  /* Teal orbit dot */
   --shadow-glow-amber:    0 0 16px 3px rgba(251, 191, 36, 0.75);  /* Amber orbit dot */
   --shadow-glow-amber-sm: 0 0 10px 2px rgb(var(--tg-amber-rgb) / 0.80);  /* Webinar upcoming-session "live" status dot glow (TMS-73) */
-  --shadow-glow-role-orange: 0 0 10px 1px rgb(var(--tg-accent-tint-rgb) / 0.53);  /* Open-roles card status dot glow — orange (Careers) */
-  --shadow-glow-role-yellow: 0 0 10px 1px rgba(251, 191, 36, 0.53);  /* Open-roles card status dot glow — yellow (Careers) */
-  --shadow-glow-role-teal:   0 0 10px 1px rgba(45, 212, 191, 0.53);  /* Open-roles card status dot glow — teal (Careers) */
-  --shadow-glow-role-blue:   0 0 10px 1px rgba(56, 189, 248, 0.53);  /* Open-roles card status dot glow — blue (Careers) */
   --shadow-orange-border: 0 0 0 1px rgb(var(--tg-accent-solid-rgb) / 0.40);  /* Card orange outline on hover */
   --shadow-image-lift:    0 30px 70px -30px rgba(0, 0, 0, 0.80);       /* Detail-section image drop shadow */
   --shadow-phase-ring:    0 0 0 7px var(--color-ink); /* Phase-node ring — todo/done state (Methodology) */
@@ -679,6 +676,7 @@
   --z-overlay:    5;
   --z-sticky:     10;
   --z-nav:        100;
+  --z-lightbox:   110;  /* Careers video lightbox: above the header + announcement strip, below the cookie banner (--z-dropdown) so the banner stays visible */
   --z-dropdown:   120;
   --z-modal:      200;
 

@@ -31,18 +31,20 @@ function BlockInline({ node }: { node: StrapiBlocksInline }) {
   );
 }
 
-export function BlocksContent({ content }: { content: StrapiBlocksContent }) {
+/** `size="lg"` is the v2 role-page body (18/28 text, 10px list gaps, accent bullets); the default keeps the article look. */
+export function BlocksContent({ content, size = "default" }: { content: StrapiBlocksContent; size?: "default" | "lg" }) {
+  const lg = size === "lg";
   return (
     <>
       {content.map((node, nodeIndex) => {
         if (node.type === "list") {
           const ListTag = node.format === "ordered" ? "ol" : "ul";
           return (
-            <ListTag key={nodeIndex} className="flex flex-col gap-[8px]">
+            <ListTag key={nodeIndex} className={`flex flex-col ${lg ? "gap-[10px]" : "gap-[8px]"}`}>
               {node.children.map((item, itemIndex) => (
                 <li key={itemIndex} className="flex items-start gap-3">
-                  <span className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-orange" />
-                  <span className="text-[16px] leading-[1.7] text-secondary whitespace-pre-line">
+                  <span className={`h-1.5 w-1.5 shrink-0 rounded-full bg-orange ${lg ? "mt-[11px]" : "mt-[8px]"}`} />
+                  <span className={`${lg ? "text-body-fluid leading-[1.55]" : "text-[16px] leading-[1.7]"} text-secondary whitespace-pre-line`}>
                     {item.children.map((inline, inlineIndex) => (
                       <BlockInline key={inlineIndex} node={inline} />
                     ))}
@@ -59,7 +61,7 @@ export function BlocksContent({ content }: { content: StrapiBlocksContent }) {
             // (e.g. "...pre-platform reality:\n\n" immediately before a bold sub-heading in
             // the same paragraph). HTML would collapse those, running the sub-heading onto
             // the end of the previous sentence — this keeps the authored breaks.
-            <p key={nodeIndex} className="text-[16px] leading-[1.7] text-secondary whitespace-pre-line">
+            <p key={nodeIndex} className={`${lg ? "m-0 text-body-fluid leading-[1.55]" : "text-[16px] leading-[1.7]"} text-secondary whitespace-pre-line`}>
               {node.children.map((inline, inlineIndex) => (
                 <BlockInline key={inlineIndex} node={inline} />
               ))}
