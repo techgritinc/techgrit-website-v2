@@ -45,17 +45,17 @@ export default function CookieBannerClient({ data }: { data: CookieBannerData })
           data-rise
           role="region"
           aria-label="Cookie consent"
-          className="fixed inset-x-0 bottom-0 z-[var(--z-dropdown)] border-t border-border bg-dd-bg px-6 py-5 shadow-dropdown backdrop-blur-nav sm:px-9"
+          className="fixed inset-x-0 bottom-0 z-[var(--z-dropdown)] border-t border-border-16 bg-raised px-5 py-5 sm:px-9"
         >
-          <div className="mx-auto flex max-w-(--container-max) flex-col items-center gap-4 sm:flex-row sm:justify-between">
-            <p className="text-[14px] leading-[1.6] text-text-66 sm:max-w-[640px] lg:max-w-none lg:whitespace-nowrap">
+          <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-4 sm:flex-row sm:justify-between">
+            <p className="m-0 text-14-5-cookie leading-[1.6] text-secondary sm:max-w-[640px] lg:max-w-none lg:whitespace-nowrap">
               {data.message}
             </p>
-            <div className="flex shrink-0 gap-3">
-              <Button variant="ghost" size="sm" onClick={openSettings}>
+            <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+              <Button variant="ghost" size="sm" onClick={openSettings} className="!px-5 !py-3 !text-15 !font-semibold !leading-6 justify-center">
                 {data.declineLabel}
               </Button>
-              <Button variant="primary" size="sm" onClick={handleAccept}>
+              <Button variant="primary" size="sm" onClick={handleAccept} className="!bg-brand-70 !px-5 !py-3 !text-15 !font-semibold !leading-6 justify-center">
                 {data.acceptLabel}
               </Button>
             </div>

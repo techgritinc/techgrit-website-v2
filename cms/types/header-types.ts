@@ -20,6 +20,9 @@ export type StrapiHeaderData = {
   TalktoUsBtnLabel: string;
   TalktoUsBtnUrl: string;
   logo: StrapiMedia | null;
+  // Theme pair, added next to `logo` (kept for backward compatibility). Optional: absent on a CMS without the fields.
+  logoLightTheme?: StrapiMedia | null; // dark-text asset for light surfaces
+  logoDarkTheme?: StrapiMedia | null; // white-text asset for dark surfaces
   navItems: StrapiNavItem[];
 };
 
@@ -60,7 +63,10 @@ export type HeaderPlainLink = {
 };
 
 export type HeaderData = {
+  /** Logo for dark surfaces (logoDarkTheme, else the legacy `logo`). Also the single logo when there is no light one. */
   logo: HeaderLogo;
+  /** Dark-text logo for light surfaces; null -> `logo` is used on both themes via the .tg-logo filter. */
+  logoLight: HeaderLogo | null;
   cta: HeaderCta;
   megaGroups: HeaderMegaGroup[];
   plainLinks: HeaderPlainLink[];

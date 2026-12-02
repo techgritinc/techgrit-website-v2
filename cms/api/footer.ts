@@ -8,6 +8,7 @@ import type {
   FooterLegalLink,
   FooterLinkGroup,
   FooterLogo,
+  FooterNavLink,
   FooterSocialLink,
   StrapiFooterContact,
   StrapiFooterData,
@@ -18,7 +19,7 @@ import type {
 } from "../types/footer-types";
 
 const FOOTER_ENDPOINT =
-  "/api/footer?populate[logo]=true&populate[footerContact]=true&populate[footerMenuItems][populate][items]=true&populate[socialLinks][populate][icon]=true&populate[legalLinks][populate][document]=true";
+  "/api/footer?populate[logo]=true&populate[footerContact]=true&populate[footerMenuItems][populate][items]=true&populate[socialLinks][populate][icon]=true&populate[legalLinks][populate][document]=true&populate[logoLightTheme]=true&populate[logoDarkTheme]=true&populate[footerNavigation]=true";
 
 // The footer renders the logo at a fixed 44px height, same as the header, so the
 // small "thumbnail" format (245x73) is the right asset — not the ~3286x982 original.
@@ -133,10 +134,17 @@ function toLegalLink(link: StrapiLegalLink): FooterLegalLink | null {
 // doesn't trigger a second identical CMS request.
 export const getFooterData = cache(async (): Promise<FooterData | null> => {
   const data = await fetchCms<StrapiFooterData>(FOOTER_ENDPOINT);
-  if (!data || !data.logo) return null;
+  const light = data?.logoLightTheme ?? null;
+  const primary = data?.logoDarkTheme ?? data?.logo ?? light;
+  if (!data || !primary) return null;
 
   return {
-    logo: toFooterLogo(data.logo),
+    tagline: data.tagline?.trim() || null,
+    navLinks: (data.footerNavigation ?? []).flatMap((link): FooterNavLink[] =>
+      link.url ? [{ label: link.title, href: link.url }] : [],
+    ),
+    logo: toFooterLogo(primary),
+    logoLight: light && light !== primary ? toFooterLogo(light) : null,
     brandDescription: data.subtitle,
     cta: { label: data.startConversationLabel, href: data.startConversationUrl },
     linkGroups: data.footerMenuItems.map(toLinkGroup),

@@ -10,13 +10,15 @@ type ModalProps = {
   children: ReactNode;
   title?: ReactNode;
   labelledBy?: string;
+  /** Extra classes for the panel surface (e.g. a solid light surface); defaults keep the shared glass look. */
+  panelClassName?: string;
 };
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** Shared overlay + glass panel primitive, styled after Header's `.nav-dd` dropdown. */
-export default function Modal({ isOpen, onClose, children, title, labelledBy }: ModalProps) {
+export default function Modal({ isOpen, onClose, children, title, labelledBy, panelClassName }: ModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -75,7 +77,7 @@ export default function Modal({ isOpen, onClose, children, title, labelledBy }: 
         aria-modal="true"
         aria-labelledby={labelledBy}
         onClick={stopPropagation}
-        className="relative flex max-h-[90vh] w-full max-w-[520px] flex-col overflow-hidden rounded-lg border border-border bg-dd-bg shadow-dropdown backdrop-blur-nav"
+        className={`relative flex max-h-[90vh] w-full max-w-[520px] flex-col overflow-hidden rounded-lg border border-border bg-dd-bg shadow-dropdown backdrop-blur-nav ${panelClassName ?? ""}`}
       >
         <button
           ref={closeButtonRef}

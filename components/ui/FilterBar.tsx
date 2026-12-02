@@ -11,7 +11,7 @@ type FilterBarProps = {
  * to /blog (v2.2 FR-028); Case Studies (FR-024) can reuse unchanged. */
 export default function FilterBar({ label, children, className }: FilterBarProps) {
   const outerClasses = [
-    "sticky top-nav z-[var(--z-sticky)] border-b border-border-subtle bg-nav-glass backdrop-blur-nav w-full",
+    "sticky top-(--chrome-offset) transition-[top] duration-250 ease-[cubic-bezier(0.4,0,0.2,1)] z-[var(--z-sticky)] border-b border-border-subtle bg-nav-glass backdrop-blur-nav w-full",
     className,
   ]
     .filter(Boolean)

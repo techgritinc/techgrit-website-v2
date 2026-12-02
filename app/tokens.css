@@ -23,31 +23,31 @@
    * ---------------------------------------------------------- */
   color-scheme: dark;
 
-  --tg-bg-page:         #010101;  /* bg/page */
-  --tg-bg-section-alt:  #070707;  /* bg/section-alt */
-  --tg-bg-surface:      #0A0A0A;  /* bg/surface */
-  --tg-bg-raised:       #121212;  /* bg/raised */
-  --tg-bg-nav-active:   #363636;  /* bg/nav-active */
-  --tg-text-primary:    #F8F9FA;  /* text/primary */
-  --tg-text-secondary:  #ADB5BD;  /* text/secondary */
-  --tg-text-tertiary:   #7D868F;  /* text/tertiary — 5.64:1 on bg/page (SG 19) */
+  --tg-bg-page:         #0B0B0C;  /* bg/page — v2 design dark (was #010101) */
+  --tg-bg-section-alt:  #101012;  /* bg/section-alt — v2 design dark (was #070707) */
+  --tg-bg-surface:      #131315;  /* bg/surface — v2 design dark (was #0A0A0A) */
+  --tg-bg-raised:       #17171A;  /* bg/raised — v2 design dark (was #121212) */
+  --tg-bg-nav-active:   #232327;  /* bg/nav-active — v2 design dark (was #363636) */
+  --tg-text-primary:    #F5F5F4;  /* text/primary — v2 design dark (was #F8F9FA) */
+  --tg-text-secondary:  #C6CACF;  /* text/secondary — v2 design dark (was #ADB5BD) */
+  --tg-text-tertiary:   #9AA0A8;  /* text/tertiary — v2 design dark (was #7D868F) */
   --tg-text-on-brand:   #0F0F0F;  /* text/on-brand — label on the Linear Primary fill */
-  --tg-text-accent:     #FF9A1F;  /* text/accent */
-  --tg-accent-solid:    #FF7B00;  /* accent/solid — borders, small accents */
+  --tg-text-accent:     #FFAA00;  /* text/accent — v2 design dark (was #FF9A1F) */
+  --tg-accent-solid:    #FFAA00;  /* accent/solid — borders, small accents — v2 design dark (was #FF7B00) */
   --tg-accent-tint:     #FF7B00;  /* accent/tint — fills and glows (same hue in both themes) */
   --tg-accent-hover:    #E66F00;  /* Derived hover step — Figma defines no hover swatch */
   --tg-amber:           #FFAA00;  /* Linear Primary start stop */
-  --tg-status-success:  #33C75A;  /* status/success */
+  --tg-status-success:  #3FBF63;  /* status/success — v2 design dark (was #33C75A) */
   --tg-status-error:    #FB7185;  /* Dark-surface error (Figma error red #b42318 is light-only, SG 04 note) */
-  --tg-border-strong:   #343A40;  /* border/strong */
+  --tg-border-strong:   #2E2E33;  /* border/strong — v2 design dark (was #343A40) */
 
-  --tg-page-rgb:         1 1 1;        /* bg/page-NN */
-  --tg-raised-rgb:       18 18 18;     /* bg/raised-NN */
+  --tg-page-rgb:         11 11 12;     /* bg/page-NN */
+  --tg-raised-rgb:       23 23 26;     /* bg/raised-NN */
   --tg-contrast-rgb:     255 255 255;  /* overlay/contrast-NN (white on dark, ink on light) */
-  --tg-accent-solid-rgb: 255 123 0;    /* accent/solid-NN */
+  --tg-accent-solid-rgb: 255 170 0;    /* accent/solid-NN */
   --tg-accent-tint-rgb:  255 123 0;    /* accent/tint-NN */
   --tg-amber-rgb:        255 170 0;
-  --tg-success-rgb:      51 199 90;    /* status/success-NN */
+  --tg-success-rgb:      63 191 99;    /* status/success-NN */
   /* Theme-independent channels. NOT redefined in the [data-theme="light"] block —
    * use them (via bg-pure-black/NN, text-pure-white, ...) for anything that sits on
    * a fixed surface: modal scrims, overlays on photos/video, toggle knobs. Tailwind's
@@ -201,9 +201,15 @@
   --color-ink-glass-40:   rgb(var(--tg-page-rgb) / 0.40);    /* Lifecycle diagram mobile-fallback node pill background (TMS-67). v2 black (name retained, value migrated) */
   --color-nav-hover:      rgb(var(--tg-contrast-rgb) / 0.07); /* Nav link hover background */
   --color-dd-bg:          rgb(var(--tg-page-rgb) / 0.97);    /* Dropdown menu bg. v2 black (name retained, value migrated) */
-  --color-mobile-menu-bg: rgb(var(--tg-page-rgb) / 0.97);    /* Mobile nav panel bg (darker than dd-bg). v2 black (name retained, value migrated) */
+  --color-menu-highlight: #A84B00;                /* v2 mobile-menu final row (Careers): the design hardcodes this brown in both themes, so it is not redefined in the light block */
+  --color-mobile-menu-bg: rgb(var(--tg-page-rgb) / 0.97);   /* Mobile nav panel bg (darker than dd-bg). v2 black (name retained, value migrated) */
   --color-header-scrolled-bg:rgb(var(--tg-page-rgb) / 0.88);   /* Homepage header once solid on scroll. v2 black (name retained, value migrated) */
   --color-border-header-scrolled: rgb(var(--tg-contrast-rgb) / 0.08); /* Homepage header border once scrolled */
+  --color-nav-glass-scrolled: rgb(var(--tg-page-rgb) / 0.92);  /* v2 header bar once scrolled (design: white 92%) */
+  --color-nav-hover-06:   rgb(var(--tg-contrast-rgb) / 0.06);  /* v2 nav-link hover fill (design: ink 6%) */
+  --color-border-25:      rgb(var(--tg-contrast-rgb) / 0.25);  /* v2 footer copyright divider (design: ink 25%) */
+  --color-live-pill:      #1E7B34;                             /* v2 announcement-strip pill — same green in both themes */
+  --color-border-16:      rgb(var(--tg-contrast-rgb) / 0.16);  /* v2 cookie bar top border (design: ink 16%) */
   --color-overlay-orange: rgb(var(--tg-accent-tint-rgb) / 0.16);  /* Ambient orb / bg glow */
   --color-overlay-orange-12: rgb(var(--tg-accent-tint-rgb) / 0.12); /* Apply button hover background (Careers) */
   --color-overlay-orange-10: rgb(var(--tg-accent-tint-rgb) / 0.10); /* Careers hero eyebrow badge background */
@@ -313,6 +319,10 @@
    * 5. GRADIENTS
    * ---------------------------------------------------------- */
   --gradient-brand:      linear-gradient(135deg, #FFAA00, #FF7B00); /* Figma "Linear Primary" #FFAA00 → #FF7B00 — fills (both themes) */
+  --gradient-cookie-save: linear-gradient(135deg, #F59E0B, #E87722);           /* v2 cookie-dialog Save button fill (exact design value) */
+  --gradient-brand-70:   linear-gradient(70.9deg, #FFAA00, #FF7B00); /* v2 nav CTA + mega-menu icon circle — Linear Primary at the design's own angle */
+  --gradient-announce-tint: linear-gradient(90deg, rgb(255 170 0 / 0.03) 0%, rgb(255 170 0 / 0.14) 50%, rgb(255 170 0 / 0.03) 100%); /* v2 announcement strip tint (dark) */
+  --gradient-text-70:    linear-gradient(70.9deg, #FFAA00, #FF7B00); /* v2 closing-CTA eyebrow gradient text (dark) — Linear Primary at the design's own angle */
   --gradient-brand-text: var(--tg-gradient-text); /* Figma Linear Primary (dark) / Linear Deep (light) — use with background-clip: text */
   --gradient-phase-node: linear-gradient(140deg, #FFAA00, #FF7B00); /* Figma Linear Primary — Methodology phase-node */
   --gradient-testimonial-video:       linear-gradient(150deg, rgb(var(--tg-accent-tint-rgb) / 0.88), rgba(154, 52, 18, 0.96)); /* Testimonials video-card background. First stop corrected 0.92 -> 0.88 (v2.2 FR-009, /speckit.analyze finding H1) */
@@ -386,6 +396,8 @@
   --text-15-5: 16px;
   --text-14-5: 14px; /* Webinar upcoming-session date/time text (TMS-73) */
   --text-14: 14px; /* Leadership profile bio / why-it-matters tile description (TMS-65) — deliberately not --text-14-5, a 0.5px difference across long biography copy shifts wrap points */
+  --text-14-5-cookie: 14.5px; /* v2 cookie-bar message (design 14.5px; the scale's --text-14-5 is 14px) */
+  --text-15: 15px; /* v2 cookie-bar button label (design 15px) */
   --text-21: 20px;
   --text-stat: 24px;
   --text-industry-title: 24px; /* Homepage Industries card title (v2.2 FR-008) — a dedicated token, deliberately not a reuse of --text-stat (single-job token for the Hero delivery-stat digit) */
@@ -514,6 +526,9 @@
   --container-padding:  clamp(20px, 8.334vw, 120px);  /* Figma SG 09 fluid page gutter */
   --nav-height:         80px;    /* Desktop sticky nav height */
   --nav-height-mobile:  74px; /* Mobile nav height */
+  --nav-bar-height:     74px;    /* v2 header bar height */
+  --nav-bar-height-scrolled: 64px; /* v2 header bar height once scrolled */
+  --announce-height:    46px;    /* v2 announcement strip height */
   --size-82: 82px;
   --measure-hero: 1000px; /* Hero container max-width (About/Services) */
   --measure-blog-lead: 640px; /* Blog hero lead paragraph max-width — also reused as generic hero subtitle max-width */
@@ -562,6 +577,7 @@
   --radius-4:  4px;
   --radius-6:  6px;
   --radius-10: 10px;
+  --radius-12: 12px;      /* v2 header CTA + mega-menu panel corners */
   --radius-13: 13px;
   --radius-26: 26px;
   --radius-28: 28px;
@@ -580,6 +596,10 @@
   --shadow-chip-active:   0 10px 26px -12px rgb(var(--tg-accent-tint-rgb) / 0.80); /* Topic filter active chip shadow (Blog) */
   --shadow-nav-btn:       0 8px 32px rgb(var(--tg-accent-tint-rgb) / 0.20); /* Figma TG/Shadow/Button — nav CTA */
   --shadow-nav-btn-hover: 0 8px 40px rgb(var(--tg-accent-tint-rgb) / 0.30); /* Figma TG/Shadow/Button hover — nav CTA */
+  --shadow-nav-cta-hover: 0 8px 28px rgb(var(--tg-accent-tint-rgb) / 0.30); /* v2 nav CTA hover glow */
+  --shadow-mega-panel:    0 16px 48px rgba(15, 15, 15, 0.12);               /* v2 mega-menu panel (same in both themes) */
+  --shadow-mega-icon:     0 6px 16px rgb(var(--tg-accent-tint-rgb) / 0.25); /* v2 mega-menu icon circle glow */
+  --shadow-cookie-save:   0 14px 36px -10px rgba(232, 119, 34, 0.75);         /* v2 cookie-dialog Save button glow (exact design value) */
   --shadow-footer-cta:       0 12px 28px -10px rgb(var(--tg-accent-tint-rgb) / 0.70); /* Footer "Start a conversation" CTA (TMS-63) */
   --shadow-footer-cta-hover: 0 18px 36px -10px rgb(var(--tg-accent-tint-rgb) / 0.90); /* Footer CTA hover (TMS-63) */
   --shadow-card:          0 14px 34px -14px rgba(0, 0, 0, 0.50);       /* Logo tile / card */
@@ -874,6 +894,8 @@
   --tg-success-rgb:      30 123 52;
 
   --tg-gradient-text: linear-gradient(120deg, #A84B00, #8F3F00); /* Linear Deep — text & icons on light only (SG 04) */
+  --gradient-announce-tint: linear-gradient(90deg, rgb(255 123 0 / 0.02) 0%, rgb(255 123 0 / 0.11) 50%, rgb(255 123 0 / 0.02) 100%); /* v2 announcement strip tint (light) */
+  --gradient-text-70: linear-gradient(70.9deg, #A84B00, #8F3F00); /* v2 closing-CTA eyebrow gradient text (light) — Linear Deep at the design's own angle */
 
   /* Neutral elevation — Figma SG 11 TG/Shadow/* (ink at 10–18%, not black) */
   --shadow-card:            0 10px 28px rgb(var(--tg-accent-tint-rgb) / 0.14); /* TG/Shadow/Card hover family */

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import Header from "@/components/layout/Header";
 import { getHeaderData } from "@/cms/api/header";
+import SiteAnnouncement from "@/components/layout/SiteAnnouncement";
 import Footer from "@/components/layout/Footer";
 import CookieBanner from "@/components/layout/CookieBanner";
 import CookieSettingsProvider from "@/components/layout/CookieSettingsProvider";
@@ -74,6 +75,7 @@ export default async function RootLayout({
           <AmbientOrbs />
           <div className="relative flex min-h-full flex-1 flex-col" style={{ zIndex: 1 }}>
             <Header />
+            <SiteAnnouncement />
             {children}
             <Footer />
           </div>
