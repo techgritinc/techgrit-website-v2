@@ -60,6 +60,7 @@
   /* Fonts */
   --font-sans:    var(--font-body);
   --font-display: var(--font-display);
+  --font-heading-calibri: var(--font-heading-calibri);
 
   /* Border radius */
   --radius-xs:    var(--radius-xs);

@@ -366,6 +366,7 @@
   /* v2 collapses the body/display split into one family; both names retained per FR-022 */
   --font-body: var(--font-outfit, "Outfit"), "Segoe UI", system-ui, -apple-system, sans-serif; /* Figma TG/* text styles: Outfit everywhere */
   --font-display: var(--font-outfit, "Outfit"), "Segoe UI", system-ui, -apple-system, sans-serif; /* Figma TG/* text styles: Outfit everywhere */
+  --font-heading-calibri: "Calibri", "Carlito", "Segoe UI", system-ui, -apple-system, sans-serif; /* v2 design renders un-classed h3 (leader names, stepper step titles) in Calibri, not Outfit */
 
   /* Fluid type scale — uses clamp() for responsive sizing */
   /* v2 canonical hero cap 62px absorbs per-page deltas (Frameworks 64, About 60, Industries/Services/Careers/Case Studies/Blog 58) — consciously absorbed, not missed (FR-010, FR-032, FR-034) */
