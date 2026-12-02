@@ -56,7 +56,7 @@ export function SubscribeForm({ category, cta, placeholder, success, namePlaceho
       ) : (
         <form onSubmit={onSubmit} noValidate className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap">
           {namePlaceholder && (
-            <div className="flex min-w-0 flex-1 basis-[200px] flex-col gap-1">
+            <div className="flex min-w-0 flex-col gap-1 sm:flex-1 sm:basis-[200px]">
               <label htmlFor={`${category}-name`} className="sr-only">
                 Name
               </label>
@@ -68,7 +68,7 @@ export function SubscribeForm({ category, cta, placeholder, success, namePlaceho
               )}
             </div>
           )}
-          <div className="flex min-w-0 flex-1 basis-[220px] flex-col gap-1">
+          <div className="flex min-w-0 flex-col gap-1 sm:flex-1 sm:basis-[220px]">
             <label htmlFor={`${category}-email`} className="sr-only">
               Email
             </label>
