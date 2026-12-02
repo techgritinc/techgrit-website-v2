@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getInsightsPageContent } from "@/cms/api/insights/page-content";
 import { AiModernizationWhy } from "@/app/what-we-do/ai-modernization/_components/ai-modernization-why";
-import { LeadershipProfiles } from "@/app/about/leadership-advisory/_components/leadership-profiles";
+import { LeadershipProfilesGrid } from "@/app/about/leadership-advisory/_components/leadership-profiles-grid";
 import TestimonialsSection from "@/app/_home-components/TestimonialsSection";
 import { InsightsHero } from "../_components/insights-hero";
 
@@ -19,7 +19,7 @@ export default async function TestimonialsPage() {
     <main className="overflow-x-clip">
       <InsightsHero section={content.hero} />
       <AiModernizationWhy section={content.why} />
-      <LeadershipProfiles title={content.profilesTitle} subtitle={content.profilesSubtitle} profiles={content.profiles} />
+      <LeadershipProfilesGrid title={content.profilesTitle} subtitle={content.profilesSubtitle} profiles={content.profiles} />
       {content.reviews && <TestimonialsSection data={content.reviews} />}
     </main>
   );

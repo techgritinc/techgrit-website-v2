@@ -113,11 +113,15 @@
   --color-nav-hover-06: var(--color-nav-hover-06);
   --color-border-25: var(--color-border-25);
   --color-border-orange-40: var(--color-border-orange-40);
+  --color-border-orange-50: var(--color-border-orange-50);
   --color-error-warm: var(--color-error-warm);
   --text-hero-fluid: var(--text-hero-fluid);
   --text-h2-fluid: var(--text-h2-fluid);
   --text-body-l-fluid: var(--text-body-l-fluid);
   --text-body-fluid: var(--text-body-fluid);
+  --text-h3-fluid: var(--text-h3-fluid);
+  --text-statement: var(--text-statement);
+  --text-metric-fluid: var(--text-metric-fluid);
   --ease-enter: var(--ease-enter);
   --ease-standard: var(--ease-standard);
   --color-live-pill: var(--color-live-pill);
@@ -2072,5 +2076,118 @@
 
   @media (prefers-reduced-motion: reduce) {
     .tg-tile-lift:hover, .tg-row:hover .tg-row-title, .tg-row:hover .tg-row-arrow { transform: none; }
+  }
+}
+
+/* ----------------------------------------------------------
+ * v2 ABOUT — statement sweep, stats band, roster rows, avatar, static value rows, process stepper.
+ * Ported from the design's dai.css / ind.css / ins.css; values routed through production tokens.
+ * ---------------------------------------------------------- */
+@layer components {
+  /* Gradient sweep on the highlighted phrase (design: .dai-sweep). Base text stays visible; the deep gradient wipes in on reveal. */
+  .tg-sweep {
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-image: var(--gradient-text-70), linear-gradient(var(--color-text-primary), var(--color-text-primary));
+    background-size: 100% 100%, 100% 100%;
+    transition: background-size 800ms var(--ease-enter) 450ms;
+  }
+  .tg-js [data-tg]:not([data-in]) .tg-sweep { background-size: 0% 100%, 100% 100%; }
+
+  /* Stats band (design: .ind-stats / .ind-stat / .ind-metric). */
+  .tg-stats { display: grid; gap: 1px; background: var(--color-border); }
+  .tg-stat { background: var(--tg-bg-surface); padding: 28px 24px; }
+  @media (min-width: 560px) { .tg-stat { padding: 32px; } }
+  .tg-metric { font: 700 var(--text-metric-fluid)/1.1 var(--font-body); letter-spacing: -1px; width: fit-content; max-width: 100%; }
+
+  /* Initials avatar (design: .ins-avatar). */
+  .tg-avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--gradient-brand-70);
+    color: var(--color-badge-text);
+    font: 700 13px/1 var(--font-body);
+  }
+
+  /* Hero roster panel row + window dot (design: .ind-prow / .ind-pdot). */
+  .tg-prow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    background: var(--color-glass-4);
+    transition: border-color 150ms var(--ease-standard), transform 150ms var(--ease-standard);
+  }
+  .tg-prow:hover { border-color: var(--color-orange); transform: translateY(-2px); }
+  .tg-pdot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-border-18); }
+
+  /* Non-link hairline row (design: .ind-row-static): taller padding, no arrow, no hover wash. */
+  .tg-row-static { grid-template-columns: 32px minmax(0, 1fr); padding: 24px 4px; }
+  .tg-row-static:hover { background-image: none; }
+  @media (min-width: 560px) { .tg-row-static { padding: 28px 8px; } }
+
+  /* Process stepper (design: dai.css S3 + ind.css .ind-step). */
+  .tg-steps { width: min(560px, 46%); min-width: 420px; flex: none; flex-direction: column; }
+  .tg-step { display: flex; align-items: stretch; gap: 20px; width: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; color: var(--color-text-primary); }
+  .tg-rail { width: 40px; flex: none; display: flex; flex-direction: column; align-items: center; }
+  .tg-rail-pad { height: 24px; width: 2px; flex: none; }
+  .tg-step[data-last="true"] .tg-rail-pad { height: 30px; }
+  .tg-node {
+    width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 20px;
+    border: 1.5px solid var(--color-orange); background: var(--tg-bg-raised); color: var(--tg-text-accent);
+    font: 500 14px/20px var(--font-body); letter-spacing: 0.5px;
+    transition: background 250ms var(--ease-standard), color 250ms var(--ease-standard), border-color 250ms var(--ease-standard);
+  }
+  .tg-conn { flex: 1 0 0; min-height: 1px; width: 2px; background: var(--color-border-18); }
+  .tg-cardwrap { flex: 1 1 0; min-width: 0; height: 100px; padding-bottom: 12px; }
+  .tg-step[data-last="true"] .tg-cardwrap { padding-bottom: 0; }
+  .tg-step-card {
+    height: 100%; display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border); background: var(--tg-bg-raised);
+    transition: transform 150ms var(--ease-standard), border-color 150ms var(--ease-standard), box-shadow 150ms var(--ease-standard), background 250ms var(--ease-standard);
+  }
+  .tg-step-text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-weight: 600; }
+  .tg-step-title {
+    font-size: 18px; line-height: 24px; color: var(--color-text-primary);
+    display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .tg-step-go { flex: none; transition: transform 150ms var(--ease-standard); }
+  .tg-step:hover .tg-step-card { transform: translateY(-2px); border-color: var(--color-orange); box-shadow: var(--shadow-card-hover); }
+  .tg-step:hover .tg-step-go { transform: translate(2px, -2px); }
+  /* One-off decorative selected-card glow: accent 20% (literal, not a reusable token). */
+  .tg-step[aria-selected="true"] .tg-step-card { background-image: var(--gradient-brand-70); border-color: transparent; box-shadow: 0 8px 28px rgb(var(--tg-accent-tint-rgb) / 0.2); transform: none; }
+  .tg-step[aria-selected="true"] .tg-step-title { color: var(--color-badge-text); }
+  .tg-step[aria-selected="true"] .tg-step-go { transform: none; }
+  .tg-step[aria-selected="true"] .tg-node { background: var(--gradient-brand-70); border-color: transparent; color: var(--color-badge-text); }
+  .tg-step:focus-visible { outline: none; }
+  .tg-step:focus-visible .tg-step-card { outline: 2px solid var(--color-orange); outline-offset: 2px; }
+  .tg-panel-in { animation: tgpanelin 250ms var(--ease-standard) both; }
+  @keyframes tgpanelin { from { opacity: 0; transform: translateY(12px); } }
+  .tg-seg { height: 4px; width: 10px; border-radius: 2px; border: 0; padding: 0; cursor: pointer; background: var(--color-border-18); transition: width 250ms var(--ease-standard), background 250ms var(--ease-standard); }
+  .tg-seg[data-on="true"] { width: 24px; background: var(--gradient-text-70); }
+  .tg-seg[data-past="true"] { background: var(--color-border-orange-50); }
+  .tg-next { background: transparent; border: 0; padding: 0; cursor: pointer; color: var(--color-text-primary); }
+  .tg-next:hover svg { transform: translateX(4px); }
+  .tg-next svg { transition: transform 150ms var(--ease-standard); }
+  /* Entrance for the stepper's detail panel (design: dai-settle after the steps). */
+  [data-tg][data-in] .tg-settle-in { animation: tgsettlein 600ms var(--ease-enter) 900ms backwards; }
+  .tg-js [data-tg]:not([data-in]) .tg-settle-in { opacity: 0; }
+  @keyframes tgsettlein { from { opacity: 0; transform: scale(0.98); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tg-sweep { transition: none; }
+    .tg-js [data-tg]:not([data-in]) .tg-sweep { background-size: 100% 100%, 100% 100%; }
+    .tg-prow:hover, .tg-step:hover .tg-step-card, .tg-step:hover .tg-step-go, .tg-next:hover svg { transform: none; }
+    .tg-panel-in, [data-tg][data-in] .tg-settle-in { animation: none; }
+    .tg-js [data-tg]:not([data-in]) .tg-settle-in { opacity: 1; }
   }
 }

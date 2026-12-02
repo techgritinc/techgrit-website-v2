@@ -48,6 +48,10 @@ interface LifeGalleryProps {
   autoScroll?: boolean;
   /** v2 bento collage (first tile large) under the shared two-column section header. Default keeps the existing layouts. */
   layout?: "default" | "bento";
+  /** Bento only: tinted band background (v2 alternating sections). */
+  alt?: boolean;
+  /** Bento only: YouTube tiles hold a square video letterboxed in 16:9 — zoom the frame so the square fills the tile. */
+  squareVideo?: boolean;
 }
 
 /** Every video tile (in any of the three layout modes below) is clickable — it opens the
@@ -61,9 +65,11 @@ function GalleryTile({
   videoFit = "cover",
   previewPortalTarget,
   bento = false,
+  squareVideo = false,
   style,
 }: {
   bento?: boolean;
+  squareVideo?: boolean;
   style?: React.CSSProperties;
   item: LifeGalleryImage;
   /** Identifies this specific tile, distinct from `item.id` when the same item renders
@@ -112,7 +118,7 @@ function GalleryTile({
       {isVideo ? (
         <>
           {item.youtubeId ? (
-            <YouTubePreview id={item.youtubeId} playing={hovered} thumbnailUrl={item.thumbnailUrl} showThumbnail />
+            <YouTubePreview id={item.youtubeId} playing={hovered} thumbnailUrl={item.thumbnailUrl} showThumbnail fillSquare={bento && squareVideo} />
           ) : (
             <AutoplayVideo
               src={item.src ?? ""}
@@ -211,6 +217,8 @@ export default function LifeGallery({
   videoOnly = false,
   autoScroll = false,
   layout = "default",
+  alt = false,
+  squareVideo = false,
 }: LifeGalleryProps) {
   const displayImages = videoOnly ? images.filter((item) => item.type === "video") : images;
   const [previewItem, setPreviewItem] = useState<LifeGalleryImage | null>(null);
@@ -241,7 +249,7 @@ export default function LifeGallery({
     const items = displayImages.filter((p) => p.src || p.youtubeId).slice(0, 7);
     if (!items.length) return null;
     return (
-      <section id={id} className="px-(--container-padding) py-[32px] lg:py-[120px]">
+      <section id={id} className={`${alt ? "tg-band " : ""}px-(--container-padding) py-[32px] lg:py-[120px]`}>
         <SectionHeader eyebrow={eyebrow} title={heading.replace(/\.$/, "")} lede={description} wide />
         <div data-tg="fade" className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:mt-12 lg:grid-cols-4">
           {items.map((item, i) => {
@@ -255,6 +263,7 @@ export default function LifeGallery({
               <GalleryTile
                 key={item.id}
                 bento
+                squareVideo={squareVideo}
                 item={item}
                 tileKey={item.id}
                 onPreview={openPreview}

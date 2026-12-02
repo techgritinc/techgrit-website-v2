@@ -1,40 +1,22 @@
 import Image from "next/image";
-import { SectionEyebrow } from "@/components/ui/section-eyebrow";
-import type { RationaleTile, WhyItMattersSection } from "@/cms/types/leadership-types";
+import SectionHeader from "@/components/ui/SectionHeader";
+import type { WhyItMattersSection } from "@/cms/types/leadership-types";
 
-function WhyItMattersTile({ tile }: { tile: RationaleTile }) {
-  return (
-    <div className="flex items-start gap-4 rounded-xl border border-border-8 bg-glass-3 p-6 transition-colors duration-300 hover:border-[var(--color-border-orange-medium)] hover:bg-glass-4">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[var(--color-overlay-orange-14)] text-orange">
-        {tile.icon ? <Image className="tg-icon" src={tile.icon.url} alt={tile.icon.alt} width={20} height={20} /> : null}
-      </span>
-      <div>
-        <h3 className="text-[16px] leading-[normal] tracking-normal font-bold text-white">{tile.title}</h3>
-        <p className="mt-1.5 text-14 leading-[1.55] tracking-normal text-60">{tile.description}</p>
-      </div>
-    </div>
-  );
-}
-
+/** "Why it matters" (v2): hairline columns on a tinted band. Icons are the CMS images. */
 export function LeadershipWhyItMatters({ section }: { section: WhyItMattersSection }) {
+  const grid = section.tiles.length === 4 ? "md:grid-cols-2" : "md:grid-cols-2 xl:grid-cols-3";
   return (
-    <section>
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) py-15">
-        <div className="mx-auto mb-11 max-w-[700px] text-center">
-          <SectionEyebrow showAccent={false} className="justify-center leading-[normal]">
-            {section.eyebrow}
-          </SectionEyebrow>
-          <h2 className="text-[clamp(30px,3.4vw,40px)] leading-[1.08] tracking-[-0.03em] font-bold text-white">
-            {section.title}
-          </h2>
-          <p className="mx-auto mt-4 text-[16px] leading-[1.65] tracking-normal text-[var(--color-text-66)]">{section.description}</p>
-        </div>
-        <div className="grid grid-cols-2 gap-4 max-tg-md:grid-cols-1">
-          {section.tiles.map((tile) => (
-            <WhyItMattersTile key={tile.order} tile={tile} />
-          ))}
-        </div>
-      </div>
+    <section className="tg-band px-(--container-padding) py-[32px] lg:py-[120px]">
+      <SectionHeader eyebrow={section.eyebrow} title={section.title} lede={section.description} wide />
+      <ul data-tg="fade" className={`m-0 mt-8 grid list-none gap-x-10 gap-y-7 p-0 md:mt-12 md:gap-y-10 ${grid}`}>
+        {section.tiles.map((tile, i) => (
+          <li key={tile.order} className="tg-req tg-rv flex flex-col gap-3 pt-6" style={{ ["--tg-d" as string]: `${i * 80}ms` }}>
+            {tile.icon && <Image className="tg-icon" src={tile.icon.url} alt={tile.icon.alt} width={32} height={32} />}
+            <p className="m-0 text-[22px] font-semibold leading-[28px] text-primary">{tile.title}</p>
+            {tile.description && <p className="m-0 text-sm leading-6 text-secondary">{tile.description}</p>}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

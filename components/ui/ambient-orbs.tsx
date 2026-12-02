@@ -142,14 +142,13 @@ export function AmbientOrbs() {
     );
   }
 
-  // Careers, About, and Services all share this identical reference-defined 4-orb set
-  // (`TechGrit Careers.dc.html`/`TechGrit About.dc.html`/`TechGrit Services.dc.html` all use the same
-  // top-right/mid-left/mid-right/bottom-center orange-amber-orange-orange geometry byte-for-byte).
-  if (
-    pathname?.startsWith(ROUTES.about) ||
-    pathname?.startsWith("/services")
-  ) {
-    const className = pathname.startsWith(ROUTES.about) ? "bg-ambient-orbs-about" : "bg-ambient-orbs-services";
+  // v2 About pages have no ambient orbs (design: the light About pages render none).
+  if (pathname?.startsWith(ROUTES.about)) return null;
+
+  // Services keeps the reference-defined 4-orb set
+  // (`TechGrit Services.dc.html`: top-right/mid-left/mid-right/bottom-center orange-amber-orange-orange geometry).
+  if (pathname?.startsWith("/services")) {
+    const className = "bg-ambient-orbs-services";
     return (
       <div key={className} aria-hidden="true" className={`${className} fixed inset-0 z-0 pointer-events-none`}>
         <span className="absolute -top-45 -right-35 h-155 w-155 rounded-full bg-overlay-orange-18 blur-[130px] animate-[tgorb_16s_ease-in-out_infinite]" />

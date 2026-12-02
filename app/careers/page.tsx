@@ -31,7 +31,8 @@ export default async function CareersPage() {
         heading={content.lifeAtTechGrit.heading}
         description={content.lifeAtTechGrit.description}
         eyebrow={content.lifeAtTechGrit.eyebrow}
-        images={content.lifeAtTechGrit.images}
+        images={[...content.lifeAtTechGrit.images.filter((p) => p.type === "video"), ...content.lifeAtTechGrit.images.filter((p) => p.type !== "video")]}
+        squareVideo
       />
       <CareersCta content={content.cta} />
     </MotionShell>
