@@ -113,6 +113,7 @@
   --color-nav-hover-06: var(--color-nav-hover-06);
   --color-border-25: var(--color-border-25);
   --color-border-orange-40: var(--color-border-orange-40);
+  --color-border-orange-80: var(--color-border-orange-80);
   --color-border-orange-50: var(--color-border-orange-50);
   --color-error-warm: var(--color-error-warm);
   --color-table-positive: var(--color-table-positive);
@@ -131,6 +132,9 @@
   --background-image-cookie-save: var(--gradient-cookie-save);
   --color-nav-active: var(--tg-bg-nav-active);
   --background-image-brand-70: var(--gradient-brand-70);
+  --background-image-brand-90: var(--gradient-brand-90);
+  --background-image-row-hover-orange: var(--gradient-row-hover-orange);
+  --background-image-cell-hover-orange: var(--gradient-cell-hover-orange);
   --background-image-text-70: var(--gradient-text-70);
   --background-image-announce-tint: var(--gradient-announce-tint);
   --color-overlay-orange: var(--color-overlay-orange);
@@ -230,6 +234,8 @@
   --color-overlay-orange-08: var(--color-overlay-orange-08);
   --color-error: var(--color-error);
   --color-badge-text: var(--color-badge-text);
+  --color-badge-text-75: var(--color-badge-text-75);
+  --color-badge-text-78: var(--color-badge-text-78);
   --color-ink-card: var(--color-ink-card);
   --color-yellow: var(--color-yellow);
   --color-text-placeholder: var(--color-text-placeholder);
@@ -2109,5 +2115,126 @@
     .tg-pain:hover, .tg-hubnode:hover { transform: none; }
     [data-tg][data-in] .tg-core, [data-tg][data-in] .tg-hubnode, [data-tg][data-in] .tg-hub-line { animation: none; }
     .tg-js [data-tg]:not([data-in]) .tg-core, .tg-js [data-tg]:not([data-in]) .tg-hubnode, .tg-js [data-tg]:not([data-in]) .tg-hub-line { opacity: 1; }
+  }
+}
+
+/* ----------------------------------------------------------
+ * v2 HOW WE WORK — Engagement Models + Discovery Sprints.
+ * Ported from the design's dai.css / am.css / em.css / ds.css; values routed through production tokens.
+ * Journey keyframes are tg-prefixed (design: dai-/ds- names).
+ * ---------------------------------------------------------- */
+@layer components {
+  /* Stepper extras (rich tab card: kicker + 20px title + optional CMS icon; "Structure" outcome block). */
+  .tg-outcome { border: 1px solid var(--color-border-orange-35); background: var(--color-overlay-orange-08); border-radius: var(--radius-card); }
+  .tg-step-kick { font-size: 14px; line-height: 20px; letter-spacing: 2px; text-transform: uppercase; color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tg-step[data-rich] .tg-step-title { font-size: 20px; line-height: 26px; display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; }
+  .tg-step[aria-selected="true"] .tg-step-kick { color: var(--color-badge-text); }
+  /* Selected tab: icon chip turns into a faint white disc (design: accent card keeps the glyph readable). One-off decorative literal. */
+  .tg-step[aria-selected="true"] .tg-chipico { background: rgb(255 255 255 / 0.1); }
+
+  /* Bento entrance (design: .dai-bento): feature tile settles in, tiles rise via .tg-rv. */
+  [data-tg][data-in] .tg-bento-feat { animation: tgsettlein 600ms var(--ease-enter) backwards; }
+  .tg-js [data-tg]:not([data-in]) .tg-bento-feat { opacity: 0; }
+
+  /* Hero selector row (design: .em-pick) — Engagement Models "Which model fits?" panel. */
+  .tg-pick {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px; border-radius: var(--radius-card);
+    border: 1px solid var(--color-border-14); background: var(--tg-bg-page); text-decoration: none;
+    transition: border-color 150ms var(--ease-standard), transform 150ms var(--ease-standard), background-color 150ms var(--ease-standard);
+  }
+  .tg-pick:hover, .tg-pick:focus-visible { border-color: var(--color-orange); background: var(--color-overlay-orange-08); transform: translateX(4px); }
+  .tg-pick-arrow { transition: transform 150ms var(--ease-standard); }
+  .tg-pick:hover .tg-pick-arrow { transform: translateX(4px); }
+
+  /* Hero blueprint row (design: .ds-stage-row) — Discovery Sprints "Execution blueprint" panel. */
+  .tg-stage { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: var(--radius-card); border: 1px solid var(--color-border-14); background: var(--tg-bg-page); }
+  @keyframes tgslide { from { opacity: 0; transform: translateX(24px); } }
+  [data-tg][data-in] .tg-stage { animation: tgslide 450ms var(--ease-enter) calc(var(--i, 0) * 100ms + 400ms) backwards; }
+
+  /* Best-fit table (design: .em-table). The 768 edge is the design's own literal media query. */
+  .tg-fit { display: flex; flex-direction: column; border: 1px solid var(--color-border); border-radius: var(--radius-4xl); background: var(--tg-bg-surface); overflow: hidden; }
+  .tg-fit-head { display: none; }
+  .tg-fit-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px; border-bottom: 1px solid var(--color-border); text-decoration: none; transition: background-color 150ms var(--ease-standard); }
+  .tg-fit-row:last-child { border-bottom: 0; }
+  .tg-fit-row:hover, .tg-fit-row:focus-visible { background-image: var(--gradient-row-hover-orange); }
+  .tg-fit-arrow { transform: rotate(90deg); }
+  @media (min-width: 768px) {
+    .tg-fit-head { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); gap: 16px; padding: 20px 32px; border-bottom: 1px solid var(--color-border); background: var(--color-glass-4); }
+    .tg-fit-row { grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); align-items: center; gap: 16px; padding: 28px 32px; }
+    .tg-fit-arrow { transform: none; transition: transform 150ms var(--ease-standard); }
+    .tg-fit-row:hover .tg-fit-arrow { transform: translateX(6px); }
+  }
+
+  /* Deliverables hairline grid (design: .dai-fgrid.ds-cells): 1px gaps over a hairline colour, brand-gradient closing cell. */
+  .tg-hgrid { display: grid; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: var(--radius-4xl); overflow: hidden; grid-auto-rows: 1fr; }
+  .tg-hcell { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 36px; background: var(--tg-bg-page); transition: background 250ms var(--ease-standard); }
+  .tg-hcell:hover { background-image: var(--gradient-cell-hover-orange); }
+  .tg-hcell:hover .tg-htitle { background-image: var(--gradient-brand-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tg-hcell-own { background-image: var(--gradient-brand-70); color: var(--color-badge-text); justify-content: center; }
+  .tg-hcell-own:hover { background-image: var(--gradient-brand-70); }
+  .tg-hcell-own h3 { color: var(--color-badge-text); }
+  .tg-hcell-own p { color: var(--color-badge-text-78); }
+
+  /* Journey (design: S7 Journey + am.css S4 lifecycle): track line across the four columns, nodes light up with scroll. */
+  .tg-jline { position: absolute; left: 28px; top: 28px; height: 2px; width: calc((100% + 24px) * 0.75); background: var(--color-border); }
+  .tg-jfill { background-image: var(--gradient-brand-90); transform-origin: left center; transition: transform 250ms linear; }
+  .tg-jnode {
+    border: 1.5px solid var(--color-border-orange-80); background: var(--tg-bg-surface); color: var(--color-text-primary);
+    transition: transform 400ms var(--ease-enter), background 300ms var(--ease-standard), border-color 300ms, box-shadow 400ms, color 300ms;
+  }
+  .tg-jtitle { color: var(--color-text-muted); transition: color 300ms var(--ease-standard); }
+  .tg-jstep > p { transition: opacity 300ms var(--ease-standard); }
+  /* Mobile (below md): vertical rail + per-step lighting. */
+  @media (max-width: 959px) {
+    .tg-jstep[data-active-m="false"] > p { opacity: 0.45; }
+    .tg-jstep[data-active-m="true"] .tg-jnode { background: var(--gradient-brand-70); border-color: transparent; color: var(--color-badge-text); box-shadow: 0 0 32px rgb(var(--tg-accent-tint-rgb) / 0.25); }
+    .tg-jstep[data-active-m="true"] .tg-jtitle { color: var(--color-text-primary); }
+    .tg-jstep:not(:last-child)::before { content: ""; position: absolute; left: 27px; top: 64px; bottom: -36px; width: 2px; background: var(--color-border); }
+  }
+  @media (min-width: 960px) {
+    .tg-jstep[data-active="false"] > p { opacity: 0.45; }
+    .tg-jstep[data-active="true"] .tg-jnode { background: var(--gradient-brand-70); border-color: transparent; color: var(--color-badge-text); box-shadow: 0 0 32px rgb(var(--tg-accent-tint-rgb) / 0.25); }
+    .tg-jstep[aria-current="step"] .tg-jnode { transform: scale(1.08); }
+    .tg-jstep[data-active="true"] .tg-jtitle { color: var(--color-text-primary); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tg-pick:hover, .tg-pick:hover .tg-pick-arrow, .tg-fit-row:hover .tg-fit-arrow { transform: none; }
+    [data-tg][data-in] .tg-bento-feat, [data-tg][data-in] .tg-stage { animation: none; }
+    .tg-js [data-tg]:not([data-in]) .tg-bento-feat { opacity: 1; }
+    .tg-jfill, .tg-jnode, .tg-jtitle { transition: none; }
+  }
+}
+
+/* ------------------------------------------------------------
+ * v2 HOW WE WORK — Orbit AI Ecosystem.
+ * Ported from the design's dai.css (layers "loop" note) and ob.css (timeline); values routed through production tokens.
+ * Keyframes are tg-prefixed (design: dai-/ob- names).
+ * ---------------------------------------------------------- */
+@layer components {
+  /* Layers "loop" note: dashed pill under the tab list (indented to the card column) and under the stacked cards. */
+  .tg-looprow { padding: 16px 0 0 60px; }
+  .tg-loop { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 16px 12px 14px; border-radius: 14px; border: 1px dashed var(--color-orange); background: var(--color-overlay-orange-06); font: 400 14px/20px var(--font-body); color: var(--color-text-primary); }
+  .tg-loop svg { flex: none; }
+  @keyframes tgloopspin { to { transform: rotate(360deg); } }
+  [data-tg][data-in] .tg-loop svg { animation: tgloopspin 900ms var(--ease-enter) 1100ms both; }
+
+  /* Timeline: vertical rail below 1280, one horizontal line from 1280 (design: .ob-tl). */
+  .tg-tl { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .tg-tl > li { position: relative; display: flex; gap: 20px; }
+  .tg-tl > li:not(:last-child)::before { content: ""; position: absolute; left: 19px; top: 48px; bottom: -24px; width: 2px; background: var(--color-border-18); }
+  .tg-tl-node { flex: none; }
+  .tg-tl > li:last-child .tg-node { background: var(--gradient-brand-70); border-color: transparent; color: var(--color-badge-text); }
+  .tg-tl-body { display: flex; min-width: 0; flex-direction: column; gap: 8px; padding-top: 6px; }
+  @media (min-width: 1280px) {
+    .tg-tl { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+    .tg-tl > li { flex-direction: column; gap: 20px; }
+    .tg-tl > li:not(:last-child)::before { left: 52px; right: -24px; top: 19px; bottom: auto; width: auto; height: 2px; }
+  }
+  [data-tg][data-in] .tg-tl > li { animation: tgrv 600ms var(--ease-enter) calc(var(--i, 0) * 110ms) backwards; }
+  .tg-js [data-tg]:not([data-in]) .tg-tl > li { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    [data-tg][data-in] .tg-tl > li, [data-tg][data-in] .tg-loop svg { animation: none; }
+    .tg-js [data-tg]:not([data-in]) .tg-tl > li { opacity: 1; }
   }
 }

@@ -32,11 +32,14 @@ export default function ScrollMotion() {
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
+          // An element taller than ~6.7 viewports can never reach 15% visible (long articles), so a 15%-of-viewport slice also counts (hence the fine-grained thresholds: a tall element only re-fires on ratio steps).
+          const vh = entry.rootBounds?.height ?? window.innerHeight;
+          if (entry.intersectionRatio < 0.15 && entry.intersectionRect.height < vh * 0.15) return;
           show(entry.target);
           io.unobserve(entry.target);
         });
       },
-      { threshold: 0.15 },
+      { threshold: Array.from({ length: 101 }, (_, i) => i / 100) },
     );
     scrollItems.forEach((el) => io.observe(el));
 

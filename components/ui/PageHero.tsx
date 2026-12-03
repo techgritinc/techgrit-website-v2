@@ -14,6 +14,8 @@ export default function PageHero({
   centered,
   fit,
   roomy,
+  tall,
+  asideNarrow,
   children,
   aside,
 }: {
@@ -25,6 +27,10 @@ export default function PageHero({
   fit?: boolean;
   /** Industries heroes (design: industries/_light/Hero.tsx): a little more air — 24/32 copy gap and taller bottom padding. */
   roomy?: boolean;
+  /** How We Work heroes (design: how-we-work/<page>/_light/Hero.tsx): taller bottom padding from lg and a 112px top from xl. Use with `roomy`. */
+  tall?: boolean;
+  /** How We Work heroes: narrower panel column (480px from xl, 520px max) and an earlier entrance. `"orbit"`: the Orbit AI diagram column (460px). */
+  asideNarrow?: boolean | "orbit";
   children?: ReactNode;
   aside?: ReactNode;
 }) {
@@ -37,8 +43,8 @@ export default function PageHero({
   return (
     <section
       id="top"
-      className={`relative flex flex-col items-center px-(--container-padding) pt-16 xl:gap-16 ${roomy ? "gap-9 pb-12 lg:pb-20" : "gap-8 pb-14"} ${
-        fit ? "xl:min-h-[calc(100svh-var(--nav-bar-height))] xl:justify-center xl:py-10" : roomy ? "xl:pb-24 xl:pt-[104px]" : "xl:pb-20 xl:pt-[104px]"
+      className={`relative flex flex-col items-center px-(--container-padding) pt-16 xl:gap-16 ${roomy ? `gap-9 pb-12 ${tall ? "lg:pb-24" : "lg:pb-20"}` : "gap-8 pb-14"} ${
+        fit ? "xl:min-h-[calc(100svh-var(--nav-bar-height))] xl:justify-center xl:py-10" : roomy ? `xl:pb-24 ${tall ? "xl:pt-[112px]" : "xl:pt-[104px]"}` : "xl:pb-20 xl:pt-[104px]"
       } ${aside ? "xl:flex-row" : ""}`}
     >
       <div aria-hidden="true" className="tg-hero-glow" />
@@ -66,7 +72,7 @@ export default function PageHero({
         )}
       </div>
       {aside && (
-        <div data-tg="settle" data-load style={{ ["--tg-d" as string]: "360ms" }} className="relative z-[1] w-full max-w-[600px] shrink-0 xl:w-[520px]">
+        <div data-tg="settle" data-load style={{ ["--tg-d" as string]: asideNarrow ? "300ms" : "360ms" }} className={`relative z-[1] w-full shrink-0 ${asideNarrow === "orbit" ? "max-w-[460px] xl:w-[460px]" : asideNarrow ? "max-w-[520px] xl:w-[480px]" : "max-w-[600px] xl:w-[520px]"}`}>
           {aside}
         </div>
       )}

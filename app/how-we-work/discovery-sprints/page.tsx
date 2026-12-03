@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDiscoverySprintsData } from "@/cms/api/how-we-work/discovery-sprints";
-import { Hero } from "@/components/ui/Hero";
-import { ContentBlock } from "@/components/ui/ContentBlock";
-import { Faq } from "@/components/ui/Faq";
-import { FinalCta } from "@/components/ui/final-cta";
-import MediaSlot from "@/components/ui/MediaSlot";
-import { DiscoverySprintsPhaseZero } from "./_components/discovery-sprints-phase-zero";
-import { DiscoverySprintsCapabilities } from "./_components/discovery-sprints-capabilities";
-import { DiscoverySprintsDeliverables } from "./_components/discovery-sprints-deliverables";
-import { DiscoverySprintsIdealFor } from "./_components/discovery-sprints-ideal-for";
-import { DiscoverySprintsServiceDetail } from "./_components/discovery-sprints-service-detail";
+import MotionShell from "@/components/ui/MotionShell";
+import Stepper from "@/components/ui/Stepper";
+import FaqAccordion from "@/components/ui/FaqAccordion";
+import { ClosingCta } from "@/components/ui/closing-cta";
+import { withSource } from "@/lib/routes";
+import { DiscoverySprintsHero } from "./_components/hero";
+import { DiscoverySprintsQuestions } from "./_components/questions";
+import { DiscoverySprintsPhaseZero } from "./_components/phase-zero";
+import { DiscoverySprintsDeliverables } from "./_components/deliverables";
+import { DiscoverySprintsIdealWhy } from "./_components/ideal-why";
+import { DiscoverySprintsJourney } from "./_components/journey";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getDiscoverySprintsData();
@@ -22,104 +23,85 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+const SOURCE = "discovery-sprints";
+const pad = (n: number) => String(n).padStart(2, "0");
+
 export default async function DiscoverySprintsPage() {
   const content = await getDiscoverySprintsData();
   if (!content) notFound();
 
+  const s = content.sections;
+  const lifecycle = s.find((x) => x.type === "serviceDetail" && x.variant === "lifecycle");
+  const why = s.find((x) => x.type === "serviceDetail" && x.variant === "why");
+  const caps = s.find((x) => x.type === "capabilities");
+
   return (
-    <main className="overflow-x-clip">
-      {content.sections.map((section) => {
+    <MotionShell>
+      {s.map((section) => {
         switch (section.type) {
           case "hero":
             return (
-              <Hero
+              <DiscoverySprintsHero
                 key={section.order}
-                eyebrow={section.badgeLabel}
-                title={section.title}
-                titleHighlight={section.titleHighlight}
-                subtitle={section.subtitle}
-                primaryCta={{ label: section.primaryCtaLabel, href: section.primaryCtaLink }}
-                secondaryCta={
-                  section.secondaryCtaLabel && section.secondaryCtaLink
-                    ? { label: section.secondaryCtaLabel, href: section.secondaryCtaLink }
-                    : undefined
-                }
-                mediaFill
-                media={
-                  <div className="relative aspect-[4/3] w-full">
-                    <MediaSlot
-                      src={section.image?.url}
-                      alt={section.image?.alternativeText ?? ""}
-                      priority
-                      fill
-                      sizes="(max-width: 960px) 100vw, 40vw"
-                    />
-                  </div>
-                }
+                data={section}
+                caps={caps?.type === "capabilities" ? caps : undefined}
+                journey={lifecycle?.type === "serviceDetail" ? lifecycle : undefined}
               />
             );
           case "intro":
-            return (
-              <ContentBlock
-                key={section.order}
-                eyebrow={section.eyebrow}
-                title={section.title}
-                description={section.subtitle}
-                chipsLabel={section.chipsLabel}
-                chips={section.chips.map((chip) => ({ id: chip.id, label: chip.label }))}
-              />
-            );
+            return <DiscoverySprintsQuestions key={section.order} section={section} />;
           case "phaseZero":
             return <DiscoverySprintsPhaseZero key={section.order} section={section} />;
           case "capabilities":
-            return <DiscoverySprintsCapabilities key={section.order} section={section} />;
+            return (
+              <Stepper
+                key={section.order}
+                id="cover"
+                alt
+                eyebrow={section.eyebrow}
+                title={section.title}
+                lede={section.subtitle}
+                kicker="Area"
+                label="Discovery Sprint areas"
+                nextWord="area"
+                plainFoot
+                items={section.cards.slice(0, 5).map((c, i) => ({
+                  tab: c.categoryLabel,
+                  title: c.categoryLabel,
+                  body: c.title,
+                  softLead: true,
+                  bulletsLabel:
+                    c.subtitle
+                      .split(/\n+/)
+                      .map((p) => p.trim())
+                      .find(Boolean)
+                      ?.replace(/:$/, "") || "What’s covered",
+                  bullets: c.features.map((f) => f.text),
+                  kicker: `Area ${pad(i + 1)}`,
+                  icon: c.icon ? { url: c.icon.url, alt: c.icon.alternativeText } : null,
+                }))}
+              />
+            );
           case "deliverables":
             return <DiscoverySprintsDeliverables key={section.order} section={section} />;
           case "idealFor":
-            return <DiscoverySprintsIdealFor key={section.order} section={section} />;
+            return <DiscoverySprintsIdealWhy key={section.order} ideal={section} why={why?.type === "serviceDetail" ? why : undefined} />;
           case "serviceDetail":
-            return <DiscoverySprintsServiceDetail key={section.order} section={section} />;
+            return section.variant === "lifecycle" ? <DiscoverySprintsJourney key={section.order} section={section} /> : null;
           case "faq":
-            return (
-              <section key={section.order} className="relative">
-                <div className="mx-auto max-w-(--container-max) px-(--container-padding) py-[64px]">
-                  <div className="mb-8">
-                    <div className="mb-3 text-[14px] font-extrabold uppercase tracking-[0.16em] text-orange">
-                      {section.eyebrow}
-                    </div>
-                    <h2 className="text-[clamp(28px,3.2vw,38px)] leading-[1.08] font-bold tracking-[-0.03em] text-white">
-                      {section.title}
-                    </h2>
-                  </div>
-                  <Faq items={section.items} />
-                </div>
-              </section>
-            );
+            return <FaqAccordion key={section.order} eyebrow={section.eyebrow} title={section.title} items={section.items} linkLabel={section.linkLabel} linkHref={section.linkHref} />;
           case "finalCta":
             return (
-              <FinalCta
+              <ClosingCta
                 key={section.order}
-                tone="orange"
-                paddingTop={20}
-                paddingBottom={100}
-                titleLineHeight={1.06}
-                titleFontSize="clamp(32px, 4vw, 46px)"
-                eyebrowWeight="var(--fw-extrabold)"
-                descriptionLineHeight={1.6}
-                maxWidth={1280}
-                primaryBtnClassName="!py-[16px] !px-[32px] !min-h-[52px] !rounded-[13px] !whitespace-normal !h-auto !shrink"
-                secondaryBtnClassName="!py-[16px] !px-[24px] !rounded-[13px]"
-                cardClassName="!p-[80px_40px]"
+                secondaryStyle="button"
                 section={{
                   eyebrow: section.badgeLabel,
                   title: section.title,
                   description: section.subtitle,
                   ctaLabel: section.primaryCtaLabel,
-                  ctaLink: section.primaryCtaLink,
-                  secondaryCta:
-                    section.secondaryCtaLabel && section.secondaryCtaLink
-                      ? { label: section.secondaryCtaLabel, link: section.secondaryCtaLink }
-                      : undefined,
+                  ctaLink: withSource(section.primaryCtaLink, SOURCE),
+                  secondaryCta: section.secondaryCtaLabel && section.secondaryCtaLink ? { label: section.secondaryCtaLabel, link: withSource(section.secondaryCtaLink, SOURCE) } : undefined,
                 }}
               />
             );
@@ -127,6 +109,6 @@ export default async function DiscoverySprintsPage() {
             return null;
         }
       })}
-    </main>
+    </MotionShell>
   );
 }

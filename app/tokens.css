@@ -211,6 +211,7 @@
   --color-nav-hover-06:   rgb(var(--tg-contrast-rgb) / 0.06);  /* v2 nav-link hover fill (design: ink 6%) */
   --color-border-25:      rgb(var(--tg-contrast-rgb) / 0.25);  /* v2 footer copyright divider (design: ink 25%) */
   --color-live-pill:      #1E7B34;                             /* v2 announcement-strip pill — same green in both themes */
+  --color-border-orange-80: rgb(var(--tg-accent-solid-rgb) / 0.80); /* v2 How We Work journey node border (design: accent solid 80%) */
   --color-border-orange-40: rgb(var(--tg-accent-solid-rgb) / 0.40); /* v2 hero badge + feature-card border (design: accent solid 40%; --color-border-orange is 38%) */
   --color-border-orange-50: rgb(var(--tg-accent-solid-rgb) / 0.50); /* v2 stepper completed-step segment (design: accent solid 50%) */
   --color-error-warm:     #C2410C;                             /* v2 form error text + invalid border (design hardcodes #c2410c in both themes) */
@@ -327,6 +328,11 @@
   --gradient-text-70:    var(--gradient-brand-70); /* v2 gradient text/glyph fill at the design's 70.9° — light theme swaps to the deep stops (see §16); also the closing-CTA eyebrow */
   --gradient-cookie-save: linear-gradient(135deg, #F59E0B, #E87722);           /* v2 cookie-dialog Save button fill (exact design value) */
   --gradient-brand-70:   linear-gradient(70.9deg, #FFAA00, #FF7B00); /* v2 nav CTA + mega-menu icon circle — Linear Primary at the design's own angle */
+  --gradient-brand-90:   linear-gradient(90deg, #FFAA00, #FF7B00); /* v2 How We Work journey track fill — Linear Primary at the design's 90deg */
+  --gradient-row-hover-orange: linear-gradient(90deg, var(--color-overlay-orange-11), rgb(var(--tg-accent-tint-rgb) / 0.03)); /* v2 best-fit table row hover wash (orange 11% to 3%) */
+  --gradient-cell-hover-orange: linear-gradient(180deg, var(--color-overlay-orange-12), rgb(var(--tg-accent-tint-rgb) / 0)); /* v2 deliverables hairline-grid cell hover (orange 12% to clear) */
+  --color-badge-text-75: rgb(15 15 15 / 0.75); /* v2 Orbit AI integrated-path result cell label ON the orange gradient — theme-independent */
+  --color-badge-text-78: rgb(15 15 15 / 0.78); /* v2 muted body text ON the orange gradient (deliverables closing cell) — theme-independent */
   --gradient-announce-tint: linear-gradient(90deg, rgb(255 170 0 / 0.03) 0%, rgb(255 170 0 / 0.14) 50%, rgb(255 170 0 / 0.03) 100%); /* v2 announcement strip tint (dark) */
   --gradient-brand-text: var(--tg-gradient-text); /* Figma Linear Primary (dark) / Linear Deep (light) — use with background-clip: text */
   --gradient-phase-node: linear-gradient(140deg, #FFAA00, #FF7B00); /* Figma Linear Primary — Methodology phase-node */
