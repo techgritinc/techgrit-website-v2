@@ -58,7 +58,7 @@ export default function CaseStudiesSection({ data }: { data: CaseStudiesData }) 
           >
             <div className="flex flex-col gap-4">
               <div className="flex flex-wrap items-baseline gap-x-[10px]">
-                <span className="tg-stat tg-grad-text">{c.metric}</span>
+                <span className="tg-home-stat tg-grad-text">{c.metric}</span>
                 <span className="tg-caption text-secondary">{c.metricLabel}</span>
               </div>
               <hr className="h-px border-0 bg-border" />
