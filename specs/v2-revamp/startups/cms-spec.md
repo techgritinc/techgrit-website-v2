@@ -4,7 +4,7 @@
 
 - **Page:** Startups · **Route:** `/what-we-do/startups/` · **Strapi slug:** `startups` (Page id 669)
 - **Branches:** site `feat/tms-103-104-ai-strategy-roadmap-startup-revamp` · Strapi `feat/tms-103-104-ai-strategy-roadmap-startup-revamp` (HEAD `fd0fbab`, clean)
-- **Status:** Schema: **proposed, not applied** (2 changes, §4. S1 is shared with AI Strategy & Roadmap and specified there; S3 is this page's own) ·
+- **Status:** Schema: **committed** in Strapi `37fe6d3` (2 changes, §4. S1 is shared with AI Strategy & Roadmap and specified there; S3 is this page's own) ·
   Content: **not entered** · Website mapping: **done** (every field below is already read by the mapper; design copy shows while blank) plus the
   shared wiring fixes W1/D5 from `specs/v2-revamp/ai-strategy-roadmap/cms-spec.md` §8–9.
 - **Deploy order:** Strapi schema → media → text → verify on dev → site cleanup PR. Additive only.
@@ -181,7 +181,7 @@ both themes (the `.tg-cms-icon` CSS filter recolours them). Static derivation; t
 
 **Fallback files to delete after deploy:** none. The page has no placeholder media; icons render only when the CMS has them.
 
-## 4. Schema change register (to apply, Strapi repo)
+## 4. Schema change register (committed: Strapi `37fe6d3`)
 
 | # | File (Strapi repo) | Change (exact attribute JSON) | Additive? | Optional? | Mirror in `types/generated/components.d.ts` |
 |---|---|---|---|---|---|
@@ -225,9 +225,9 @@ both themes (the `.tg-cms-icon` CSS filter recolours them). Static derivation; t
 
 | Check | Server | Result |
 |---|---|---|
-| S1/S3 present in the schema files | Strapi repo files at `fd0fbab` | ✘ **not present** (`modernization-challenges.json`, `hero.json` read) |
+| S1/S3 present in the schema files | Strapi repo, commit `37fe6d3` | ✔ `modernization-challenges.json` has `ctaLabel`/`ctaLink`; `hero.json` has `visualCaption`; mirrored in `components.d.ts` |
 | Prerequisite fields in the schema files | same | ✔ `hero.json → chips`; `pd-faq.json → ctaLabel/ctaLink`; `capability-card.json → image` |
-| New field exists in the running schema | **local** `http://localhost:1337` | **not run**: schema not applied; local DB is the shared RDS dev DB (AI Strategy D1/D2) |
+| New field exists in the running schema | **local** `http://localhost:1337` | **not run**: local DB is the shared RDS dev DB (AI Strategy D1/D2) |
 | Field key in `/api/pages/by-slug/startups` | **local** | not run |
 | Site renders CMS over fallback | local site + local CMS | not run |
 | Site renders fallback when empty | site build | ✔ statically (every read is `cms || fallback`; tsc/lint/build green); no browser run |
@@ -258,7 +258,7 @@ The shared W1 fix (closing-CTA secondary when both links match) doesn't affect t
 
 ## 9. Decisions needed
 
-1. **D1/D2:** who applies the schema and where to verify. Shared with AI Strategy, see `../ai-strategy-roadmap/cms-spec.md` §9.
+1. **D1/D2:** schema resolved (Strapi `37fe6d3`); where to verify is still open. Shared with AI Strategy, see `../ai-strategy-roadmap/cms-spec.md` §9.
 2. **D3. Icons on hand?** 5 step icons + 3 stage icons: who supplies them? (Placeholders were removed; until uploaded, those slots show no icon.)
 3. **D4 (spec Q2). Checklist eyebrow.** Today it reads "Built for founders who move fast", nearly the hero pill. Recommendation: `Challenges we solve for founders`.
 4. **D5. Startup Resources link.** The hero's only link to `/what-we-do/startup-resources/` is replaced by "See how we grow with you" → `#stages`, matching the design.

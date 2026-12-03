@@ -5,7 +5,7 @@
 - **Page:** AI Strategy & Roadmap (CTO-as-a-Service) · **Route:** `/what-we-do/ai-strategy-roadmap/` · **Strapi slug:** `ai-strategy-roadmap` (Page id 668)
 - **Branches:** site `feat/tms-103-104-ai-strategy-roadmap-startup-revamp` · Strapi `feat/tms-103-104-ai-strategy-roadmap-startup-revamp`
   (Strapi working tree clean, HEAD `fd0fbab`, which already merges the TMS-98 / 99-100 / 101-102 Strapi branches).
-- **Status:** Schema: **proposed, not applied** (3 additive fields in 2 files, §4; one of them, `ctaLabel`/`ctaLink` on
+- **Status:** Schema: **committed** in Strapi `37fe6d3` (3 additive fields in 2 files, §4; one of them, `ctaLabel`/`ctaLink` on
   PD-ModernizationChallenges, is shared with the Startups page and owned by this spec) · Content: **not entered** ·
   Website mapping: **done** (the mapper already reads every field below; everything falls back to `_data/fallbacks.ts` while
   blank) plus **one proposed wiring fix** (§8, W1).
@@ -209,7 +209,7 @@ So uploading only the two desktop files also covers mobile, but phones would the
 |---|---|---|
 | `public/fallbacks/ai-strategy-roadmap/hero/visual-{mobile,desktop}-{light,dark}.png` (4) | `Hero → visual` | `HERO_VISUAL_FALLBACK`, `HERO_VISUAL_MOBILE_ASPECT` |
 
-## 4. Schema change register (to apply, Strapi repo)
+## 4. Schema change register (committed: Strapi `37fe6d3`)
 
 | # | File (Strapi repo) | Change (exact attribute JSON) | Additive? | Optional? | Mirror in `types/generated/components.d.ts` |
 |---|---|---|---|---|---|
@@ -266,9 +266,9 @@ Order: media first (so the guards never show a half-switched section), then text
 
 | Check | Server | Result |
 |---|---|---|
-| S1/S2 fields exist in the schema files | Strapi repo, branch `feat/tms-103-104-…` (files, not a server) | ✘ **not present**: confirmed by reading `modernization-challenges.json` and `approach-steps.json` at `fd0fbab` |
+| S1/S2 fields exist in the schema files | Strapi repo, commit `37fe6d3` (files, not a server) | ✔ `modernization-challenges.json` has `ctaLabel`/`ctaLink`; `approach-steps.json` has `tag`; mirrored in `types/generated/components.d.ts` |
 | Prerequisite fields exist in the schema files | same | ✔ `hero.json` has `visual`, `proofStats`, `chips`; `pd-faq.json` has `ctaLabel`, `ctaLink`; `capability-card.json` has `note`, `image` |
-| New field exists in the running schema | **local** `http://localhost:1337` | **not run**: schema not applied yet (D1); local `.env` uses the shared RDS dev database (D2) |
+| New field exists in the running schema | **local** `http://localhost:1337` | **not run**: local `.env` uses the shared RDS dev database (D2) |
 | Field key appears in `/api/pages/by-slug/ai-strategy-roadmap` | **local** | not run (as above) |
 | Website renders CMS value over the fallback | local site + `CMS_API_URL=http://localhost:1337` | not run |
 | Website renders the fallback when the field is absent/empty | site build | ✔ statically: every read is `cms || fallback`, `tsc`/lint/build green on this branch; no browser run |
@@ -307,8 +307,7 @@ it's fine; `REASONS` always wins at 6 tiles; the hero/CTA guards). These must be
 
 ## 9. Decisions needed
 
-1. **D1. Who applies S1/S2 (+ Startups S3)?** Recommendation: I add the 3 additive fields to the 3 JSON files and mirror them in
-   `types/generated/components.d.ts` on the Strapi branch. You review and restart. Alternatively, you add them in Content-Type Builder yourself.
+1. **D1. Schema.** Resolved: the user committed S1–S3 in Strapi `37fe6d3`.
 2. **D2. Where to verify.** Local `.env` → shared `techgrit_cms_dev` (RDS). Starting local Strapi with S1–S3 adds 4 nullable columns to shared
    tables before the PR is reviewed. Recommendation: verify on a throwaway SQLite DB (`DATABASE_CLIENT=sqlite`, `.tmp/data.db`) for the schema/API-key checks, and
    enter content only after the Strapi PR deploys to dev. Alternative: accept the additive columns on the shared DB now.
