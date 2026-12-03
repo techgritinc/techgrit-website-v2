@@ -1,3 +1,5 @@
+import type { HeroVisualSources } from "@/cms/shared/hero-visual";
+
 export interface PageSeo {
   metaTitle: string;
   metaDescription: string;
@@ -22,6 +24,8 @@ export interface HeroSection {
   secondaryCtaLabel?: string;
   secondaryCtaLink?: string;
   image: SectionImage | null;
+  visual?: HeroVisualSources | null; // Strapi: Hero → visual; null until uploaded
+  proofStats?: { value: string; label: string }[]; // Strapi: Hero → proofStats; empty → design fallback
 }
 
 export interface Blocker {
@@ -52,6 +56,9 @@ export interface Capability {
   lede: string;
   note?: string;
   bullets: CapabilityBullet[];
+  icon?: SectionImage | null; // Strapi: capabilityCard → image
+  shortLabel?: string; // Strapi: capabilityCard → shortLabel (planned)
+  frameworks?: string[]; // Strapi: capabilityCard → frameworks (planned)
 }
 
 export interface CapabilitiesSection {
@@ -74,6 +81,9 @@ export interface LifecycleSection {
   order: number;
   eyebrow: string;
   title: string;
+  lede?: string; // Strapi: ServiceDetail → subtitle
+  ctaLabel?: string; // Strapi: ServiceDetail → ctaLabel / ctaLink
+  ctaLink?: string;
   stages: LifecycleStage[];
 }
 
@@ -101,8 +111,10 @@ export interface ValuePropositionTile {
 export interface WhySection {
   type: "why";
   order: number;
+  variant?: string; // Strapi ServiceDetail variant ("PD-whyTechGrit" marks the "Why Choose TechGrit?" block)
   eyebrow: string;
   title: string;
+  highlight?: string; // Strapi: ServiceDetail → highlightTitle (gradient phrase in the statement)
   tiles: ValuePropositionTile[];
 }
 
@@ -142,6 +154,8 @@ export interface FaqSection {
   order: number;
   eyebrow: string;
   title: string;
+  ctaLabel?: string; // Strapi: PD-FAQ → ctaLabel / ctaLink
+  ctaLink?: string;
   items: FaqItem[];
 }
 

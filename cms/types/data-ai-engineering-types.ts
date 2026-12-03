@@ -1,3 +1,5 @@
+import type { StrapiHeroVisualField } from "../shared/hero-visual";
+
 export type { StrapiMedia } from "./ai-modernization-types";
 import type { StrapiMedia } from "./ai-modernization-types";
 
@@ -11,6 +13,8 @@ export type StrapiDataAiEngineeringHeroSection = {
   badgeLabel: string;
   highlightTitle: string;
   backgroundImage: StrapiMedia[];
+  chips?: { id: number; label: string | null }[] | null; // Hero → chips (planned field, metrics.metrics `label`)
+  visual?: StrapiHeroVisualField; // Hero → visual (desktop + mobile × light/dark)
   __component: "page-reusable-sections.hero";
 };
 
@@ -29,6 +33,7 @@ export type StrapiDataAiEngineeringChallengesSection = {
   subtitle: string;
   eyebrow: string | null;
   extraTitle: string | null;
+  highlightTitle?: string | null; // gradient phrase inside the statement (planned field)
   blockers: {
     name: string;
     features: StrapiFeature[];
@@ -48,6 +53,8 @@ export type StrapiCapabilityCard = {
   subtitle: string;
   structureInfo: StrapiStructureInfo | null;
   features: StrapiFeature[];
+  image?: StrapiMedia[] | null; // layer icon
+  shortLabel?: string | null; // layer kicker (planned field)
 };
 
 export type StrapiDataAiEngineeringCapabilitiesSection = {
@@ -55,6 +62,7 @@ export type StrapiDataAiEngineeringCapabilitiesSection = {
   subtitle: string;
   badgeLabel: string | null;
   capabilityCard: StrapiCapabilityCard[];
+  footnote?: string | null; // loop pill text (planned field)
   __component: "page-reusable-sections.pd-modernization-capabilities";
 };
 
@@ -64,6 +72,7 @@ export type StrapiApproachStep = {
   subtitle: string | null;
   stepLabel: string | null;
   icon: StrapiMedia | null;
+  link?: string | null;
 };
 
 // Repeats five times in this page's dynamic zone (lifecycle, strategies/frameworks, why,
@@ -74,8 +83,14 @@ export type StrapiServiceDetailSection = {
   title: string;
   subtitle: string | null;
   serviceLabel: string | null;
+  extraTitle?: string | null;
+  highlightTitle?: string | null; // gradient phrase inside the statement (planned field)
+  tableLabel?: string | null; // matrix corner label (planned field)
+  comparisonRows?: { id: number; kicker: string | null; label: string | null }[] | null; // matrix row labels (planned field)
   variant: string;
   approachSteps: StrapiApproachStep[];
+  ctaLabel?: string | null;
+  ctaLink?: string | null;
   __component: "page-reusable-sections.service-detail";
 };
 
@@ -90,6 +105,8 @@ export type StrapiDataAiEngineeringFaqSection = {
   title: string;
   subtitle: string | null;
   questions: StrapiFaqQuestion[];
+  ctaLabel?: string | null;
+  ctaLink?: string | null;
   __component: "page-reusable-sections.pd-faq";
 };
 

@@ -8,7 +8,8 @@ import { Fragment, useLayoutEffect, useRef } from "react";
 // `hero` applies the What We Do hero line-height (1.0625 vs home's 1.06); `breakBefore` starts a part on its own line.
 type Part = { text: string; highlight?: boolean; breakBefore?: boolean };
 
-export default function HomeHeroTitle({ parts, hero = false }: { parts: Part[]; hero?: boolean }) {
+// `sizeClass` swaps the headline size for a page-specific fluid token (e.g. "text-fluid-hero-spe").
+export default function HomeHeroTitle({ parts, hero = false, sizeClass = "" }: { parts: Part[]; hero?: boolean; sizeClass?: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
 
   useLayoutEffect(() => {
@@ -34,7 +35,7 @@ export default function HomeHeroTitle({ parts, hero = false }: { parts: Part[]; 
   }, []);
 
   return (
-    <h1 ref={ref} className={hero ? "tg-display leading-[1.0625]" : "tg-display"}>
+    <h1 ref={ref} className={`${hero ? "tg-display leading-[1.0625]" : "tg-display"} ${sizeClass}`.trim()}>
       {parts.map((part, pi) => (
         <Fragment key={pi}>
           {part.breakBefore && <br />}

@@ -11,7 +11,8 @@ import { AiModernizationLifecycle } from "./_components/ai-modernization-lifecyc
 import { AiModernizationStrategies } from "./_components/ai-modernization-strategies";
 import { AiModernizationWhy } from "./_components/ai-modernization-why";
 import { AiModernizationIndustries } from "./_components/ai-modernization-industries";
-import { AiModernizationFaq } from "./_components/ai-modernization-faq";
+import ServiceFaq from "@/components/ui/ServiceFaq";
+import { FAQ_LINK } from "./_data/fallbacks";
 import { AiModernizationClosingCta } from "./_components/ai-modernization-closing-cta";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -65,7 +66,7 @@ export default async function AiModernizationPage() {
           case "industries":
             return <AiModernizationIndustries key={section.order} section={section} />;
           case "faq":
-            return <AiModernizationFaq key={section.order} section={section} />;
+            return <ServiceFaq key={section.order} section={section} fallbackLink={FAQ_LINK} />;
           case "finalCta":
             return <AiModernizationClosingCta key={section.order} cta={section} outcome={outcome} />;
           default:

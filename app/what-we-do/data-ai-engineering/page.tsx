@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDataAiEngineeringData } from "@/cms/api/what-we-do/data-ai-engineering";
-import { Hero } from "@/components/ui/Hero";
-import { ContentBlock } from "@/components/ui/ContentBlock";
-import { FinalCta } from "@/components/ui/final-cta";
-import MediaSlot from "@/components/ui/MediaSlot";
+import GradientDefs from "@/components/ui/HomeGradientDefs";
+import HomeMotion from "@/components/ui/HomeMotion";
+import ServiceFaq from "@/components/ui/ServiceFaq";
+import ServiceCtaCard from "@/components/ui/ServiceCtaCard";
+import { withSource } from "@/lib/routes";
+import { CTA_SECONDARY, FAQ_LINK } from "./_data/fallbacks";
+import { DataAiEngineeringHero } from "./_components/data-ai-engineering-hero";
+import { DataAiEngineeringPrinciple } from "./_components/data-ai-engineering-principle";
 import { DataAiEngineeringCapabilities } from "./_components/data-ai-engineering-capabilities";
-import { DataAiEngineeringLifecycle } from "./_components/data-ai-engineering-lifecycle";
-import { DataAiEngineeringStrategies } from "./_components/data-ai-engineering-strategies";
 import { DataAiEngineeringWhy } from "./_components/data-ai-engineering-why";
-import { DataAiEngineeringIndustries } from "./_components/data-ai-engineering-industries";
-import { DataAiEngineeringFaq } from "./_components/data-ai-engineering-faq";
+import { DataAiEngineeringStrategies } from "./_components/data-ai-engineering-strategies";
+import { DataAiEngineeringMatrix } from "./_components/data-ai-engineering-matrix";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getDataAiEngineeringData();
@@ -22,119 +24,60 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+// Adds `tg-js` (hides [data-tg] until revealed) only when JS runs; HomeMotion sets __tgReady. If hydration
+// never completes, the failsafe removes the class so content is never stuck invisible.
+const PRE_ENTER = `document.querySelector('.tg-home')?.classList.add('tg-js');setTimeout(function(){if(!window.__tgReady){document.querySelector('.tg-home')?.classList.remove('tg-js')}},4000);`;
+
+// v2 Data & AI Engineering (specs/v2-revamp/data-ai-engineering; design:
+// D:\project\design\app\what-we-do\data-ai-engineering\page.tsx). Sections follow the CMS order.
 export default async function DataAiEngineeringPage() {
   const content = await getDataAiEngineeringData();
   if (!content) notFound();
 
-  const ctaSection = content.sections.find((section) => section.type === "finalCta");
-  const otherSections = content.sections.filter((section) => section.type !== "finalCta");
-
   return (
-    <main className="overflow-x-clip">
-      {otherSections.map((section) => {
+    <main className="tg-home overflow-x-clip" suppressHydrationWarning>
+      <noscript>
+        <style>{`[data-tg]{opacity:1!important;transform:none!important}`}</style>
+      </noscript>
+      <script dangerouslySetInnerHTML={{ __html: PRE_ENTER }} />
+      <GradientDefs />
+      <HomeMotion />
+      {content.sections.map((section) => {
         switch (section.type) {
           case "hero":
-            return (
-              <Hero
-                key={section.order}
-                eyebrow={section.eyebrow}
-                title={section.title}
-                titleHighlight={section.titleHighlight}
-                subtitle={section.subtitle}
-                primaryCta={{ label: section.primaryCtaLabel, href: section.primaryCtaLink }}
-                secondaryCta={
-                  section.secondaryCtaLabel && section.secondaryCtaLink
-                    ? { label: section.secondaryCtaLabel, href: section.secondaryCtaLink }
-                    : undefined
-                }
-                mediaFill
-                media={
-                  <div className="relative aspect-[4/3] w-full">
-                    <MediaSlot
-                      src={section.image?.url}
-                      alt={section.image?.alternativeText ?? ""}
-                      priority
-                      fill
-                      sizes="(max-width: 960px) 100vw, 40vw"
-                    />
-                  </div>
-                }
-              />
-            );
+            return <DataAiEngineeringHero key={section.order} data={section} />;
           case "intro":
+            return <DataAiEngineeringPrinciple key={section.order} section={section} />;
+          case "capabilities":
+            return <DataAiEngineeringCapabilities key={section.order} section={section} />;
+          case "why":
+            return <DataAiEngineeringWhy key={section.order} section={section} />;
+          case "strategies":
+            return <DataAiEngineeringStrategies key={section.order} section={section} />;
+          case "outcome":
+            return <DataAiEngineeringMatrix key={section.order} section={section} />;
+          case "faq":
+            return <ServiceFaq key={section.order} section={section} fallbackLink={FAQ_LINK} variant="alt" />;
+          case "finalCta":
             return (
-              <ContentBlock
+              <ServiceCtaCard
                 key={section.order}
+                variant="dai"
                 eyebrow={section.eyebrow}
                 title={section.title}
                 description={section.description}
-                chipsLabel={section.chipsLabel}
-                chips={section.chips}
+                primary={{ label: section.primaryCtaLabel, href: withSource(section.primaryCtaLink, "data-ai") }}
+                secondary={
+                  section.secondaryCtaLabel && section.secondaryCtaLink
+                    ? { label: section.secondaryCtaLabel, href: section.secondaryCtaLink }
+                    : CTA_SECONDARY
+                }
               />
             );
-          case "capabilities":
-            return <DataAiEngineeringCapabilities key={section.order} section={section} />;
-          case "lifecycle":
-            return <DataAiEngineeringLifecycle key={section.order} section={section} />;
-          case "strategies":
-            return <DataAiEngineeringStrategies key={section.order} section={section} />;
-          case "why":
-            return <DataAiEngineeringWhy key={section.order} section={section} />;
-          case "industries":
-            return <DataAiEngineeringIndustries key={section.order} section={section} />;
-          case "outcome":
-            return (
-              <section key={section.order} className="relative">
-                <div className="mx-auto max-w-(--container-max) px-(--container-padding) py-[64px] text-center">
-                  {section.eyebrow && (
-                    <div className="mb-3 text-[14px] font-extrabold uppercase tracking-[0.16em] text-orange">
-                      {section.eyebrow}
-                    </div>
-                  )}
-                  <h2 className="text-[clamp(28px,3.2vw,38px)] leading-[1.08] font-bold tracking-[-0.03em] text-white">
-                    {section.heading}
-                  </h2>
-                  <p className="mx-auto mt-3.5 max-w-[640px] whitespace-pre-line text-[16px] leading-[1.6] text-text-66">
-                    {section.description}
-                  </p>
-                </div>
-              </section>
-            );
-          case "faq":
-            return <DataAiEngineeringFaq key={section.order} section={section} />;
           default:
-            return null;
+            return null; // lifecycle / industries have no v2 design here
         }
       })}
-      {ctaSection && ctaSection.type === "finalCta" && (
-        <FinalCta
-          tone="orange"
-          paddingTop={20}
-          paddingBottom={100}
-          titleLineHeight={1.06}
-          titleFontSize="clamp(32px, 4vw, 46px)"
-          eyebrowWeight="var(--fw-extrabold)"
-          eyebrowColor="var(--color-amber-badge)"
-          descriptionLineHeight={1.6}
-          descriptionFontSize="17.5px"
-          descriptionMaxWidth={640}
-          maxWidth={1280}
-          primaryBtnClassName="!py-[16px] !px-[32px] !min-h-[52px] !rounded-[13px] !whitespace-normal !h-auto !shrink"
-          secondaryBtnClassName="!py-[16px] !px-[24px] !rounded-[13px]"
-          cardClassName="!p-[80px_40px]"
-          section={{
-            eyebrow: ctaSection.eyebrow,
-            title: ctaSection.title,
-            description: ctaSection.description,
-            ctaLabel: ctaSection.primaryCtaLabel,
-            ctaLink: ctaSection.primaryCtaLink,
-            secondaryCta:
-              ctaSection.secondaryCtaLabel && ctaSection.secondaryCtaLink
-                ? { label: ctaSection.secondaryCtaLabel, link: ctaSection.secondaryCtaLink }
-                : undefined,
-          }}
-        />
-      )}
     </main>
   );
 }

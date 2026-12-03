@@ -460,6 +460,7 @@
   --ls-tightest: -0.045em; /* H1 Hero Crazy variant — maximum compression */
   --ls-snug:    -0.021em; /* Figma H2 −1px @ 48 */
   --ls-normal:  -0.016em; /* Figma H3 −0.5px @ 32 */
+  --ls-tile:    -0.02em;  /* 24px card titles (−0.48px) — Data & AI bento tiles */
   --ls-wide:    0.06em;  /* Status pills */
   --ls-wider:   0.14em; /* Figma TG/Eyebrow +2px @ 14 */
   --ls-widest:  0.16em;  /* Section labels uppercase */
@@ -773,6 +774,14 @@
   --text-20:              20px;     /* step numbers (service tabs, lifecycle nodes), 26px line */
   --color-border-orange-80: rgb(var(--tg-accent-solid-rgb) / 0.80); /* lifecycle step-node border (accent-solid, not tint) */
   --color-accent-tint:    var(--tg-accent-tint);               /* active-tab rule: #FF7B00 in both themes */
+  /* v2 What We Do · Software Product Engineering + Data & AI Engineering (specs/v2-revamp/software-product-engineering, data-ai-engineering) */
+  --text-fluid-hero-spe:  max(34px, clamp(26px, 2.2vw + 18px, 50px)); /* SPE hero H1 (design clamp, 34px floor like --text-fluid-display) */
+  --text-fluid-hero-dai:  max(34px, clamp(26px, 2vw + 19px, 48px));   /* Data & AI hero H1 */
+  --text-fluid-statement: clamp(26px, 3.4vw + 15px, 64px);            /* Data & AI principle statement (lh 1.0625) */
+  --text-fluid-score:     clamp(20px, 0.8vw + 16.5px, 28px);          /* Data & AI mobile "1/6 · 6/6" score */
+  --text-24:              24px;     /* card / row / requirement titles, 30px line */
+  --text-17:              17px;     /* Data & AI mobile layer outcome, 24px line */
+  --gradient-span-bar:    linear-gradient(90deg, #E08A00 0%, #7F4308 100%); /* SPE chart span bar (dark) — light override in the light block */
 }
 
 /* ----------------------------------------------------------
@@ -949,6 +958,7 @@
 
   --tg-gradient-text: linear-gradient(120deg, #A84B00, #8F3F00); /* Linear Deep — text & icons on light only (SG 04) */
   --gradient-announce-tint: linear-gradient(90deg, rgb(255 123 0 / 0.02) 0%, rgb(255 123 0 / 0.11) 50%, rgb(255 123 0 / 0.02) 100%); /* v2 announcement strip tint (light) */
+  --gradient-span-bar: linear-gradient(90deg, #FFAA00 0%, #D46500 100%); /* SPE chart span bar on light (design --spe-bar) */
   --gradient-text-70: linear-gradient(70.9deg, #A84B00, #8F3F00); /* v2 gradient text on light = Linear Deep at the design's 70.9° (also the closing-CTA eyebrow) */
 
   /* Neutral elevation — Figma SG 11 TG/Shadow/* (ink at 10–18%, not black) */
