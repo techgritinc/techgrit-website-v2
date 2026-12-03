@@ -1,36 +1,59 @@
-import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
+import Image from "next/image";
+import Link from "next/link";
+import { tgDelay } from "@/components/ui/home-ui";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/icons";
 import type { StrategiesSection } from "../_data/types";
+import { FRAMEWORKS_LINK, FRAMEWORKS_TITLE } from "../_data/fallbacks";
 
+// Frameworks: header with a gradient link, then a 4-up hairline grid of linked cells on the alt background. Names,
+// descriptions come from the CMS approach steps; the cell icon is the step `icon` and the cell link the step `link`
+// (design fallbacks: placeholder SVG by position; the OrbitAI ecosystem page). Header H2 = `extraTitle`, link = `ctaLabel/ctaLink`.
 export function PlatformEngineeringStrategies({ section }: { section: StrategiesSection }) {
+  const items = section.strategies.slice(0, 4);
+  const link = section.ctaLabel && section.ctaLink ? { label: section.ctaLabel, href: section.ctaLink } : FRAMEWORKS_LINK;
+
   return (
-    <section className="relative">
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) py-10">
-        <RevealOnScroll>
-          <div
-            className="rounded-3xl border border-border-orange-18 p-9"
-            style={{ background: "linear-gradient(160deg, var(--color-overlay-orange-8), rgb(var(--tg-contrast-rgb)/0.02))" }}
-          >
-            <div className="mb-[20px]">
-              <div className="text-[14px] leading-[normal] font-extrabold uppercase tracking-[0.16em] text-orange">
-                {section.eyebrow}
-              </div>
-              <h3 className="mt-2 text-[24px] leading-[normal] font-bold tracking-[-0.02em] text-white">{section.title}</h3>
-            </div>
-            {/* This page's CMS content ships exactly 4 frameworks (PRISM™, AI IMPACT™, 4D™,
-                OrbitAI™) — unlike the sibling "What We Do" pages' own strategies sections,
-                which have 6. A 6-column track here would leave 2 empty trailing columns,
-                reading as compressed/left-aligned instead of evenly filling the row, so this
-                page-local grid uses 4 columns to match its own actual content count. */}
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-              {section.strategies.map((strategy) => (
-                <div key={strategy.order} className="rounded-card border border-border-8 bg-glass-3 p-4">
-                  <div className="text-[14px] leading-[normal] font-extrabold text-amber-badge">{strategy.name}</div>
-                  <div className="mt-1 text-[14px] leading-[1.5] text-60">{strategy.description}</div>
-                </div>
-              ))}
-            </div>
+    <section className="tg-band px-(--container-padding) py-10 sm:py-12 lg:py-[120px]">
+      <div className="flex flex-col gap-7 md:gap-10">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+          <div className="flex max-w-[760px] flex-col gap-5">
+            <p data-tg="rise-sm" className="tg-eyebrow tg-grad-text m-0">
+              {section.title}
+            </p>
+            <h2 data-tg="rise" style={tgDelay(80)} className="m-0 text-h2-fluid leading-[1.17] font-bold tracking-[-0.02em] text-primary">
+              {section.headline || FRAMEWORKS_TITLE}
+            </h2>
           </div>
-        </RevealOnScroll>
+          <Link
+            data-tg="rise"
+            style={tgDelay(160)}
+            href={link.href}
+            className="tg-grad-link inline-flex w-fit items-center gap-2 text-[18px] leading-6 font-semibold no-underline"
+          >
+            <span className="tg-grad-text">{link.label}</span>
+            <ArrowRightIcon width={16} height={16} strokeWidth={1.8} stroke="url(#tg-grad-deep)" />
+          </Link>
+        </div>
+
+        <div data-tg="fade" className="tg-pe-fgrid">
+          {items.map((f, i) => {
+            const icon = f.icon?.url;
+            return (
+              <Link key={f.order} href={f.href ?? FRAMEWORKS_LINK.href} className="tg-pe-fcell" style={{ ["--i" as string]: i }}>
+                <span className="flex items-center justify-between">
+                  {icon ? (
+                    <Image src={icon} alt="" width={32} height={32} unoptimized className="tg-cms-icon tg-cms-icon-accent" style={{ width: 32, height: 32 }} />
+                  ) : (
+                    <span aria-hidden="true" />
+                  )}
+                  <ArrowUpRightIcon width={20} height={20} className="tg-pe-farrow text-muted" />
+                </span>
+                <h3 className="tg-pe-fname">{f.name}</h3>
+                <p className="tg-body-s m-0 text-secondary">{f.description}</p>
+              </Link>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

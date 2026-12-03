@@ -1,3 +1,5 @@
+import type { StrapiHeroVisualField } from "../shared/hero-visual";
+
 export type StrapiImageFormat = {
   url: string;
   width: number;
@@ -28,6 +30,10 @@ export type StrapiManagedServicesHeroSection = {
   badgeLabel: string;
   highlightTitle: string;
   backgroundImage: StrapiMedia[];
+  /** Promise rail (Strapi: Hero → chips, `features.features`) — absent until the schema change ships. */
+  chips?: StrapiFeature[] | null;
+  /** "Service health · AIOps" asset (Strapi: Hero → visual). */
+  visual?: StrapiHeroVisualField;
   __component: "page-reusable-sections.hero";
 };
 
@@ -52,6 +58,10 @@ export type StrapiManagedServicesChallengesSection = {
     name: string;
     features: StrapiFeature[];
   } | null;
+  /** "AI handles / Engineers own" lists (Strapi: challenge block → columns, `blockers.blockers`) — absent until added. */
+  columns?: { id: number; name: string; features: StrapiFeature[] }[] | null;
+  /** Reactive-vs-proactive timelines asset (Strapi: challenge block → visual) — absent until added. */
+  visual?: StrapiHeroVisualField;
   __component: "page-reusable-sections.modernization-challenges";
 };
 
@@ -70,6 +80,8 @@ export type StrapiCapabilityCard = {
   subtitle: string;
   structureInfo: StrapiStructureInfo | null;
   features: StrapiFeature[];
+  /** Card icon — a repeatable media field (empty array until uploaded). */
+  image?: StrapiMedia[] | null;
 };
 
 // This page's own occurrence ships `title: null`, `subtitle: null`, and `badgeLabel:
@@ -116,6 +128,8 @@ export type StrapiFaqQuestion = {
 export type StrapiManagedServicesFaqSection = {
   title: string;
   subtitle: string | null;
+  ctaLabel?: string | null;
+  ctaLink?: string | null;
   questions: StrapiFaqQuestion[];
   __component: "page-reusable-sections.pd-faq";
 };

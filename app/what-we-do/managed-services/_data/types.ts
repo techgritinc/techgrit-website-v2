@@ -1,3 +1,5 @@
+import type { HeroVisualSources } from "@/cms/shared/hero-visual";
+
 export interface PageSeo {
   metaTitle: string;
   metaDescription: string;
@@ -10,18 +12,26 @@ export interface SectionImage {
   height: number;
 }
 
+/** A promise-rail chip: label + optional CMS icon (Strapi: Hero → chips). */
+export interface HeroChip {
+  id: string;
+  label: string;
+  icon: SectionImage | null;
+}
+
 export interface HeroSection {
   type: "hero";
   order: number;
   eyebrow: string;
   title: string;
-  titleHighlight: string; // exact substring of `title` rendered via the shared .text-gradient span
-  subtitle: string;
+  titleHighlight: string; // exact substring of `title` rendered in the gradient
+  subtitle: string; // CMS paragraph(s); the hero only shows it when it is a short one-sentence lede (see fallbacks.ts)
   primaryCtaLabel: string;
   primaryCtaLink: string;
   secondaryCtaLabel?: string;
   secondaryCtaLink?: string;
-  image: SectionImage | null;
+  chips: HeroChip[]; // promise rail; empty until Hero → chips is filled
+  visual: HeroVisualSources | null; // "Service health · AIOps" asset (Strapi: Hero → visual); null until uploaded
 }
 
 export interface Blocker {
@@ -29,14 +39,24 @@ export interface Blocker {
   label: string;
 }
 
+/** One column of the "AI handles / Engineers own" split panel (Strapi: challenge block → columns). */
+export interface SplitColumn {
+  id: string;
+  name: string;
+  items: Blocker[];
+}
+
 export interface IntroSection {
   type: "intro";
   order: number;
   eyebrow: string;
-  title: string;
-  description: string;
-  chipsLabel: string;
+  heading: string; // the block's raw `title` (the section H2); "" until it is filled in Strapi
+  description: string; // CMS `subtitle`
+  extraTitle: string; // CMS `extraTitle` — headline sentence that doubles as the lede
+  chipsLabel: string; // CMS `blockers.name` — only trusted once `heading` is filled (see the components)
   chips: Blocker[];
+  columns: SplitColumn[]; // Strapi: challenge block → columns; empty until added
+  visual: HeroVisualSources | null; // reactive-vs-proactive timelines (Strapi: challenge block → visual)
 }
 
 export interface CapabilityBullet {
@@ -51,6 +71,7 @@ export interface Capability {
   title: string | null; // and leaves `title` null on others — whichever is present doubles as the heading
   lede: string;
   note?: string; // optional outcome callout — not every capability has one
+  icon: SectionImage | null; // CMS card image; null until uploaded
   bullets: CapabilityBullet[];
 }
 
@@ -67,13 +88,15 @@ export interface LifecycleStage {
   order: number;
   title: string;
   description: string;
+  icon: SectionImage | null; // CMS step icon; null until uploaded
 }
 
 export interface LifecycleSection {
   type: "lifecycle";
   order: number;
-  eyebrow: string;
-  title: string;
+  eyebrow: string; // CMS `title` ("Our Managed Services Lifecycle")
+  heading: string; // CMS `extraTitle` — the H2; "" until filled
+  lede: string; // CMS `subtitle`; "" until filled
   stages: LifecycleStage[];
 }
 
@@ -87,9 +110,8 @@ export interface ValuePropositionTile {
 export interface WhySection {
   type: "why";
   order: number;
-  eyebrow: string;
-  title: string;
-  statement?: string; // this page's own occurrence carries a populated `extraTitle` supporting statement
+  eyebrow: string; // CMS `title` ("Why Choose TechGrit?")
+  statement?: string; // CMS `extraTitle`
   tiles: ValuePropositionTile[];
 }
 
@@ -106,6 +128,8 @@ export interface FaqSection {
   eyebrow: string;
   title: string;
   items: FaqItem[];
+  ctaLabel?: string; // Strapi: PD-FAQ → ctaLabel / ctaLink; absent → hardcoded fallback
+  ctaLink?: string;
 }
 
 export interface FinalCtaSection {

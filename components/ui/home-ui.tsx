@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import Button from "@/components/ui/Button";
+import CtaLabel from "@/components/ui/CtaLabel";
 import { ArrowForwardIcon, ArrowRightIcon } from "@/components/ui/icons";
 
 /** Stagger delay for a `data-tg` reveal (consumed by the home motion CSS as --tg-d). */
@@ -20,12 +21,15 @@ export function HomeButton({
   label,
   variant = "primary",
   arrow = "stroke",
+  shortLabel = false,
 }: {
   href: string;
   label: ReactNode;
   variant?: "primary" | "ghost";
   /** "phosphor" = the design's filled Phosphor arrow (service pages); "stroke" = the original line arrow. */
   arrow?: "stroke" | "phosphor";
+  /** Opt-in: a long text label swaps to a short phone variant below 560px (see CtaLabel). Ignored for non-string labels. */
+  shortLabel?: boolean;
 }) {
   return (
     <Button
@@ -34,7 +38,7 @@ export function HomeButton({
       size="md"
       className={`!leading-6 max-sm:flex max-sm:w-full max-sm:self-stretch max-sm:!px-4 ${variant === "primary" ? "!bg-brand-70" : "hover:!bg-ghost"}`}
     >
-      {label}
+      {shortLabel && typeof label === "string" ? <CtaLabel text={label} /> : label}
       {arrow === "phosphor" ? <ArrowForwardIcon className="shrink-0" /> : <ArrowRightIcon width={16} height={16} strokeWidth={1.8} />}
     </Button>
   );
