@@ -7,7 +7,7 @@ import { MinusIcon, PlusIcon } from "@/components/ui/icons";
 // v2 What We Do FAQ (promoted from AI-Modernization, now shared by AI-Modernization, Software Product Engineering and
 // Data & AI Engineering): heading + gradient link (left), single-open accordion (right). The panel height animates
 // 240ms ease-out; the first item starts open. The link comes from the CMS FAQ block (ctaLabel/ctaLink) and falls
-// back to the page's own `fallbackLink` while those fields are empty. `variant="alt"` is the Data & AI treatment:
+// back to the page's own `fallbackLink` while those fields are empty. `variant="band"` is the AI Strategy / Startups FaqBlock treatment (alt band, 32px / 120px from lg padding). `variant="alt"` is the Data & AI treatment:
 // section-alt background, hairlines top and bottom and a 72px (120px from lg) vertical padding.
 export type ServiceFaqSection = {
   eyebrow: string;
@@ -24,7 +24,7 @@ export default function ServiceFaq({
 }: {
   section: ServiceFaqSection;
   fallbackLink: { label: string; href: string };
-  variant?: "default" | "alt";
+  variant?: "default" | "alt" | "band";
 }) {
   const base = useId();
   const link = section.ctaLabel?.trim() && section.ctaLink?.trim() ? { label: section.ctaLabel, href: section.ctaLink } : fallbackLink;
@@ -35,7 +35,9 @@ export default function ServiceFaq({
       className={
         variant === "alt"
           ? "tg-alt-band px-(--container-padding) py-[72px] lg:py-[120px]"
-          : "px-(--container-padding) pb-9 pt-10 lg:pb-[120px]"
+          : variant === "band"
+            ? "tg-alt-band px-(--container-padding) py-8 lg:py-[120px]"
+            : "px-(--container-padding) pb-9 pt-10 lg:pb-[120px]"
       }
     >
       <div className="flex flex-col gap-7 lg:flex-row lg:items-start lg:gap-24">

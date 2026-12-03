@@ -1,47 +1,55 @@
-import { GlassCard, GlassCardTitle, GlassCardDescription } from "@/components/ui/GlassCard";
-import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
+import Image from "next/image";
+import SectionHeader from "@/components/ui/SectionHeader";
+import { tgDelay } from "@/components/ui/home-ui";
 import type { CapabilitiesSection } from "../_data/types";
+import { PILLAR_DESC } from "../_data/fallbacks";
 
+// Four pillars (2x2; design: _light/Pillars.tsx). Eyebrow / H2 / lede come from the block, the kicker is the part of
+// `categoryLabel` after the "·", icon = card `image` (design glyph while empty), description = card `note` → the design's
+// condensed text (only for a block of exactly four cards) → the CMS `subtitle`.
 export function AiStrategyRoadmapCapabilities({ section }: { section: CapabilitiesSection }) {
+  const items = section.capabilities.slice(0, 4);
+  if (!items.length) return null;
+  const useDesignText = section.capabilities.length === PILLAR_DESC.length;
+
   return (
-    <section id="capabilities" className="relative scroll-mt-24">
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) py-[64px]">
-        <RevealOnScroll>
-          <div className="mb-11 text-center">
-            <div className="mb-3 text-[14px] leading-[normal] font-extrabold uppercase tracking-[0.16em] text-orange">
-              {section.eyebrow}
-            </div>
-            <h2 className="text-[clamp(30px,3.6vw,42px)] leading-[1.06] font-bold tracking-[-0.03em] text-white">
-              {section.title}
-            </h2>
-            <p className="mx-auto mt-3.5 max-w-[640px] text-[16px] leading-[1.6] text-text-66">
-              {section.description}
-            </p>
-          </div>
-          {/* Collapses at 641px, matching the reference's [data-cap-grid] @media(max-width:640px)
-              rule verbatim — not this project's canonical sm=560px breakpoint, whose 80px gap
-              against the real 640px edge produced a visible mismatch window against the reference. */}
-          <div className="grid grid-cols-1 gap-5 min-[641px]:grid-cols-2">
-            {section.capabilities.map((capability) => (
-              <GlassCard key={capability.id} variant="serviceCapability">
-                <div className="mb-[8px] text-[14px] leading-[normal] font-extrabold tracking-[0.14em] text-orange">
-                  {capability.stepLabel}
+    <section id="capabilities" className="tg-rule-top px-(--container-padding) py-10 sm:py-12 lg:py-[120px]">
+      <SectionHeader eyebrow={section.eyebrow} title={section.title} lede={section.description} />
+
+      <ul className="m-0 mt-7 grid list-none grid-cols-1 gap-5 p-0 lg:mt-14 lg:grid-cols-2">
+        {items.map((c, i) => {
+          const kicker = c.stepLabel.split(/\s*[·•]\s*/).pop()?.trim() || c.stepLabel;
+          return (
+            <li key={c.id} data-tg="settle" style={tgDelay(i * 100)} className="flex">
+              <div className="tg-cto-pillar w-full">
+                <span className="tg-cto-num" aria-hidden="true">
+                  0<span data-count={i + 1}>{i + 1}</span>
+                </span>
+                <div className="flex min-w-0 flex-col gap-3">
+                  <span className="tg-cto-kick">
+                    {c.icon && (
+                    <Image
+                      src={c.icon.url}
+                      alt=""
+                      width={20}
+                      height={20}
+                      unoptimized
+                      className="tg-cms-icon"
+                      style={{ width: 20, height: 20 }}
+                    />
+                    )}
+                    {kicker}
+                  </span>
+                  <h3 className="m-0 text-[24px] font-bold leading-[32px] tracking-[-0.01em] text-primary sm:text-[28px] sm:leading-[38px]">
+                    {c.title}
+                  </h3>
+                  <p className="tg-body-s m-0 text-secondary">{c.note || (useDesignText ? PILLAR_DESC[i] : c.lede)}</p>
                 </div>
-                <GlassCardTitle variant="serviceCapability">{capability.title}</GlassCardTitle>
-                <GlassCardDescription variant="serviceCapability">{capability.lede}</GlassCardDescription>
-                <ul className="mt-3.5 flex flex-col gap-[8px]">
-                  {capability.bullets.map((bullet) => (
-                    <li key={bullet.id} className="relative pl-4 text-[14px] leading-[1.5] text-70">
-                      <span className="absolute top-2 left-0 h-1.5 w-1.5 rounded-full bg-orange" />
-                      {bullet.text}
-                    </li>
-                  ))}
-                </ul>
-              </GlassCard>
-            ))}
-          </div>
-        </RevealOnScroll>
-      </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

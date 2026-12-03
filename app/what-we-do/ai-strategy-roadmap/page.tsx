@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAiStrategyRoadmapData } from "@/cms/api/what-we-do/ai-strategy-roadmap";
-import { Hero } from "@/components/ui/Hero";
-import { ContentBlock } from "@/components/ui/ContentBlock";
-import { FinalCta } from "@/components/ui/final-cta";
-import MediaSlot from "@/components/ui/MediaSlot";
+import GradientDefs from "@/components/ui/HomeGradientDefs";
+import HomeMotion from "@/components/ui/HomeMotion";
+import ServiceFaq from "@/components/ui/ServiceFaq";
+import { AiStrategyRoadmapHero } from "./_components/ai-strategy-roadmap-hero";
+import { AiStrategyRoadmapTriggers } from "./_components/ai-strategy-roadmap-triggers";
 import { AiStrategyRoadmapCapabilities } from "./_components/ai-strategy-roadmap-capabilities";
 import { AiStrategyRoadmapLifecycle } from "./_components/ai-strategy-roadmap-lifecycle";
 import { AiStrategyRoadmapWhy } from "./_components/ai-strategy-roadmap-why";
 import { AiStrategyRoadmapAdvisorySegments } from "./_components/ai-strategy-roadmap-advisory-segments";
-import { AiStrategyRoadmapFaq } from "./_components/ai-strategy-roadmap-faq";
+import { AiStrategyRoadmapClosingCta } from "./_components/ai-strategy-roadmap-closing-cta";
+import { FAQ_LINK } from "./_data/fallbacks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getAiStrategyRoadmapData();
@@ -21,56 +23,33 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+// Adds `tg-js` (hides [data-tg] until revealed) only when JS runs; HomeMotion sets __tgReady. If hydration
+// never completes, the failsafe removes the class so content is never stuck invisible.
+const PRE_ENTER = `document.querySelector('.tg-home')?.classList.add('tg-js');setTimeout(function(){if(!window.__tgReady){document.querySelector('.tg-home')?.classList.remove('tg-js')}},4000);`;
+
+// v2 AI Strategy & Roadmap (specs/v2-revamp/ai-strategy-roadmap; design: D:\project\design\app\what-we-do\ai-strategy-roadmap\page.tsx).
+// Sections follow the CMS order. Only the intro block that carries trigger chips renders (the design has no section for a chip-less intro).
 export default async function AiStrategyRoadmapPage() {
   const content = await getAiStrategyRoadmapData();
   if (!content) notFound();
 
-  const ctaSection = content.sections.find((section) => section.type === "finalCta");
-  const otherSections = content.sections.filter((section) => section.type !== "finalCta");
+  const hero = content.sections.find((s) => s.type === "hero");
+  const bookHref = hero?.type === "hero" ? hero.primaryCtaLink : "";
 
   return (
-    <main className="overflow-x-clip">
-      {otherSections.map((section) => {
+    <main className="tg-home overflow-x-clip" suppressHydrationWarning>
+      <noscript>
+        <style>{`[data-tg]{opacity:1!important;transform:none!important}.tg-cto-s,.tg-cto-rcell{opacity:1!important;transform:none!important}`}</style>
+      </noscript>
+      <script dangerouslySetInnerHTML={{ __html: PRE_ENTER }} />
+      <GradientDefs />
+      <HomeMotion />
+      {content.sections.map((section) => {
         switch (section.type) {
           case "hero":
-            return (
-              <Hero
-                key={section.order}
-                eyebrow={section.eyebrow}
-                title={section.title}
-                titleHighlight={section.titleHighlight}
-                subtitle={section.subtitle}
-                primaryCta={{ label: section.primaryCtaLabel, href: section.primaryCtaLink }}
-                secondaryCta={
-                  section.secondaryCtaLabel && section.secondaryCtaLink
-                    ? { label: section.secondaryCtaLabel, href: section.secondaryCtaLink }
-                    : undefined
-                }
-                mediaFill
-                media={
-                  <div className="relative aspect-[4/3] w-full">
-                    <MediaSlot
-                      src={section.image?.url}
-                      alt={section.image?.alternativeText ?? ""}
-                      priority
-                      fill
-                      sizes="(max-width: 960px) 100vw, 40vw"
-                    />
-                  </div>
-                }
-              />
-            );
+            return <AiStrategyRoadmapHero key={section.order} data={section} />;
           case "intro":
-            return (
-              <ContentBlock
-                key={section.order}
-                eyebrow={section.eyebrow}
-                title={section.title}
-                description={section.description}
-                chipsLabel={section.chipsLabel}
-                chips={section.chips}
-              />
-            );
+            return <AiStrategyRoadmapTriggers key={section.order} section={section} bookHref={bookHref} />;
           case "capabilities":
             return <AiStrategyRoadmapCapabilities key={section.order} section={section} />;
           case "lifecycle":
@@ -80,40 +59,13 @@ export default async function AiStrategyRoadmapPage() {
           case "advisorySegments":
             return <AiStrategyRoadmapAdvisorySegments key={section.order} section={section} />;
           case "faq":
-            return <AiStrategyRoadmapFaq key={section.order} section={section} />;
+            return <ServiceFaq key={section.order} section={section} fallbackLink={FAQ_LINK} variant="band" />;
+          case "finalCta":
+            return <AiStrategyRoadmapClosingCta key={section.order} cta={section} />;
           default:
             return null;
         }
       })}
-      {ctaSection && ctaSection.type === "finalCta" && (
-        <FinalCta
-          tone="orange"
-          paddingTop={20}
-          paddingBottom={100}
-          titleLineHeight={1.06}
-          titleFontSize="clamp(32px, 4vw, 46px)"
-          eyebrowWeight="var(--fw-extrabold)"
-          descriptionFontSize="17.5px"
-          descriptionLineHeight={1.6}
-          descriptionMaxWidth={640}
-          maxWidth={1280}
-          buttonRowGap={14}
-          primaryBtnClassName="!py-[16px] !px-[32px] !min-h-[52px] !rounded-[13px] !whitespace-normal !h-auto !shrink"
-          secondaryBtnClassName="!py-[16px] !px-[24px] !rounded-[13px]"
-          cardClassName="!p-[80px_40px]"
-          section={{
-            eyebrow: ctaSection.eyebrow,
-            title: ctaSection.title,
-            description: ctaSection.description,
-            ctaLabel: ctaSection.primaryCtaLabel,
-            ctaLink: ctaSection.primaryCtaLink,
-            secondaryCta:
-              ctaSection.secondaryCtaLabel && ctaSection.secondaryCtaLink
-                ? { label: ctaSection.secondaryCtaLabel, link: ctaSection.secondaryCtaLink }
-                : undefined,
-          }}
-        />
-      )}
     </main>
   );
 }
