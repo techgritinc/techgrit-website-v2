@@ -5,10 +5,11 @@ import { Fragment, useLayoutEffect, useRef } from "react";
 // Hero H1 with a line-by-line rise (design: app/_home-light/HeroTitle.tsx). The headline wraps by
 // width, so words are spans grouped into lines by their rendered offsetTop; each word's delay is
 // 100ms + 80ms per line. The text stays plain in the DOM (accessible).
-// `hero` applies the What We Do hero line-height (1.0625 vs home's 1.06); `breakBefore` starts a part on its own line.
+// `hero` applies the What We Do hero line-height (1.0625 vs home's 1.06); `fluid` also uses the smaller page-hero size
+// (--text-hero-fluid, design HeroTitle `fluid`, e.g. Platform Engineering / Managed Services); `breakBefore` starts a part on its own line.
 type Part = { text: string; highlight?: boolean; breakBefore?: boolean };
 
-export default function HomeHeroTitle({ parts, hero = false }: { parts: Part[]; hero?: boolean }) {
+export default function HomeHeroTitle({ parts, hero = false, fluid = false }: { parts: Part[]; hero?: boolean; fluid?: boolean }) {
   const ref = useRef<HTMLHeadingElement>(null);
 
   useLayoutEffect(() => {
@@ -34,7 +35,7 @@ export default function HomeHeroTitle({ parts, hero = false }: { parts: Part[]; 
   }, []);
 
   return (
-    <h1 ref={ref} className={hero ? "tg-display leading-[1.0625]" : "tg-display"}>
+    <h1 ref={ref} className={fluid ? "tg-display text-hero-fluid leading-[1.0625]" : hero ? "tg-display leading-[1.0625]" : "tg-display"}>
       {parts.map((part, pi) => (
         <Fragment key={pi}>
           {part.breakBefore && <br />}

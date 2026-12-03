@@ -86,6 +86,9 @@ export function AmbientOrbs() {
   // /what-we-do/ branch so it matches first for this one route.
   // v2 AI-Accelerated Modernization is a flat light/dark surface with its own section glows — no orbs.
   if (pathname?.startsWith("/what-we-do/ai-modernization")) return null;
+  // v2 Platform Engineering and Managed Services are flat surfaces with their own section glows — no orbs.
+  if (pathname?.startsWith("/what-we-do/platform-engineering")) return null;
+  if (pathname?.startsWith("/what-we-do/managed-services")) return null;
 
   if (pathname === "/what-we-do/managed-services/") {
     return (

@@ -3,7 +3,7 @@ import { tgDelay } from "@/components/ui/home-ui";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import type { StrategiesSection } from "../_data/types";
 import { STRATEGIES_LEDE } from "../_data/fallbacks";
-import { SectionHeader } from "./ai-modernization-section-header";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 // Strategy spectrum. The first five strategies are the ascending bars (speed -> depth of change); the sixth
 // ("Replace") sits off-spectrum in the dashed card. Axis / "Or step off the path" labels are fixed diagram copy.

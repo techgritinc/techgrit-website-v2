@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import Button from "@/components/ui/Button";
+import CtaLabel from "@/components/ui/CtaLabel";
 import { ArrowRightIcon } from "@/components/ui/icons";
 
 /** Stagger delay for a `data-tg` reveal (consumed by the home motion CSS as --tg-d). */
@@ -15,7 +16,18 @@ export function HomeEyebrow({ children, className = "", style }: { children: Rea
 }
 
 /** Primary / secondary CTA (design .hl-btn-primary / .hl-btn-secondary) on the shared Button. */
-export function HomeButton({ href, label, variant = "primary" }: { href: string; label: string; variant?: "primary" | "ghost" }) {
+export function HomeButton({
+  href,
+  label,
+  variant = "primary",
+  shortLabel = false,
+}: {
+  href: string;
+  label: string;
+  variant?: "primary" | "ghost";
+  /** Opt-in: long labels swap to a short phone variant below 560px (see CtaLabel). */
+  shortLabel?: boolean;
+}) {
   return (
     <Button
       href={href}
@@ -23,7 +35,7 @@ export function HomeButton({ href, label, variant = "primary" }: { href: string;
       size="md"
       className={`!leading-6 max-sm:flex max-sm:w-full max-sm:self-stretch max-sm:!px-4 ${variant === "primary" ? "!bg-brand-70" : "hover:!bg-ghost"}`}
     >
-      {label}
+      {shortLabel ? <CtaLabel text={label} /> : label}
       <ArrowRightIcon width={16} height={16} strokeWidth={1.8} />
     </Button>
   );

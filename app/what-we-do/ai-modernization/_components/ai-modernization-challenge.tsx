@@ -2,7 +2,7 @@ import { ArrowRightIcon, CircleCheckIcon, XCircleIcon } from "@/components/ui/ic
 import { tgDelay } from "@/components/ui/home-ui";
 import type { IntroSection } from "../_data/types";
 import { CHALLENGE_COLUMN_TITLES } from "../_data/fallbacks";
-import { SectionHeader } from "./ai-modernization-section-header";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 // Left column = first "modernization-challenges" block (the blockers), right column = the second block
 // (what the approach delivers). Column titles come from each block's `title` once the CMS eyebrow is filled; fixed copy before.

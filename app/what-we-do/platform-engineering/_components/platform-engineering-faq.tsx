@@ -1,23 +1,14 @@
-import { Faq } from "@/components/ui/Faq";
-import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
+import { SplitFaq } from "@/components/ui/SplitFaq";
 import type { FaqSection } from "../_data/types";
+import { FAQ_LINK } from "../_data/fallbacks";
 
+// Route wrapper around the shared split FAQ on the alt background (design: dai-alt with the section padding 72 → 120px).
+// Link from the CMS `ctaLabel/ctaLink`, else the fallback.
 export function PlatformEngineeringFaq({ section }: { section: FaqSection }) {
+  const link = section.ctaLabel && section.ctaLink ? { label: section.ctaLabel, href: section.ctaLink } : FAQ_LINK;
   return (
-    <section className="relative">
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) py-[64px]">
-        <RevealOnScroll>
-          <div className="mb-8">
-            <div className="mb-3 text-[14px] leading-[normal] font-extrabold uppercase tracking-[0.16em] text-orange">
-              {section.eyebrow}
-            </div>
-            <h2 className="text-[clamp(28px,3.2vw,38px)] leading-[1.08] font-bold tracking-[-0.03em] text-white">
-              {section.title}
-            </h2>
-          </div>
-          <Faq items={section.items} />
-        </RevealOnScroll>
-      </div>
-    </section>
+    <div className="tg-band [&>section]:!pb-[72px] [&>section]:!pt-[72px] lg:[&>section]:!pb-[120px] lg:[&>section]:!pt-[120px]">
+      <SplitFaq eyebrow={section.eyebrow} title={section.title} items={section.items} link={link} />
+    </div>
   );
 }

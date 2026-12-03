@@ -6,7 +6,8 @@ import { tgDelay } from "@/components/ui/home-ui";
 import { ArrowRightIcon, ArrowUpRightIcon, SparkleIcon } from "@/components/ui/icons";
 import type { CapabilitiesSection, ModernizationCapability } from "../_data/types";
 import { SERVICE_ICON_FALLBACKS, SERVICE_INSIGHT_FALLBACK } from "../_data/fallbacks";
-import { SectionHeader, sentenceLines } from "./ai-modernization-section-header";
+import SectionHeader from "@/components/ui/SectionHeader";
+import { sentenceLines } from "./ai-modernization-section-header";
 
 // Services explorer: tablist (left) + tabpanel (right) from 1140px; stacked cards below. Roving tabindex,
 // arrow-key navigation, panel content cross-fades (320ms) on change; "Next: …" advances (wraps at the end).
