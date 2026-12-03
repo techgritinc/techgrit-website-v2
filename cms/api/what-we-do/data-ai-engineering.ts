@@ -73,7 +73,7 @@ function toHeroSection(section: StrapiDataAiEngineeringHeroSection, order: numbe
     secondaryCtaLabel: section.secondaryBtnLabel ?? undefined,
     secondaryCtaLink: section.secondaryBtnLink ?? undefined,
     image: toImage(section.backgroundImage),
-    chips: (section.chips ?? []).map((c) => c.label?.trim() ?? "").filter(Boolean),
+    chips: (section.chips ?? []).map((c) => c.title?.trim() ?? "").filter(Boolean),
     visual: toHeroVisual(section.visual),
   };
 }

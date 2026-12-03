@@ -13,7 +13,7 @@ export type StrapiDataAiEngineeringHeroSection = {
   badgeLabel: string;
   highlightTitle: string;
   backgroundImage: StrapiMedia[];
-  chips?: { id: number; label: string | null }[] | null; // Hero → chips (planned field, metrics.metrics `label`)
+  chips?: { id: number; title: string | null }[] | null; // Hero → chips (features.features `title`; shared with platform-engineering / managed-services)
   visual?: StrapiHeroVisualField; // Hero → visual (desktop + mobile × light/dark)
   __component: "page-reusable-sections.hero";
 };

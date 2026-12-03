@@ -48,7 +48,7 @@
 | Lede | Content only (re-file) | `subtitle` | … → Hero → subtitle | see §6 | — |
 | Primary button | Already wired | `primaryBtn*` | … → Hero → primaryBtnLabel / Link | (keep) | — |
 | Secondary button | Content only (empty) | `secondaryBtn*` | … → Hero → secondaryBtnLabel / Link | `See the lifecycle` / `#lifecycle` | `HERO_SECONDARY` |
-| Capability chips | **New field (schema)** | hero.json → `chips` (repeatable `metrics.metrics`, `label` used, `value` left empty) | … → Hero → **chips** → item → label | 5 chips (§6) | `HERO_CHIPS` |
+| Capability chips | **New field (schema)** | hero.json → `chips` (repeatable `features.features`, `title` used, other fields left empty) | … → Hero → **chips** → item → title | 5 chips (§6) | `HERO_CHIPS` |
 | Pipeline visual | Media upload (field from tms-98) | hero.json → `visual` → desktopLight/Dark, mobileLight/Dark | … → Hero → visual → … | 4 files (§3.M) | none — box empty |
 | Background image | **Not rendered** | `backgroundImage` | — | leave | — |
 
@@ -165,7 +165,7 @@ Unused cells: `tabletLight` / `tabletDark` — the code uses only one edge (768)
 | # | File (Strapi repo) | Change | Additive? | Optional? | Mirrored in `components.d.ts` |
 |---|---|---|---|---|---|
 | 0 | (git) | ✔ **Done locally**: Strapi `feat/tms-98-ai-accelerated-modernization-revamp` merged (hero `visual`, `hero-visuals.json`, approach-steps `link`, pd-faq `ctaLabel/ctaLink`, service-detail `PD-whyTechGrit`) | Yes | Yes | ✔ |
-| 1 | `src/components/page-reusable-sections/hero.json` | `"chips": { "type": "component", "component": "metrics.metrics", "repeatable": true }` | Yes | Yes | ✔ added |
+| 1 | `src/components/page-reusable-sections/hero.json` | `"chips": { "type": "component", "component": "features.features", "repeatable": true }` | Yes | Yes | ✔ added |
 | 2 | `src/components/capability-card/capability-card.json` | `"shortLabel": { "type": "string" }` (shared with SPE row 1) + `"frameworks"` (SPE) | Yes | Yes | ✔ added |
 | 3 | `src/components/page-reusable-sections/pd-modernization-capabilities.json` | `"footnote": { "type": "string" }` | Yes | Yes | ✔ added |
 | 4 | `src/components/page-reusable-sections/modernization-challenges.json` | `"highlightTitle": { "type": "string" }` — gradient phrase of the Principle statement (was hardcoded `quality of the data behind it`) | Yes | Yes | ✔ added |
@@ -177,7 +177,7 @@ Never rename/remove (shared DB). `hero.json` is used by most pages; `chips` stay
 ## 5. How to verify the schema in the admin UI
 
 1. Strapi repo on this branch (after row 0): `npm run develop`.
-2. **Content-Type Builder → Components → page-reusable-sections → Hero**: `chips` (Component, repeatable, metrics) and `visual`.
+2. **Content-Type Builder → Components → page-reusable-sections → Hero**: `chips` (Component, repeatable, features) and `visual`.
 3. **… → PD-ModernizationCapabilities**: `footnote` (Text). **capability-card → capabilityCard**: `shortLabel`. **approach-steps → approachSteps**: `link`. **ServiceDetail → variant**: `PD-whyTechGrit`. **PD-FAQ**: `ctaLabel`, `ctaLink`.
 4. **Content Manager** (§2): Hero shows a **chips** block with "Add an entry"; PD-ModernizationCapabilities shows **footnote**.
 5. Missing → wrong branch or not restarted.
@@ -190,7 +190,7 @@ API check: `curl -s "http://localhost:1337/api/pages/by-slug/data-and-ai-enginee
 |---|---|---|
 | ☐ | **1st** Hero → badgeLabel / title / highlightTitle / subtitle | `Data & AI engineering` / `Transform data into intelligence. Build AI that delivers business value.` / `Build AI that delivers business value.` / `Modern data foundations, intelligent applications and AI-powered experiences — engineered to be scalable, secure and business-focused, so you move from experimentation to enterprise-scale adoption.` |
 | ☐ | Hero → secondaryBtnLabel / Link | `See the lifecycle` / `#lifecycle` |
-| ☐ | Hero → chips (label only) | `Data platforms` · `AI & ML` · `Agentic AI` · `RAG & MCP` · `Responsible AI` |
+| ☐ | Hero → chips (title only) | `Data platforms` · `AI & ML` · `Agentic AI` · `RAG & MCP` · `Responsible AI` |
 | ☐ | Hero → visual | desktopLight, desktopDark, mobileLight, mobileDark |
 | ☐ | PD-ModernizationChallenges → highlightTitle | `quality of the data behind it` (must appear in the first description paragraph) |
 | ☐ | PD-ModernizationChallenges → blockers → name / features | name `Requirements`; features: `Reliable pipelines` · `Data arrives complete, on time and validated.`; `Governed information` · `Clear ownership, access and lineage.`; `Scalable infrastructure` · `Platforms that grow with data and demand.`; `Secure & explainable AI` · `Systems you can audit, trust and maintain.` (+ icon each) |
@@ -230,7 +230,7 @@ Save → **Publish** after each block.
 |---|---|---|---|---|---|
 | Hero roles (`badgeLabel`, `title`, `highlightTitle`, `subtitle`) | string | `toHeroSection` (standard roles) | `data-ai-engineering-hero.tsx` | — | — |
 | Hero `secondaryBtn*` | string | `toHeroSection` | hero | `HERO_SECONDARY` | entered |
-| Hero `chips` | metrics[] → `string[]` (labels, trimmed, blanks dropped) | `toHeroSection` | hero | `HERO_CHIPS` | entered |
+| Hero `chips` | features[] → `string[]` (titles, trimmed, blanks dropped) | `toHeroSection` | hero | `HERO_CHIPS` | entered |
 | Hero `visual` | → `HeroVisualSources` | `toHeroVisual` | hero → `HeroVisual splitAt={768}` | none | — |
 | `blockers.features` | → `requirements[]` (title + subtitle required, icon) | `toIntroSection` | `data-ai-engineering-principle.tsx` | `PRINCIPLE_REQUIREMENTS` | entered |
 | Capabilities `badgeLabel` | → `hasEyebrowField` + eyebrow | `toCapabilitiesSection` | `data-ai-engineering-capabilities.tsx` | `LAYERS_TITLE`, `LAYERS_LEDE` | entered |
@@ -247,7 +247,7 @@ Verified in code: every field read + trimmed in the mapper; fallbacks chosen in 
 ## 9. Decisions needed
 
 1. **Merge Strapi tms-98 into this Strapi branch** — recommended yes.
-2. **`chips` reuses `metrics.metrics`** (label only, value empty) — recommended, avoids a new component; alternative: a new one-field `chip` component (cleaner admin, one more file).
+2. **`chips` uses `features.features`** (title only) — decided: tms-101-102 (Platform Engineering / Managed Services) added the same `hero.json` → `chips` field as `features.features`, and a field can have only one type. Managed Services needs `features`; this page reads `title`.
 3. **Icons** — 19 SVGs (4 requirements, 5 layers, 4 frameworks, 6 matrix columns). Who exports them?
 4. **Framework cell links** — all to `/how-we-work/orbit-ai-ecosystem/` (as the design) or per-framework pages (none exist yet)?
 5. *(optional)* Figma CTA headline "Data platform, embedded AI or agentic workflows — we've shipped it." and fixing "Why Choose TechGrit ?".
