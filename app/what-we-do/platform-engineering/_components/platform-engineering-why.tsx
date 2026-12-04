@@ -1,15 +1,12 @@
 import Image from "next/image";
 import { tgDelay } from "@/components/ui/home-ui";
 import type { WhySection } from "../_data/types";
-import { WHY_LEDE, WHY_TITLE } from "../_data/fallbacks";
 
 // Why platform engineering matters: sticky header (left) + five numbered rows (right). Row title / description / icon
-// come from the CMS approach steps. H2 + lede come from the CMS `extraTitle` / `subtitle` once `extraTitle` is filled
-// (together, so the long CMS paragraph never shows under the new H2); until then the design H2 / lede show.
+// come from the CMS approach steps. H2 + lede are the CMS `extraTitle` / `subtitle`, each omitted when empty.
 export function PlatformEngineeringWhy({ section }: { section: WhySection }) {
   const items = section.tiles.slice(0, 5);
   if (!items.length) return null;
-  const fromCms = Boolean(section.headline);
 
   return (
     <section className="px-(--container-padding) py-10 sm:py-12 lg:py-[120px]">
@@ -18,12 +15,16 @@ export function PlatformEngineeringWhy({ section }: { section: WhySection }) {
           <p data-tg="rise-sm" className="tg-eyebrow tg-grad-text m-0">
             {section.title}
           </p>
-          <h2 data-tg="rise" style={tgDelay(80)} className="m-0 text-h2-fluid leading-[1.17] font-bold tracking-[-0.02em] text-primary">
-            {fromCms ? section.headline : WHY_TITLE}
-          </h2>
-          <p data-tg="rise" style={tgDelay(160)} className="tg-body m-0 text-secondary">
-            {fromCms ? section.lede || WHY_LEDE : WHY_LEDE}
-          </p>
+          {section.headline && (
+            <h2 data-tg="rise" style={tgDelay(80)} className="m-0 text-h2-fluid leading-[1.17] font-bold tracking-[-0.02em] text-primary">
+              {section.headline}
+            </h2>
+          )}
+          {section.lede && (
+            <p data-tg="rise" style={tgDelay(160)} className="tg-body m-0 whitespace-pre-line text-secondary">
+              {section.lede}
+            </p>
+          )}
         </div>
 
         <ol className="tg-pe-why-list m-0 min-w-0 flex-1 list-none p-0">

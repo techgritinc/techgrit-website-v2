@@ -5,10 +5,12 @@ import Image from "next/image";
 import { HomeEyebrow, tgDelay } from "@/components/ui/home-ui";
 import { ArrowRightIcon, ArrowsClockwiseIcon, UsersThreeIcon } from "@/components/ui/icons";
 import type { LifecycleSection } from "../_data/types";
-import { LOOP_CORE, LOOP_LEDE, LOOP_TITLE } from "../_data/fallbacks";
+
+// Label in the middle of the loop diagram — part of the diagram itself (no CMS field), so it stays in code.
+const LOOP_CORE = ["Always-on", "engineering team"];
 
 // Lifecycle loop. Eyebrow (CMS `title`), H2 (`extraTitle`), lede (`subtitle`), the five stage names / descriptions and the
-// node icons come from the CMS `lifecycle` block (H2 / lede / icons fall back to the design's until filled). The loop is
+// node icons come from the CMS `lifecycle` block (the H2, lede and icons are each omitted when empty). The loop is
 // decorative-plus-interactive: hovering/focusing a node (or its row) lights both; an auto-step moves the highlight every
 // 3s unless the pointer is inside, focus is inside, or reduced motion is on. Hidden below 768px; above the list from
 // 768px (scaled), beside it at full size from 1280px.
@@ -37,20 +39,24 @@ export function ManagedServicesLifecycle({ section }: { section: LifecycleSectio
   if (stages.length < 5) return null;
 
   const pause = { onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false), onFocus: () => setPaused(true), onBlur: () => setPaused(false) };
-  const title = section.heading || LOOP_TITLE;
-  const lede = section.lede || LOOP_LEDE;
+  const title = section.heading;
+  const lede = section.lede;
 
   return (
     <section className="tg-band px-(--container-padding) py-10 sm:py-12 lg:py-[120px]">
       <div className="flex flex-col gap-7 lg:gap-12 xl:flex-row xl:items-center xl:gap-20">
         <div className="flex min-w-0 flex-col gap-5 xl:flex-1">
           <HomeEyebrow>{section.eyebrow}</HomeEyebrow>
-          <h2 data-tg="rise" style={tgDelay(80)} className="tg-h2">
-            {title}
-          </h2>
-          <p data-tg="rise" style={tgDelay(160)} className="tg-body m-0 text-secondary">
-            {lede}
-          </p>
+          {title && (
+            <h2 data-tg="rise" style={tgDelay(80)} className="tg-h2">
+              {title}
+            </h2>
+          )}
+          {lede && (
+            <p data-tg="rise" style={tgDelay(160)} className="tg-body m-0 text-secondary">
+              {lede}
+            </p>
+          )}
 
           {/* Loop sits above the list below 1280px (360px wide) and is hidden on small phones */}
           <div data-tg="fade" className="tg-ms-seq hidden justify-center py-2 min-[768px]:flex xl:hidden" {...pause}>
