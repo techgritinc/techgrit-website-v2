@@ -1,5 +1,6 @@
 import { fetchCms } from "../fetcher";
 import { resolveMediaUrl } from "../../utils/media";
+import { toHeroVisual } from "../../shared/hero-visual";
 import type {
   StrapiDataAiEngineeringCtaBannerSection,
   StrapiDataAiEngineeringFaqSection,
@@ -72,6 +73,8 @@ function toHeroSection(section: StrapiDataAiEngineeringHeroSection, order: numbe
     secondaryCtaLabel: section.secondaryBtnLabel ?? undefined,
     secondaryCtaLink: section.secondaryBtnLink ?? undefined,
     image: toImage(section.backgroundImage),
+    chips: (section.chips ?? []).map((c) => c.title?.trim() ?? "").filter(Boolean),
+    visual: toHeroVisual(section.visual),
   };
 }
 
@@ -87,8 +90,13 @@ function toIntroSection(section: StrapiDataAiEngineeringChallengesSection, order
     eyebrow: section.eyebrow ?? section.title,
     title: section.extraTitle ?? section.title,
     description: section.subtitle,
+    highlight: section.highlightTitle?.trim() || undefined,
     chipsLabel: section.blockers?.name ?? "",
     chips: section.blockers ? toBlockers(section.blockers.features) : [],
+    // The principle's four requirement columns are the blockers' features (title, subtitle, icon).
+    requirements: (section.blockers?.features ?? [])
+      .filter((f) => f.title?.trim() && f.subtitle?.trim())
+      .map((f) => ({ id: String(f.id), title: f.title.trim(), text: (f.subtitle ?? "").trim(), icon: toIconImage(f.icon) })),
   };
 }
 
@@ -101,6 +109,8 @@ function toCapabilitiesSection(section: StrapiDataAiEngineeringCapabilitiesSecti
     lede: card.subtitle,
     note: card.structureInfo?.description,
     bullets: card.features.map((f) => ({ id: String(f.id), text: f.title })),
+    icon: toImage(card.image ?? undefined),
+    shortLabel: card.shortLabel?.trim() || undefined,
   }));
 
   return {
@@ -109,6 +119,7 @@ function toCapabilitiesSection(section: StrapiDataAiEngineeringCapabilitiesSecti
     eyebrow: section.badgeLabel ?? "",
     title: section.title,
     description: section.subtitle,
+    footnote: section.footnote?.trim() || undefined,
     capabilities,
   };
 }
@@ -132,6 +143,8 @@ function toStrategiesSection(section: StrapiServiceDetailSection, order: number)
     order: index + 1,
     name: step.title,
     description: step.subtitle ?? "",
+    icon: toIconImage(step.icon),
+    href: step.link?.trim() || undefined,
   }));
 
   return {
@@ -139,6 +152,8 @@ function toStrategiesSection(section: StrapiServiceDetailSection, order: number)
     order,
     eyebrow: section.serviceLabel ?? "",
     title: section.title,
+    ctaLabel: section.ctaLabel?.trim() || undefined,
+    ctaLink: section.ctaLink?.trim() || undefined,
     strategies,
   };
 }
@@ -149,6 +164,7 @@ function toWhySection(section: StrapiServiceDetailSection, order: number): WhySe
     icon: toIconImage(step.icon),
     title: step.title,
     description: step.subtitle ?? "",
+    stepLabel: step.stepLabel?.trim() || undefined,
   }));
 
   return {
@@ -156,6 +172,7 @@ function toWhySection(section: StrapiServiceDetailSection, order: number): WhySe
     order,
     eyebrow: section.serviceLabel ?? "",
     title: section.title,
+    lede: section.subtitle?.trim() || undefined,
     tiles,
   };
 }
@@ -188,6 +205,17 @@ function toOutcomeSection(section: StrapiServiceDetailSection, order: number): O
     eyebrow: section.serviceLabel ?? undefined,
     heading: section.title,
     description: section.subtitle ?? "",
+    lede: section.extraTitle?.trim() || undefined,
+    highlight: section.highlightTitle?.trim() || undefined,
+    tableLabel: section.tableLabel?.trim() || undefined,
+    rows: (section.comparisonRows ?? [])
+      .map((r) => ({ kicker: r.kicker?.trim() ?? "", label: r.label?.trim() ?? "" }))
+      .filter((r) => r.label),
+    ctaLabel: section.ctaLabel?.trim() || undefined,
+    ctaLink: section.ctaLink?.trim() || undefined,
+    // With the `PD-whyTechGrit` variant the block's approachSteps are the coverage-matrix columns
+    // (title = column label, subtitle = tooltip, icon).
+    columns: section.approachSteps.map((step) => ({ title: step.title, tip: step.subtitle ?? "", icon: toIconImage(step.icon) })),
   };
 }
 
@@ -201,6 +229,8 @@ function toServiceDetailSection(section: StrapiServiceDetailSection, order: numb
       return section.approachSteps.length > 0 ? toWhySection(section, order) : toOutcomeSection(section, order);
     case "PD-IndustriesWeModernize":
       return toIndustriesSection(section, order);
+    case "PD-whyTechGrit":
+      return toOutcomeSection(section, order);
     default:
       return null;
   }
@@ -212,6 +242,8 @@ function toFaqSection(section: StrapiDataAiEngineeringFaqSection, order: number)
     order,
     eyebrow: section.title,
     title: section.subtitle ?? "",
+    ctaLabel: section.ctaLabel?.trim() || undefined,
+    ctaLink: section.ctaLink?.trim() || undefined,
     items: section.questions.map((q, index) => ({
       id: String(q.id),
       question: q.question,
