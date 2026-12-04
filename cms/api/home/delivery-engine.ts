@@ -1,3 +1,4 @@
+import { resolveMediaUrl } from "../../utils/media";
 import type { AnySection, HomeIcon, StrapiMedia } from "./shared";
 import { toFeatureImage, toIcon } from "./shared";
 
@@ -34,6 +35,8 @@ export type StrapiDeliveryEngineSection = {
   subtitle: string;
   badgeLabel: string;
   image: StrapiMedia[];
+  orbitVideoLight?: StrapiMedia | null;
+  orbitVideoDark?: StrapiMedia | null;
   features: StrapiFeature[];
   aiDashboard: StrapiAiDashboard | null;
   __component: "home.delivery-engine";
@@ -50,9 +53,8 @@ export type DeliveryEngineData = {
   title: string;
   subtitle: string;
   capabilities: PlatformCapability[];
-  // The CMS's `image` field for this section — the right-side visual to show when
-  // the CMS hasn't populated the (separate, optional) `aiDashboard` sub-component.
   image: HomeIcon | null;
+  visual: { light: OrbitAsset; dark: OrbitAsset } | null;
   dashboard: {
     title: string;
     badgeLabel: string;
@@ -74,6 +76,20 @@ const PIPELINE_PALETTE = [
   "var(--color-amber)",
   "var(--color-orange)",
 ];
+
+export type OrbitAsset = { url: string; isVideo: boolean };
+
+function toOrbitAsset(media: StrapiMedia | null | undefined): OrbitAsset | null {
+  if (!media?.url) return null;
+  return { url: resolveMediaUrl(media.url), isVideo: media.mime?.startsWith("video/") ?? false };
+}
+
+function toOrbitVisual(light: StrapiMedia | null | undefined, dark: StrapiMedia | null | undefined): DeliveryEngineData["visual"] {
+  const l = toOrbitAsset(light);
+  const d = toOrbitAsset(dark);
+  if (!l && !d) return null;
+  return { light: (l ?? d)!, dark: (d ?? l)! };
+}
 
 export function toDeliveryEngine(section: StrapiDeliveryEngineSection): DeliveryEngineData {
   const capabilities: PlatformCapability[] = section.features.map((feature, index) => ({
@@ -106,6 +122,7 @@ export function toDeliveryEngine(section: StrapiDeliveryEngineSection): Delivery
     subtitle: section.subtitle,
     capabilities,
     image: toFeatureImage(section.image),
+    visual: toOrbitVisual(section.orbitVideoLight, section.orbitVideoDark),
     dashboard: {
       title: section.aiDashboard?.title ?? "",
       badgeLabel: section.aiDashboard?.badgeLabel ?? "",
