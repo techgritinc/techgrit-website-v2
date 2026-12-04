@@ -98,13 +98,13 @@ export function ClosingCta({
               secondary && secondaryStyle === "button" ? "items-stretch gap-3" : "items-start gap-5"
             }`}
           >
-            <Button href={section.ctaLink} variant="primary" size="lg" className={`!bg-brand-70 !leading-6 justify-center${secondaryStyle === "link" ? " max-tg-sm:!w-auto max-tg-sm:!px-4 max-tg-sm:!whitespace-nowrap" : ""}`}>
+            <Button href={section.ctaLink} variant="primary" size="lg" className={`!bg-brand-70 !leading-6 justify-center max-tg-sm:!px-4${secondaryStyle === "link" ? " max-tg-sm:!w-auto max-tg-sm:!whitespace-nowrap" : ""}`}>
               {label(section.ctaLabel)}
               <ArrowRightIcon width={16} height={16} strokeWidth={1.8} />
             </Button>
             {secondary &&
               (secondaryStyle === "button" ? (
-                <Button href={secondary.link} variant="ghost" size="lg" className="!leading-6 justify-center">
+                <Button href={secondary.link} variant="ghost" size="lg" className="!leading-6 justify-center max-tg-sm:!px-4">
                   {label(secondary.label)}
                   <ArrowRightIcon width={16} height={16} strokeWidth={1.8} />
                 </Button>

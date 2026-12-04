@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getEngagementModelsData } from "@/cms/api/how-we-work/engagement-models";
-import { Hero } from "@/components/ui/Hero";
-import { FinalCta } from "@/components/ui/final-cta";
-import MediaSlot from "@/components/ui/MediaSlot";
-import { EngagementModelsCapabilities } from "./_components/engagement-models-capabilities";
-import { EngagementModelsWhy } from "./_components/engagement-models-why";
-import { EngagementModelsFindFit } from "./_components/engagement-models-find-fit";
+import MotionShell from "@/components/ui/MotionShell";
+import Stepper from "@/components/ui/Stepper";
+import { ClosingCta } from "@/components/ui/closing-cta";
+import { withSource } from "@/lib/routes";
+import { EngagementModelsHero } from "./_components/hero";
+import { EngagementModelsWhy } from "./_components/why";
+import { EngagementModelsBestFit } from "./_components/best-fit";
+import { cleanTitle } from "./_components/util";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getEngagementModelsData();
@@ -18,73 +20,66 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+const SOURCE = "engagement-models";
+
 export default async function EngagementModelsPage() {
   const content = await getEngagementModelsData();
   if (!content) notFound();
 
+  const s = content.sections;
+  const caps = s.find((x) => x.type === "capabilities");
+  const fit = s.find((x) => x.type === "findFit");
+  const models = caps?.type === "capabilities" ? caps.cards.map((c) => c.categoryLabel) : [];
+
   return (
-    <main className="overflow-x-clip">
-      {content.sections.map((section) => {
+    <MotionShell>
+      {s.map((section) => {
         switch (section.type) {
           case "hero":
+            return <EngagementModelsHero key={section.order} data={section} fit={fit?.type === "findFit" ? fit : undefined} models={models} />;
+          case "capabilities":
             return (
-              <Hero
+              <Stepper
                 key={section.order}
-                eyebrow={section.badgeLabel ?? ""}
+                id="models"
+                alt
+                eyebrow={section.eyebrow}
                 title={section.title}
-                titleHighlight={section.titleHighlight}
-                subtitle={section.subtitle}
-                primaryCta={{ label: section.primaryCtaLabel, href: section.primaryCtaLink }}
-                secondaryCta={
-                  section.secondaryCtaLabel && section.secondaryCtaLink
-                    ? { label: section.secondaryCtaLabel, href: section.secondaryCtaLink }
-                    : undefined
-                }
-                mediaFill
-                media={
-                  <div className="relative aspect-[4/3] w-full">
-                    <MediaSlot
-                      src={section.image?.url}
-                      alt={section.image?.alternativeText ?? ""}
-                      priority
-                      fill
-                      sizes="(max-width: 960px) 100vw, 40vw"
-                    />
-                  </div>
-                }
+                lede={section.description}
+                kicker="Model"
+                label="Engagement models"
+                nextWord="model"
+                plainFoot
+                deepLink="model"
+                items={section.cards.slice(0, 5).map((c) => ({
+                  tab: cleanTitle(c.categoryLabel),
+                  title: cleanTitle(c.categoryLabel),
+                  body: c.subtitle,
+                  bullets: c.features.map((f) => f.text),
+                  bulletsLabel: "What’s included",
+                  kicker: c.title.replace(/^best for\s*/i, ""),
+                  eyebrowSuffix: c.title,
+                  icon: c.icon ? { url: c.icon.url, alt: c.icon.alternativeText } : null,
+                  outcome: c.outcomeText ? { label: c.outcomeLabel || "Structure", text: c.outcomeText } : undefined,
+                }))}
               />
             );
-          case "capabilities":
-            return <EngagementModelsCapabilities key={section.order} section={section} />;
           case "why":
             return <EngagementModelsWhy key={section.order} section={section} />;
           case "findFit":
-            return <EngagementModelsFindFit key={section.order} section={section} />;
+            return <EngagementModelsBestFit key={section.order} section={section} models={models} />;
           case "finalCta":
             return (
-              <FinalCta
+              <ClosingCta
                 key={section.order}
-                tone="orange"
-                paddingTop={20}
-                paddingBottom={100}
-                titleLineHeight={1.06}
-                titleFontSize="clamp(32px, 4vw, 46px)"
-                eyebrowWeight="var(--fw-extrabold)"
-                descriptionLineHeight={1.6}
-                maxWidth={1280}
-                primaryBtnClassName="!py-[16px] !px-[32px] !min-h-[52px] !rounded-[13px] !whitespace-normal !h-auto !shrink"
-                secondaryBtnClassName="!py-[16px] !px-[24px] !rounded-[13px]"
-                cardClassName="!p-[80px_40px]"
+                secondaryStyle="button"
                 section={{
-                  eyebrow: section.badgeLabel ?? "",
+                  eyebrow: section.badgeLabel,
                   title: section.title,
                   description: section.subtitle,
                   ctaLabel: section.primaryCtaLabel,
-                  ctaLink: section.primaryCtaLink,
-                  secondaryCta:
-                    section.secondaryCtaLabel && section.secondaryCtaLink
-                      ? { label: section.secondaryCtaLabel, link: section.secondaryCtaLink }
-                      : undefined,
+                  ctaLink: withSource(section.primaryCtaLink, SOURCE),
+                  secondaryCta: section.secondaryCtaLabel && section.secondaryCtaLink ? { label: section.secondaryCtaLabel, link: withSource(section.secondaryCtaLink, SOURCE) } : undefined,
                 }}
               />
             );
@@ -92,6 +87,6 @@ export default async function EngagementModelsPage() {
             return null;
         }
       })}
-    </main>
+    </MotionShell>
   );
 }

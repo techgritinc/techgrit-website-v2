@@ -31,6 +31,9 @@ export function AmbientOrbs() {
   // The v2 homepage has no ambient orbs (its design page surface is opaque, specs/v2-revamp/home).
   if (pathname === "/") return null;
 
+  // Engagement Models, Discovery Sprints and Orbit AI Ecosystem are v2 "light" pages: the design draws no ambient orbs.
+  if (pathname?.startsWith("/how-we-work/engagement-models") || pathname?.startsWith("/how-we-work/discovery-sprints") || pathname?.startsWith("/how-we-work/orbit-ai-ecosystem")) return null;
+
   // Blog and Case Studies (listings, articles and their drafts) are v2 "light" pages: the design draws no ambient orbs.
   if (pathname?.startsWith("/insights/blog") || pathname?.startsWith(ROUTES.caseStudies) || pathname?.startsWith("/preview/insights/")) return null;
 

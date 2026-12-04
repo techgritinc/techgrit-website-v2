@@ -57,6 +57,7 @@ function toHeroSection(section: StrapiEngagementModelsHeroSection, order: number
     primaryCtaLink: section.primaryBtnLink,
     secondaryCtaLabel: section.secondaryBtnLabel ?? undefined,
     secondaryCtaLink: section.secondaryBtnLink ?? undefined,
+    panelTitle: section.panelTitle?.trim() || undefined,
     image: toImage(section.backgroundImage),
   };
 }
@@ -70,6 +71,7 @@ function toCapabilitiesSection(section: StrapiEngagementModelsCapabilitiesSectio
     features: card.features.map((f) => ({ id: String(f.id), text: f.title })),
     outcomeLabel: card.structureInfo?.label ?? undefined,
     outcomeText: card.structureInfo?.description ?? undefined,
+    icon: toImage(card.image ?? undefined),
   }));
 
   return {
@@ -93,6 +95,7 @@ function toWhySection(section: StrapiEngagementModelsChallengesSection, order: n
     eyebrow: section.eyebrow ?? undefined,
     title: section.title,
     description: section.subtitle,
+    label: section.blockers?.name?.trim() || undefined,
     chips: features.map((f) => ({
       id: String(f.id),
       label: f.title,

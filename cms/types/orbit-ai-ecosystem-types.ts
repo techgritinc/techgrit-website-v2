@@ -46,6 +46,9 @@ export type StrapiOrbitAiCapabilityCard = {
   categoryLabel: string | null;
   title: string | null;
   subtitle: string | null;
+  /** Kicker shown above the layer name in the stepper tab list ("Opportunity", "Modernization", …). */
+  note: string | null;
+  image: StrapiMedia[] | null;
   structureInfo: StrapiOrbitAiStructureInfo | null;
   features: StrapiOrbitAiFeature[];
 };
@@ -58,6 +61,8 @@ export type StrapiOrbitAiCapabilitiesSection = {
   title: string;
   subtitle: string;
   badgeLabel: string;
+  /** Optional note under the layer list ("One integrated path — each layer feeds the next…"). */
+  footnote: string | null;
   capabilityCard: StrapiOrbitAiCapabilityCard[];
   __component: "page-reusable-sections.pd-modernization-capabilities";
 };
@@ -136,18 +141,21 @@ export interface HeroSection {
 export interface ChallengeChip {
   id: string;
   label: string;
+  /** Short line under the label (the "stages" list on the plain opportunity block). */
+  description?: string;
   icon: SectionImage | null;
 }
 
 // Renders centered (no chips grid) when `chips` is empty — "From AI Opportunity
 // to Business Impact"; renders title + description + icon-chip grid when chips
-// are present — "Built for Real-World Engineering". `eyebrow` falls back to
-// `title` when the CMS's own `eyebrow` field is null (same convention as
-// `cms/api/what-we-do/ai-modernization.ts`'s `toIntroSection`).
+// are present — "Built for Real-World Engineering". `eyebrow` and `label` are
+// shown only when the CMS supplies them (no fallback copy).
 export interface ChallengesSection {
   type: "challenges";
   order: number;
-  eyebrow: string;
+  eyebrow?: string;
+  /** Label of the large feature tile (CMS `blockers.name`). */
+  label?: string;
   title: string;
   subtitle: string;
   extraTitle?: string;
@@ -167,6 +175,8 @@ export interface FrameworkCard {
   features: FrameworkCardFeature[];
   outcomeLabel?: string;
   outcomeText?: string;
+  kicker?: string;
+  icon: SectionImage | null;
 }
 
 export interface CapabilitiesSection {
@@ -175,6 +185,7 @@ export interface CapabilitiesSection {
   eyebrow: string;
   title: string;
   description: string;
+  footnote?: string;
   cards: FrameworkCard[];
 }
 
@@ -182,6 +193,7 @@ export interface IntegratedPathFeature {
   id: string;
   title: string;
   subtitle: string;
+  icon: SectionImage | null;
 }
 
 export interface IntegratedPathSection {

@@ -1538,7 +1538,43 @@ export function ArrowUpRightIcon({ width = 16, height = 16, fill = "currentColor
   );
 }
 
-/** Phosphor "arrows-clockwise" (regular) — Data & AI Engineering "continuous intelligence" loop pill (default 20px) and the
+/** Phosphor "seal-check" (regular) — v2 feature-tile badge glyph (How We Work bento). */
+export function SealCheckIcon({ width = 32, height = 32, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.15,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.15,214.31,142.11ZM173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34Z" />
+    </svg>
+  );
+}
+
+/** Phosphor "check" (bold) — v2 "ideal for" tile tick. */
+export function CheckBoldIcon({ width = 20, height = 20, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" />
+    </svg>
+  );
+}
+
+/** Phosphor "check-circle" (regular) — v2 deliverables closing-cell glyph. */
+export function CheckCircleRegularIcon({ width = 32, height = 32, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z" />
+    </svg>
+  );
+}
+
+/** Phosphor "compass" (regular) — v2 How We Work blueprint-panel glyph. */
+export function CompassIcon({ width = 24, height = 24, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM172.42,72.84l-64,32a8.05,8.05,0,0,0-3.58,3.58l-32,64A8,8,0,0,0,80,184a8.1,8.1,0,0,0,3.58-.84l64-32a8.05,8.05,0,0,0,3.58-3.58l32-64a8,8,0,0,0-10.74-10.74ZM138,138,97.89,158.11,118,118l40.15-20.07Z" />
+    </svg>
+  );
+}
+
+/** Phosphor "arrows-clockwise" (regular) — How We Work layers "loop" note, Data & AI Engineering "continuous intelligence" loop pill (default 20px) and the
  * Managed Services lifecycle caption (which passes an explicit 16px). */
 export function ArrowsClockwiseIcon({ width = 20, height = 20, fill = "currentColor", ...props }: IconProps) {
   return (

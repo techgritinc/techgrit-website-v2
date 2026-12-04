@@ -63,22 +63,22 @@ function toHeroSection(section: StrapiOrbitAiHeroSection, order: number): HeroSe
   };
 }
 
-// The CMS's `eyebrow` field ships null on both occurrences of this component —
-// falls back to `title` itself, same convention as `toIntroSection` in
-// cms/api/what-we-do/ai-modernization.ts (and matches the reference design,
-// where the eyebrow label and the heading show the same text).
+// `eyebrow` and the feature-tile label (`blockers.name`) are optional content —
+// rendered only when entered in the CMS, with no fallback copy.
 function toChallengesSection(section: StrapiOrbitAiChallengesSection, order: number): ChallengesSection {
   const features: StrapiOrbitAiFeature[] = section.blockers?.features ?? [];
   return {
     type: "challenges",
     order,
-    eyebrow: section.eyebrow ?? section.title,
-    title: section.title,
+    eyebrow: section.eyebrow?.trim() || undefined,
+    label: section.blockers?.name?.trim() || undefined,
+    title: section.title.trim(),
     subtitle: section.subtitle,
-    extraTitle: section.extraTitle ?? undefined,
+    extraTitle: section.extraTitle?.trim() || undefined,
     chips: features.map((f) => ({
       id: String(f.id),
-      label: f.title,
+      label: f.title.trim(),
+      description: f.subtitle?.trim() || undefined,
       icon: toIconImage(f.icon),
     })),
   };
@@ -100,6 +100,8 @@ function toCapabilitiesSection(section: StrapiOrbitAiCapabilitiesSection, order:
     features: card.features.map((f) => ({ id: String(f.id), text: f.title })),
     outcomeLabel: card.structureInfo?.label ?? undefined,
     outcomeText: card.structureInfo?.description ?? undefined,
+    kicker: card.note?.trim() || undefined,
+    icon: toImage(card.image ?? undefined),
   }));
 
   return {
@@ -108,6 +110,7 @@ function toCapabilitiesSection(section: StrapiOrbitAiCapabilitiesSection, order:
     eyebrow: section.badgeLabel,
     title: section.title,
     description: section.subtitle,
+    footnote: section.footnote?.trim() || undefined,
     cards,
   };
 }
@@ -122,8 +125,9 @@ function toIntegratedPathSection(section: StrapiOrbitAiCapabilitiesSection, orde
     subtitle: section.subtitle,
     features: card.features.map((f) => ({
       id: String(f.id),
-      title: f.title,
+      title: f.title.trim(),
       subtitle: f.subtitle ?? "",
+      icon: toIconImage(f.icon),
     })),
     resultLabel: card.structureInfo?.label ?? undefined,
     resultText: card.structureInfo?.description ?? undefined,
