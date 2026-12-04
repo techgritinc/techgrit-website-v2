@@ -7,10 +7,8 @@ import { MinusIcon, PlusIcon } from "@/components/ui/icons";
 // v2 What We Do FAQ (promoted from AI-Modernization, now shared by AI-Modernization, Software Product Engineering and
 // Data & AI Engineering): heading + gradient link (left), single-open accordion (right). The panel height animates
 // 240ms ease-out; the first item starts open. The link comes from the CMS FAQ block (ctaLabel/ctaLink) and is omitted
-// when those fields are empty. `fallbackLink` is legacy: only the AI-Accelerated Modernization page still passes it
-// (its removal lives on that page's own branch); the Software Product Engineering and Data & AI pages do not.
-// `variant="alt"` is the Data & AI treatment:
-// section-alt background, hairlines top and bottom and a 72px (120px from lg) vertical padding.
+// when those fields are empty. `fallbackLink` is optional and no page passes one any more. `variant="alt"` is the Data &
+// AI treatment: section-alt background, hairlines top and bottom and a 72px (120px from lg) vertical padding.
 export type ServiceFaqSection = {
   eyebrow: string;
   title: string;

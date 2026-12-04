@@ -12,12 +12,11 @@ import { AiModernizationStrategies } from "./_components/ai-modernization-strate
 import { AiModernizationWhy } from "./_components/ai-modernization-why";
 import { AiModernizationIndustries } from "./_components/ai-modernization-industries";
 import ServiceFaq from "@/components/ui/ServiceFaq";
-import { FAQ_LINK } from "./_data/fallbacks";
 import { AiModernizationClosingCta } from "./_components/ai-modernization-closing-cta";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getAiModernizationData();
-  if (!content) return {};
+  if (!content?.seo) return {};
 
   return {
     title: content.seo.metaTitle,
@@ -66,7 +65,7 @@ export default async function AiModernizationPage() {
           case "industries":
             return <AiModernizationIndustries key={section.order} section={section} />;
           case "faq":
-            return <ServiceFaq key={section.order} section={section} fallbackLink={FAQ_LINK} />;
+            return <ServiceFaq key={section.order} section={section} />;
           case "finalCta":
             return <AiModernizationClosingCta key={section.order} cta={section} outcome={outcome} />;
           default:

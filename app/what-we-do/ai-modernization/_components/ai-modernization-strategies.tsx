@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import { tgDelay } from "@/components/ui/home-ui";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import type { StrategiesSection } from "../_data/types";
-import { STRATEGIES_LEDE } from "../_data/fallbacks";
 import { SectionHeader } from "./ai-modernization-section-header";
 
 // Strategy spectrum. The first five strategies are the ascending bars (speed -> depth of change); the sixth
@@ -18,7 +17,7 @@ export function AiModernizationStrategies({ section }: { section: StrategiesSect
 
   return (
     <section className="px-(--container-padding) py-8 lg:py-[120px]">
-      <SectionHeader eyebrow={section.eyebrow} title={section.title} lede={section.description || STRATEGIES_LEDE} />
+      <SectionHeader eyebrow={section.eyebrow} title={section.title} lede={section.description} />
 
       <div className="mt-9 flex flex-col gap-7 md:mt-14 md:gap-10 min-[1360px]:flex-row min-[1360px]:items-start">
         <div data-tg="fade" className="tg-am-spectrum flex min-w-0 flex-1 flex-col gap-6">
