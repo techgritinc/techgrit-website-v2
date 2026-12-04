@@ -30,7 +30,7 @@ export type AiStrategyRoadmapSection =
 export interface HeroSection {
   type: "hero";
   order: number;
-  eyebrow: string; // Strapi: Hero → badgeLabel (the pill). Filled = the guard that switches the hero copy to the CMS.
+  eyebrow: string; // Strapi: Hero → badgeLabel (the pill); empty → the pill is omitted
   title: string;
   titleHighlight: string;
   subtitle: string;
@@ -52,7 +52,7 @@ export interface IntroSection {
   type: "intro";
   order: number;
   eyebrow: string; // block `eyebrow`, else block `title` (design mapper rule)
-  title: string; // Strapi: extraTitle ("" while empty → design H2)
+  title: string; // Strapi: extraTitle ("" while empty → the H2 is omitted)
   ctaLabel: string; // Strapi: ctaLabel (new field; "" until deployed)
   ctaLink: string; // Strapi: ctaLink (new field)
   chips: TriggerChip[];

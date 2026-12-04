@@ -1,17 +1,16 @@
 import Image from "next/image";
 import type { WhoWeHelpSection } from "../_data/types";
-import { AUDIENCES_TITLE } from "../_data/fallbacks";
 import { StartupsSectionHeader } from "./startups-section-header";
 
 const norm = (v?: string | null) => (v ?? "").trim().toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 // Who we work with (design: startups/_light/Audiences.tsx) — four hairline columns with the CMS icon, name and description;
-// the accent rule draws across the top on reveal. The design H2 shows while the CMS title only repeats the eyebrow ("Who we
-// work with" twice today); a distinct CMS title takes over with no code change. The block subtitle is not rendered.
+// the accent rule draws across the top on reveal. The H2 is the CMS title, dropped when it merely repeats the eyebrow ("Who
+// we work with" twice today). The block subtitle is not rendered.
 export function StartupsWhoWeHelp({ section }: { section: WhoWeHelpSection }) {
   const segments = [...section.segments].sort((a, b) => a.order - b.order).slice(0, 4);
   if (!segments.length) return null;
-  const title = section.title.trim() && norm(section.title) !== norm(section.eyebrow) ? section.title : AUDIENCES_TITLE;
+  const title = section.title.trim() && norm(section.title) !== norm(section.eyebrow) ? section.title : "";
 
   return (
     <section className="tg-rule-top px-(--container-padding) py-10 sm:py-12 lg:py-[112px]">

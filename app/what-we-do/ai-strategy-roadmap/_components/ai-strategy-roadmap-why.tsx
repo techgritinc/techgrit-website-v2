@@ -1,17 +1,12 @@
 import Image from "next/image";
 import { HomeEyebrow, tgDelay } from "@/components/ui/home-ui";
 import type { CSSProperties } from "react";
-import type { SectionImage, WhySection } from "../_data/types";
-import { REASONS } from "../_data/fallbacks";
+import type { WhySection } from "../_data/types";
 
-// Why leaders choose TechGrit (3x2 hairline grid; design: _light/Reasons.tsx). Eyebrow + H2 are the CMS block's. Following
-// the design's own rule, the six design reasons (two claims softened) show by position when the CMS has exactly six
-// tiles; any other count renders the CMS tiles as-is. Icons always come from the CMS tiles (none while empty).
+// Why leaders choose TechGrit (3x2 hairline grid; design: _light/Reasons.tsx). Eyebrow, H2 and every reason (title,
+// description, icon) are the CMS block's, exactly as entered; an icon renders only when the CMS has one.
 export function AiStrategyRoadmapWhy({ section }: { section: WhySection }) {
-  const useCms = section.tiles.length > 0 && section.tiles.length !== REASONS.length;
-  const items: { key: string; title: string; text: string; icon: SectionImage | null }[] = useCms
-    ? section.tiles.map((t) => ({ key: t.id, title: t.title, text: t.description, icon: t.icon }))
-    : REASONS.map((r, i) => ({ key: r.title, title: r.title, text: r.text, icon: section.tiles[i]?.icon ?? null }));
+  const items = section.tiles.map((t) => ({ key: t.id, title: t.title, text: t.description, icon: t.icon }));
 
   return (
     <section className="px-(--container-padding) py-10 sm:py-12 lg:py-[120px]">

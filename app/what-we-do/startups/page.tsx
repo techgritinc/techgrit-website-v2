@@ -4,7 +4,6 @@ import { getStartupsData } from "@/cms/api/what-we-do/startups";
 import GradientDefs from "@/components/ui/HomeGradientDefs";
 import HomeMotion from "@/components/ui/HomeMotion";
 import ServiceFaq from "@/components/ui/ServiceFaq";
-import { FAQ_LINK } from "./_data/fallbacks";
 import { StartupsHero } from "./_components/startups-hero";
 import { StartupsChecklist } from "./_components/startups-checklist";
 import { StartupsGrowthJourney } from "./_components/startups-growth-journey";
@@ -58,7 +57,7 @@ export default async function StartupsPage() {
           case "whoWeHelp":
             return <StartupsWhoWeHelp key={section.order} section={section} />;
           case "faq":
-            return <ServiceFaq key={section.order} section={section} fallbackLink={FAQ_LINK} variant="band" />;
+            return <ServiceFaq key={section.order} section={section} variant="band" />;
           case "finalCta":
             return <StartupsClosingCta key={section.order} cta={section} />;
           default:

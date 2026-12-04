@@ -10,7 +10,7 @@ export interface SectionImage {
   height: number;
 }
 
-/** One growth-staircase step (Strapi: Hero → chips). Empty `chips` → the design steps from `_data/fallbacks.ts`. */
+/** One growth-staircase step (Strapi: Hero → chips). Empty `chips` → the staircase is omitted. */
 export interface HeroStep {
   id: string;
   name: string;
@@ -24,7 +24,7 @@ export interface HeroStep {
 export interface HeroSection {
   type: "hero";
   order: number;
-  eyebrow: string; // Hero → badgeLabel; filled = the copy guard (see hero component)
+  eyebrow: string; // Hero → badgeLabel (the pill); empty → the pill is omitted
   title: string;
   titleHighlight: string;
   subtitle: string;
@@ -33,7 +33,7 @@ export interface HeroSection {
   secondaryCtaLabel?: string;
   secondaryCtaLink?: string;
   steps: HeroStep[];
-  visualCaption?: string; // Strapi: Hero → visualCaption (planned field A2)
+  visualCaption?: string; // Strapi: Hero → visualCaption; empty → the caption chip is omitted
   /** Anchors (`cap-<verb>`) of the capability rows that exist, so a staircase step never links to a missing row. */
   capabilityAnchors: string[];
 }
@@ -48,12 +48,12 @@ export interface IntroSection {
   order: number;
   /** Block `eyebrow`, else block `title` (design mapper rule). */
   eyebrow: string;
-  title: string; // intro `extraTitle` — the checklist H2; empty today (the copy guard)
+  title: string; // intro `extraTitle` — the checklist H2; empty → omitted
   description: string; // block `subtitle` — the lede; only used once `title` (extraTitle) is filled
   chipsLabel: string;
   chips: Challenge[];
-  ctaLabel?: string; // Strapi: challenge block → ctaLabel (planned field A1)
-  ctaLink?: string; // Strapi: challenge block → ctaLink (planned field A1)
+  ctaLabel?: string; // Strapi: challenge block → ctaLabel; empty → the button is omitted
+  ctaLink?: string; // Strapi: challenge block → ctaLink
 }
 
 export interface GrowthStageBullet {
@@ -76,7 +76,7 @@ export interface GrowthJourneySection {
   order: number;
   eyebrow: string;
   title: string;
-  lede: string; // block `subtitle` — filled = the copy guard (design H2 / lede / card copy → CMS)
+  lede: string; // block `subtitle` — the section lede
   stages: GrowthStage[];
 }
 

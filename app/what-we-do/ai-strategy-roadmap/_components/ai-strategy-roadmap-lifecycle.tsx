@@ -3,11 +3,10 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { HomeEyebrow, tgDelay } from "@/components/ui/home-ui";
 import type { LifecycleSection } from "../_data/types";
-import { FLOW_TAG } from "../_data/fallbacks";
 
 // Engagement flow (design: _light/Flow.tsx). From 1140px the steps are chevrons (click or arrow keys / Home / End set the
 // active step, which highlights its description); below that a vertical numbered list. Step names + descriptions are CMS
-// rows; the duration pill is approachSteps → tag (fallback: "2 weeks" on the first step only).
+// rows; the duration pill is approachSteps → tag (shown only on steps that have one).
 const d = (ms: number) => ({ "--cto-d": `${ms}ms` }) as CSSProperties;
 
 export function AiStrategyRoadmapLifecycle({ section }: { section: LifecycleSection }) {
@@ -17,7 +16,7 @@ export function AiStrategyRoadmapLifecycle({ section }: { section: LifecycleSect
   const n = stages.length;
   if (!n) return null;
 
-  const tagOf = (i: number, own?: string) => own || (stages.some((s) => s.tag) ? undefined : i === FLOW_TAG.index ? FLOW_TAG.label : undefined);
+  const tagOf = (_i: number, own?: string) => own;
 
   const go = (i: number) => {
     const j = (i + n) % n;

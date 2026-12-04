@@ -29,10 +29,12 @@ export function StartupsSectionHeader({
   return (
     <div className={layout === "split" ? "flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" : `flex flex-col gap-5 ${maxWidth}`}>
       <div className={`flex flex-col gap-5 ${layout === "split" ? maxWidth : ""}`}>
-        <HomeEyebrow className="m-0">{eyebrow}</HomeEyebrow>
-        <h2 data-tg="rise" style={tgDelay(80)} className="tg-h2">
-          {title}
-        </h2>
+        {eyebrow && <HomeEyebrow className="m-0">{eyebrow}</HomeEyebrow>}
+        {title && (
+          <h2 data-tg="rise" style={tgDelay(80)} className="tg-h2">
+            {title}
+          </h2>
+        )}
         {layout === "stack" && ledeEl}
       </div>
       {layout === "split" && ledeEl}

@@ -1,19 +1,14 @@
 import Image from "next/image";
 import { tgDelay } from "@/components/ui/home-ui";
 import type { WhySection } from "../_data/types";
-import { REASONS } from "../_data/fallbacks";
 import { StartupsSectionHeader } from "./startups-section-header";
 
-// Why founders choose us (design: startups/_light/Reasons.tsx) — 3×2 cards with a gradient icon tile. Eyebrow + H2 are CMS.
-// Design rule kept: the six design reasons (which soften two unconditional CMS claims) show by position when the CMS has
-// exactly six tiles; any other count renders the CMS tiles as-is. Icons always come from the CMS tile by position (rendered
-// in ink on the gradient tile), shown only once uploaded.
+// Why founders choose us (design: startups/_light/Reasons.tsx) — 3×2 cards with a gradient icon tile. Eyebrow, H2 and every
+// reason (title, description, icon) are CMS, exactly as entered; the icon (rendered in ink on the gradient tile) shows only
+// once uploaded.
 export function StartupsWhy({ section }: { section: WhySection }) {
   const tiles = [...section.tiles].sort((a, b) => a.order - b.order);
-  const useCms = tiles.length > 0 && tiles.length !== REASONS.length;
-  const items = useCms
-    ? tiles.map((t) => ({ key: t.id, title: t.title, text: t.description, icon: t.icon?.url }))
-    : REASONS.map((r, i) => ({ key: r.title, title: r.title, text: r.text, icon: tiles[i]?.icon?.url }));
+  const items = tiles.map((t) => ({ key: t.id, title: t.title, text: t.description, icon: t.icon?.url }));
 
   return (
     <section className="tg-rule-top px-(--container-padding) py-10 sm:py-12 lg:py-[112px]">

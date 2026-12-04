@@ -5,13 +5,16 @@ import { HomeButton } from "@/components/ui/home-ui";
 import { CheckIcon } from "@/components/ui/icons";
 import { withSource } from "@/lib/routes";
 import type { IntroSection } from "../_data/types";
-import { CHECK_CTA_LABEL, CHECK_DEMO, CHECK_LEDE, CHECK_TITLE } from "../_data/fallbacks";
 import { StartupsSectionHeader } from "./startups-section-header";
 
-// Challenge checklist (design: startups/_light/Checklist.tsx). Eyebrow + the real challenges are CMS; the H2 and lede follow
-// one guard (block `extraTitle` filled → CMS H2 + `subtitle`, else the design copy). The button label/link come from the
-// planned `ctaLabel`/`ctaLink` fields (fallback: design label → the hero primary link) with `?source=startups`, and the
-// ticked cards ride on it as `challenges=id,id`. The result-strip sentences are interaction microcopy and stay in code.
+// Interaction demo, not content: indices (by chip position, as in the design) that tick themselves once as the section
+// enters; any user click cancels it.
+const CHECK_DEMO = [0, 1, 5];
+
+// Challenge checklist (design: startups/_light/Checklist.tsx). Eyebrow, H2 (block `extraTitle`), lede (`subtitle`) and the
+// real challenges are all CMS, each omitted when empty. The button label comes from the block's `ctaLabel` (the button is
+// omitted without one) and links to `ctaLink`, else the hero primary link, with `?source=startups`; the ticked cards ride on
+// it as `challenges=id,id`. The result-strip sentences are interaction microcopy and stay in code.
 export function StartupsChecklist({ section, heroLink }: { section: IntroSection; heroLink: string }) {
   const [on, setOn] = useState<Set<string>>(new Set());
   const touched = useRef(false);
@@ -55,10 +58,9 @@ export function StartupsChecklist({ section, heroLink }: { section: IntroSection
     });
   };
 
-  const fromCms = section.title.length > 0;
-  const title = fromCms ? section.title : CHECK_TITLE;
-  const lede = fromCms && section.description ? section.description : CHECK_LEDE;
-  const label = section.ctaLabel || CHECK_CTA_LABEL;
+  const title = section.title;
+  const lede = section.description;
+  const label = section.ctaLabel;
   const base = withSource(section.ctaLink || heroLink, "startups");
   const n = on.size;
   const href = n ? `${base}${base.includes("?") ? "&" : "?"}challenges=${encodeURIComponent([...on].join(","))}` : base;
@@ -94,7 +96,7 @@ export function StartupsChecklist({ section, heroLink }: { section: IntroSection
               ? `${n} selected — we’ll start the first conversation with ${n === 1 ? "that one" : "these"}.`
               : "Pick the ones that sound like you, or talk to us directly."}
           </p>
-          <HomeButton arrow="phosphor" href={href} label={label} />
+          {label && <HomeButton arrow="phosphor" href={href} label={label} />}
         </div>
       </div>
     </section>

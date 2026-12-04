@@ -2,11 +2,11 @@ import Image from "next/image";
 import { HomeEyebrow, HomeGradLink, tgDelay } from "@/components/ui/home-ui";
 import { withSource } from "@/lib/routes";
 import type { IntroSection } from "../_data/types";
-import { CTA_SOURCE, TRIGGERS_LINK_LABEL, TRIGGERS_TITLE } from "../_data/fallbacks";
+import { CTA_SOURCE } from "../_data/tracking";
 
-// "When teams need us" (design: _light/Triggers.tsx): each trigger is a quoted speech bubble with its CMS icon (design glyph
-// while the CMS icon is empty). H2 = block `extraTitle` (fallback: design H2); eyebrow = block `eyebrow`, else block `title` (as the design);
-// the link uses the block's ctaLabel / ctaLink, falling back to the design label and the hero primary link.
+// "When teams need us" (design: _light/Triggers.tsx): each trigger is a quoted speech bubble with its CMS icon (none while the
+// CMS icon is empty). H2 = block `extraTitle` (omitted when empty); eyebrow = block `eyebrow`, else block `title` (as the design);
+// the link is the block's ctaLabel (omitted when empty) pointing at its ctaLink, else the hero primary link.
 export function AiStrategyRoadmapTriggers({ section, bookHref }: { section: IntroSection; bookHref: string }) {
   if (!section.chips.length) return null;
 
@@ -14,9 +14,11 @@ export function AiStrategyRoadmapTriggers({ section, bookHref }: { section: Intr
     <section className="tg-rule-top px-(--container-padding) py-10 sm:py-12 lg:py-[112px]">
       <div className="mx-auto flex max-w-[960px] flex-col items-center gap-5 text-center">
         <HomeEyebrow className="m-0">{section.eyebrow}</HomeEyebrow>
-        <h2 data-tg="rise" style={tgDelay(80)} className="tg-h2 m-0">
-          {section.title || TRIGGERS_TITLE}
-        </h2>
+        {section.title && (
+          <h2 data-tg="rise" style={tgDelay(80)} className="tg-h2 m-0">
+            {section.title}
+          </h2>
+        )}
       </div>
 
       <ul className="m-0 mx-auto mt-7 flex max-w-[1100px] list-none flex-col flex-wrap justify-center gap-4 p-0 sm:flex-row lg:mt-14">
@@ -44,15 +46,17 @@ export function AiStrategyRoadmapTriggers({ section, bookHref }: { section: Intr
         ))}
       </ul>
 
-      <div className="mt-7 flex justify-center md:mt-10">
-        <HomeGradLink
-          arrow="phosphor"
-          href={withSource(section.ctaLink || bookHref, CTA_SOURCE)}
-          label={section.ctaLabel || TRIGGERS_LINK_LABEL}
-          sizeClass="text-center text-[18px]"
-          style={tgDelay(800)}
-        />
-      </div>
+      {section.ctaLabel && (
+        <div className="mt-7 flex justify-center md:mt-10">
+          <HomeGradLink
+            arrow="phosphor"
+            href={withSource(section.ctaLink || bookHref, CTA_SOURCE)}
+            label={section.ctaLabel}
+            sizeClass="text-center text-[18px]"
+            style={tgDelay(800)}
+          />
+        </div>
+      )}
     </section>
   );
 }

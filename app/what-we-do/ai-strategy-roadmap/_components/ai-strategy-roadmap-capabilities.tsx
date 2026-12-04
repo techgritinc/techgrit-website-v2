@@ -2,15 +2,12 @@ import Image from "next/image";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { tgDelay } from "@/components/ui/home-ui";
 import type { CapabilitiesSection } from "../_data/types";
-import { PILLAR_DESC } from "../_data/fallbacks";
 
 // Four pillars (2x2; design: _light/Pillars.tsx). Eyebrow / H2 / lede come from the block, the kicker is the part of
-// `categoryLabel` after the "·", icon = card `image` (design glyph while empty), description = card `note` → the design's
-// condensed text (only for a block of exactly four cards) → the CMS `subtitle`.
+// `categoryLabel` after the "·", icon = card `image` (none while empty), description = card `note`, else the card `subtitle`.
 export function AiStrategyRoadmapCapabilities({ section }: { section: CapabilitiesSection }) {
   const items = section.capabilities.slice(0, 4);
   if (!items.length) return null;
-  const useDesignText = section.capabilities.length === PILLAR_DESC.length;
 
   return (
     <section id="capabilities" className="tg-rule-top px-(--container-padding) py-10 sm:py-12 lg:py-[120px]">
@@ -43,7 +40,7 @@ export function AiStrategyRoadmapCapabilities({ section }: { section: Capabiliti
                   <h3 className="m-0 text-[24px] font-bold leading-[32px] tracking-[-0.01em] text-primary sm:text-[28px] sm:leading-[38px]">
                     {c.title}
                   </h3>
-                  <p className="tg-body-s m-0 text-secondary">{c.note || (useDesignText ? PILLAR_DESC[i] : c.lede)}</p>
+                  <p className="tg-body-s m-0 text-secondary">{c.note || c.lede}</p>
                 </div>
               </div>
             </li>

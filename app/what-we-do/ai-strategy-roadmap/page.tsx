@@ -11,7 +11,6 @@ import { AiStrategyRoadmapLifecycle } from "./_components/ai-strategy-roadmap-li
 import { AiStrategyRoadmapWhy } from "./_components/ai-strategy-roadmap-why";
 import { AiStrategyRoadmapAdvisorySegments } from "./_components/ai-strategy-roadmap-advisory-segments";
 import { AiStrategyRoadmapClosingCta } from "./_components/ai-strategy-roadmap-closing-cta";
-import { FAQ_LINK } from "./_data/fallbacks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getAiStrategyRoadmapData();
@@ -59,7 +58,7 @@ export default async function AiStrategyRoadmapPage() {
           case "advisorySegments":
             return <AiStrategyRoadmapAdvisorySegments key={section.order} section={section} />;
           case "faq":
-            return <ServiceFaq key={section.order} section={section} fallbackLink={FAQ_LINK} variant="band" />;
+            return <ServiceFaq key={section.order} section={section} variant="band" />;
           case "finalCta":
             return <AiStrategyRoadmapClosingCta key={section.order} cta={section} />;
           default:
