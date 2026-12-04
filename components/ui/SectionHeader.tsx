@@ -26,14 +26,16 @@ export default function SectionHeader({
             {eyebrow}
           </p>
         )}
-        <h2
-          id={id}
-          data-tg="rise"
-          style={{ ["--tg-d" as string]: "80ms" }}
-          className="m-0 text-h2-fluid leading-[1.17] font-bold tracking-[-0.02em] text-primary"
-        >
-          {title}
-        </h2>
+        {title && (
+          <h2
+            id={id}
+            data-tg="rise"
+            style={{ ["--tg-d" as string]: "80ms" }}
+            className="m-0 text-h2-fluid leading-[1.17] font-bold tracking-[-0.02em] text-primary"
+          >
+            {title}
+          </h2>
+        )}
       </div>
       {lede && (
         <div className="flex min-w-0 flex-1 flex-col gap-4 lg:gap-6">

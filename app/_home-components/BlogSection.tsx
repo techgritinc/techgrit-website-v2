@@ -1,70 +1,68 @@
-import Button from "@/components/ui/Button";
-import { GlassCard, GlassCardDescription, GlassCardTitle } from "@/components/ui/GlassCard";
-import { CardLink } from "@/components/ui/CardLink";
-import MediaSlot from "@/components/ui/MediaSlot";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import type { BlogSectionData } from "@/cms/api/home/blog-section";
+import { HomeEyebrow, HomeGradLink, tgDelay } from "@/components/ui/home-ui";
 
-// Cycled by index so any number of CMS posts still get one of the 3 reference
-// header treatments — the homepage always renders 3 teaser cards in practice.
-const VARIANTS = [
-  { topicColorClass: "text-amber-light", headerGradientClass: "bg-[image:var(--gradient-blog-teaser-orange)]", hoverShadowClass: "hover:shadow-blog-teaser-orange-hover", restShadowClass: "shadow-blog-teaser-orange" },
-  { topicColorClass: "text-blue-light", headerGradientClass: "bg-[image:var(--gradient-blog-teaser-blue)]", hoverShadowClass: "hover:shadow-blog-teaser-blue-hover", restShadowClass: "shadow-blog-teaser-blue" },
-  { topicColorClass: "text-teal-light", headerGradientClass: "bg-[image:var(--gradient-blog-teaser-teal)]", hoverShadowClass: "hover:shadow-blog-teaser-teal-hover", restShadowClass: "shadow-blog-teaser-teal" },
-];
-
+// S10 · From the blog (design: app/_home-light/BlogTeasers.tsx). Phones: a snap carousel that bleeds to
+// the screen edge; 2 columns from sm, 3 from lg. Card hover: image scales, title turns gradient, arrow nudges.
 export default function BlogSection({ data }: { data: BlogSectionData }) {
-  const { badgeLabel, title, viewAllLabel, viewAllLink, posts } = data;
+  const posts = data.posts.slice(0, 3);
+  if (!posts.length) return null;
 
   return (
-    <section id="blog" className="scroll-mt-(--nav-height)">
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) pt-tg-21 pb-20 max-tg-sm:pb-10">
-        <div className="mb-tg-15 flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <div className="text-2xs leading-[normal] font-bold tracking-widest text-orange uppercase">{badgeLabel}</div>
-            <h2 className="mt-3.5 max-w-[560px] text-[clamp(30px,3.6vw,42px)] font-bold leading-[1.06] tracking-[-0.03em] text-white">
-              {title}
-            </h2>
-          </div>
-          <Button href={viewAllLink} variant="ghost" size="nav" className="px-tg-9! py-tg-5a! min-h-tg-19a! leading-[normal]">
-            {viewAllLabel} <span aria-hidden="true" className="text-orange text-[16px]">&rarr;</span>
-          </Button>
+    <section
+      id="blog"
+      className="flex scroll-mt-[90px] flex-col gap-6 border-y border-border-subtle bg-section-alt px-(--container-padding) py-10 sm:py-12 lg:gap-10 lg:py-[120px]"
+    >
+      <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-4">
+          {data.badgeLabel && <HomeEyebrow>{data.badgeLabel}</HomeEyebrow>}
+          <h2 data-tg="rise" style={tgDelay(80)} className="tg-h2">
+            {data.title}
+          </h2>
         </div>
+        {data.viewAllLabel && data.viewAllLink && <HomeGradLink href={data.viewAllLink} label={data.viewAllLabel} sizeClass="text-base" />}
+      </div>
 
-        {/* Desktop: 3-col grid. Tablet: 1-col. Mobile: horizontal manual-scroll
-            carousel (hidden scrollbar, full-bleed, snap) — mirrors the
-            TestimonialsSection pattern so blog teasers don't stack tall. */}
-        <div className="grid grid-cols-3 gap-6 max-tg-md:grid-cols-1 max-tg-sm:flex max-tg-sm:gap-4 max-tg-sm:overflow-x-auto max-tg-sm:-mx-9 max-tg-sm:px-4 max-tg-sm:pb-2 max-tg-sm:snap-x max-tg-sm:snap-proximity scrollbar-none">
-          {posts.map((post, index) => {
-            const variant = VARIANTS[index % VARIANTS.length];
-            return (
-              <CardLink
-                key={post.id}
-                href={post.ctaLink}
-                className="max-tg-sm:w-[80vw] max-tg-sm:shrink-0 max-tg-sm:snap-start"
-              >
-                <GlassCard
-                  variant="blogTeaser"
-                  hoverBorderColor=""
-                  className={`${variant.hoverShadowClass} ${variant.restShadowClass}`}
-                >
-                  <div className={`relative flex h-[190px] items-center justify-center overflow-hidden ${variant.headerGradientClass}`}>
-                    <MediaSlot src={post.image?.url ?? null} alt={post.image?.alt ?? post.title} fill sizes="(min-width: 960px) 33vw, 100vw" />
-                  </div>
-                  <div className="pt-tg-10 px-tg-11 pb-tg-12">
-                    <div className="flex items-center gap-tg-3 text-blog-meta font-bold tracking-blog-meta uppercase leading-[normal]">
-                      <span className={variant.topicColorClass}>{post.topic}</span>
-                    </div>
-                    <GlassCardTitle variant="blogTeaser" title={post.title}>{post.title}</GlassCardTitle>
-                    <GlassCardDescription variant="blogTeaser" title={post.excerpt}>{post.excerpt}</GlassCardDescription>
-                    <div className={`mt-tg-6 inline-flex items-center gap-tg-1b text-[14px] leading-[normal] font-bold ${variant.topicColorClass}`}>
-                      {post.ctaLabel} <span aria-hidden="true">&rarr;</span>
-                    </div>
-                  </div>
-                </GlassCard>
-              </CardLink>
-            );
-          })}
-        </div>
+      <div className="scrollbar-none -mx-(--container-padding) flex snap-x snap-mandatory scroll-px-(--container-padding) gap-4 overflow-x-auto px-(--container-padding) pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-7 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-11">
+        {posts.map((p, i) => {
+          const cardProps = {
+            "data-tg": "rise",
+            style: tgDelay(i * 100),
+            className: "tg-post flex w-[82%] shrink-0 snap-start flex-col gap-4 sm:w-auto sm:shrink",
+          };
+          const card = (
+            <>
+              <div className="tg-post-media relative h-[220px] w-full sm:h-[240px] lg:h-[263px]">
+                {p.image ? (
+                  <Image src={p.image.url} alt={p.image.alt || p.title} fill sizes="(min-width: 1140px) 33vw, (min-width: 560px) 50vw, 82vw" className="object-cover" />
+                ) : (
+                  <div className="tg-post-fallback size-full" />
+                )}
+              </div>
+              <p className="tg-eyebrow tg-grad-text">{p.topic}</p>
+              <h3 className="tg-h4 tg-post-title">{p.title}</h3>
+              {p.excerpt && <p className="tg-body-s line-clamp-3 text-secondary">{p.excerpt}</p>}
+              {p.ctaLabel && (
+                <span className="mt-auto inline-flex items-center gap-2 text-sm leading-6 text-primary">
+                  {p.ctaLabel}
+                  <ArrowRightIcon width={16} height={16} strokeWidth={1.8} stroke="url(#tg-grad-deep)" className="tg-arrow" />
+                </span>
+              )}
+            </>
+          );
+          // The link and its label come only from the CMS: a post without a link renders as a plain, non-clickable card.
+          return p.ctaLink ? (
+            <Link key={p.id} href={p.ctaLink} {...cardProps}>
+              {card}
+            </Link>
+          ) : (
+            <div key={p.id} {...cardProps}>
+              {card}
+            </div>
+          );
+        })}
       </div>
     </section>
   );

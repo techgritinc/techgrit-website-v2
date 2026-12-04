@@ -1,43 +1,36 @@
 import Image from "next/image";
-import { GlassCard, GlassCardTitle, GlassCardDescription } from "@/components/ui/GlassCard";
-import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
-import type { AdvisorySegmentCard, AdvisorySegmentsSection } from "../_data/types";
+import { HomeEyebrow, tgDelay } from "@/components/ui/home-ui";
+import type { AdvisorySegmentsSection } from "../_data/types";
 
-function SegmentTile({ card }: { card: AdvisorySegmentCard }) {
-  return (
-    <GlassCard variant="serviceCapability">
-      <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-md bg-[var(--color-overlay-orange-14)] text-orange">
-        {card.icon && <Image className="tg-icon" src={card.icon.url} alt={card.icon.alternativeText} width={20} height={20} />}
-      </span>
-      <GlassCardTitle variant="serviceCapability">{card.name}</GlassCardTitle>
-      <GlassCardDescription variant="serviceCapability">{card.description}</GlassCardDescription>
-    </GlassCard>
-  );
-}
-
+// Who we advise (design: _light/Audiences.tsx): four cards (CMS icon, name, description) that lift on hover.
 export function AiStrategyRoadmapAdvisorySegments({ section }: { section: AdvisorySegmentsSection }) {
+  const cards = section.cards.slice(0, 4);
+  if (!cards.length) return null;
+
   return (
-    <section className="relative">
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) py-[64px]">
-        <RevealOnScroll>
-          <div className="mb-9 text-center">
-            <div className="mb-3 text-[14px] leading-[normal] font-extrabold uppercase tracking-[0.16em] text-orange">
-              {section.eyebrow}
-            </div>
-            <h2 className="text-[clamp(26px,3vw,34px)] leading-[1.08] font-bold tracking-[-0.03em] text-white">
-              {section.title}
-            </h2>
-          </div>
-          {/* 4→2→1 collapse at 921px/641px, matching the reference's [data-cap-grid]
-              @media(max-width:920px)/@media(max-width:640px) rules verbatim — not this
-              project's canonical md=960px/lg=1140px breakpoints. */}
-          <div className="grid grid-cols-1 gap-4 min-[641px]:grid-cols-2 min-[921px]:grid-cols-4">
-            {section.cards.map((card) => (
-              <SegmentTile key={card.id} card={card} />
-            ))}
-          </div>
-        </RevealOnScroll>
+    <section className="tg-rule-top px-(--container-padding) py-10 sm:py-12 lg:py-[120px]">
+      <div className="flex max-w-[905px] flex-col gap-5">
+        <HomeEyebrow className="m-0">{section.eyebrow}</HomeEyebrow>
+        <h2 data-tg="rise" style={tgDelay(80)} className="tg-h2 m-0">
+          {section.title}
+        </h2>
       </div>
+
+      <ul className="m-0 mt-7 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+        {cards.map((c, i) => (
+          <li key={c.id} data-tg="rise" style={tgDelay(i * 80)} className="flex">
+            <div className="tg-cto-aud w-full">
+              <span className="tg-cto-aud-ico">
+                {c.icon && (
+                  <Image src={c.icon.url} alt="" width={28} height={28} unoptimized className="tg-cms-icon" style={{ width: 28, height: 28 }} />
+                )}
+              </span>
+              <h3 className="m-0 mt-2 text-[22px] font-semibold leading-[28px] text-primary sm:text-[24px] sm:leading-[30px]">{c.name}</h3>
+              <p className="tg-body-s m-0 text-secondary">{c.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

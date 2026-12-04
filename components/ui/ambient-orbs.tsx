@@ -5,8 +5,7 @@ import { ROUTES } from "@/lib/routes";
 
 // Site-wide decorative glow layer. Construction carries its own accent-driven background
 // and must not show this orb set (per its own reference file — its second orb is amber,
-// not blue). The Case Studies *list* page (exact "/insights/case-studies/") and *detail* route
-// ("/insights/case-studies/<slug>/") each own their own dedicated set below.
+// not blue). Home, Blog and Case Studies are v2 "light" pages and draw no orbs (see below).
 // Each returned variant carries an explicit `key` distinct from every other variant's key: without it,
 // a client-side route change between two pages with different orb sets (e.g. Home's 3 orbs -> Services'
 // 4 orbs) updates the existing <span> elements in place (same position in the tree, same element type)
@@ -29,20 +28,8 @@ export function AmbientOrbs() {
     );
   }
 
-  // The homepage renders its own reference-exact 4-orb, all-warm-toned variant
-  // below instead of the default 3-orb set (which includes a blue orb the
-  // homepage reference explicitly avoids) — see TechGrit Homepage.dc.html
-  // lines 148-158 and plan.md's "Homepage ambient orbs" item.
-  if (pathname === "/") {
-    return (
-      <div key="home" aria-hidden="true" className="bg-ambient-orbs fixed inset-0 z-0 pointer-events-none">
-        <span className="absolute -top-45 -right-35 h-155 w-155 rounded-full bg-overlay-orange-18 blur-[130px] animate-[tgorb_16s_ease-in-out_infinite]" />
-        <span className="absolute top-[35%] -left-55 h-140 w-140 rounded-full bg-overlay-amber-light-10 blur-[140px] animate-[tgorb_20s_ease-in-out_infinite_reverse]" />
-        <span className="absolute top-[60%] -right-40 h-130 w-130 rounded-full bg-overlay-orange-11 blur-[140px] animate-[tgorb_24s_ease-in-out_infinite_reverse]" />
-        <span className="absolute -bottom-50 left-[38%] h-165 w-165 rounded-full bg-overlay-orange-13 blur-[150px] animate-[tgorb_22s_ease-in-out_infinite]" />
-      </div>
-    );
-  }
+  // The v2 homepage has no ambient orbs (its design page surface is opaque, specs/v2-revamp/home).
+  if (pathname === "/") return null;
 
   // Engagement Models, Discovery Sprints and Orbit AI Ecosystem are v2 "light" pages: the design draws no ambient orbs.
   if (pathname?.startsWith("/how-we-work/engagement-models") || pathname?.startsWith("/how-we-work/discovery-sprints") || pathname?.startsWith("/how-we-work/orbit-ai-ecosystem")) return null;
@@ -63,6 +50,20 @@ export function AmbientOrbs() {
   // 141-146) — same geometry/opacities as the shared /what-we-do/ set below, but with a violet
   // second orb (matching that reference file exactly) instead of blue. Checked before the shared
   // /what-we-do/ branch so it matches first for this one route.
+  // v2 AI-Accelerated Modernization is a flat light/dark surface with its own section glows — no orbs.
+  // Software Product Engineering, Data & AI Engineering, Platform Engineering, Managed Services, AI Strategy & Roadmap and
+  // Startups are v2 flat surfaces with their own section glows too.
+  if (
+    pathname?.startsWith("/what-we-do/ai-modernization") ||
+    pathname?.startsWith("/what-we-do/software-product-engineering") ||
+    pathname?.startsWith("/what-we-do/data-ai-engineering") ||
+    pathname?.startsWith("/what-we-do/platform-engineering") ||
+    pathname?.startsWith("/what-we-do/managed-services") ||
+    pathname?.startsWith("/what-we-do/ai-strategy-roadmap") ||
+    pathname?.startsWith("/what-we-do/startups")
+  )
+    return null;
+
   if (pathname === "/what-we-do/managed-services/") {
     return (
       <div key="managed-services" aria-hidden="true" className="bg-ambient-orbs fixed inset-0 z-0 pointer-events-none">
@@ -84,23 +85,6 @@ export function AmbientOrbs() {
       <div key="how-we-work" aria-hidden="true" className="bg-ambient-orbs fixed inset-0 z-0 pointer-events-none">
         <span className="absolute -top-45 -right-35 h-155 w-155 rounded-full bg-overlay-orange-12 blur-[130px] animate-[tgorb_16s_ease-in-out_infinite]" />
         <span className="absolute top-[35%] -left-55 h-140 w-140 rounded-full bg-overlay-amber-04 blur-[140px] animate-[tgorb_20s_ease-in-out_infinite_reverse]" />
-        <span className="absolute top-[60%] -right-40 h-130 w-130 rounded-full bg-overlay-orange-10 blur-[140px] animate-[tgorb_24s_ease-in-out_infinite_reverse]" />
-        <span className="absolute -bottom-50 left-[38%] h-165 w-165 rounded-full bg-overlay-orange-11 blur-[150px] animate-[tgorb_22s_ease-in-out_infinite]" />
-      </div>
-    );
-  }
-
-  // AI Strategy & Roadmap's own reference-exact 4-orb set (TechGrit AI Strategy.dc.html lines
-  // 141-146) — same geometry as the shared /what-we-do/ set below, but with an amber second orb
-  // (matching that reference file exactly) instead of blue. All four colors already exist as
-  // named tokens (orange/amber-12/orange-10/orange-11) — no new token needed (TMS-86-ai-strategy-
-  // and-roadmap; research.md §4). Checked before the generic /what-we-do/ branch so it matches
-  // first for this one route.
-  if (pathname === "/what-we-do/ai-strategy-roadmap/") {
-    return (
-      <div key="ai-strategy-roadmap" aria-hidden="true" className="bg-ambient-orbs fixed inset-0 z-0 pointer-events-none">
-        <span className="absolute -top-45 -right-35 h-155 w-155 rounded-full bg-overlay-orange blur-[130px] animate-[tgorb_16s_ease-in-out_infinite]" />
-        <span className="absolute top-[35%] -left-55 h-140 w-140 rounded-full bg-overlay-amber-12 blur-[140px] animate-[tgorb_20s_ease-in-out_infinite_reverse]" />
         <span className="absolute top-[60%] -right-40 h-130 w-130 rounded-full bg-overlay-orange-10 blur-[140px] animate-[tgorb_24s_ease-in-out_infinite_reverse]" />
         <span className="absolute -bottom-50 left-[38%] h-165 w-165 rounded-full bg-overlay-orange-11 blur-[150px] animate-[tgorb_22s_ease-in-out_infinite]" />
       </div>
