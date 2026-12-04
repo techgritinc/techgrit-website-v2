@@ -3,25 +3,48 @@
 import { useId, useState } from "react";
 import { HomeEyebrow, HomeGradLink, tgDelay } from "@/components/ui/home-ui";
 import { MinusIcon, PlusIcon } from "@/components/ui/icons";
-import type { FaqSection } from "../_data/types";
 
-// FAQ: heading + "Talk to an architect" link (left), single-open accordion (right). The panel height animates
-// 240ms ease-out; the first item starts open.
-export function AiModernizationFaq({ section }: { section: FaqSection }) {
+// v2 What We Do FAQ (promoted from AI-Modernization, now shared by AI-Modernization, Software Product Engineering and
+// Data & AI Engineering): heading + gradient link (left), single-open accordion (right). The panel height animates
+// 240ms ease-out; the first item starts open. The link comes from the CMS FAQ block (ctaLabel/ctaLink) and is omitted
+// when those fields are empty. `fallbackLink` is optional and no page passes one any more. `variant="alt"` is the Data &
+// AI treatment: section-alt background, hairlines top and bottom and a 72px (120px from lg) vertical padding.
+export type ServiceFaqSection = {
+  eyebrow: string;
+  title: string;
+  ctaLabel?: string;
+  ctaLink?: string;
+  items: { id: string; question: string; answer: string; defaultOpen?: boolean }[];
+};
+
+export default function ServiceFaq({
+  section,
+  fallbackLink,
+  variant = "default",
+}: {
+  section: ServiceFaqSection;
+  fallbackLink?: { label: string; href: string };
+  variant?: "default" | "alt";
+}) {
   const base = useId();
-  // The link under the heading comes only from the CMS (PD-FAQ → ctaLabel / ctaLink); omitted when empty.
-  const link = section.ctaLabel && section.ctaLink ? { label: section.ctaLabel, href: section.ctaLink } : null;
+  const link = section.ctaLabel?.trim() && section.ctaLink?.trim() ? { label: section.ctaLabel, href: section.ctaLink } : (fallbackLink ?? null);
   const [open, setOpen] = useState<string | null>(section.items.find((i) => i.defaultOpen)?.id ?? null);
 
   return (
-    <section className="px-(--container-padding) pb-9 pt-10 lg:pb-[120px]">
+    <section
+      className={
+        variant === "alt"
+          ? "tg-alt-band px-(--container-padding) py-[72px] lg:py-[120px]"
+          : "px-(--container-padding) pb-9 pt-10 lg:pb-[120px]"
+      }
+    >
       <div className="flex flex-col gap-7 lg:flex-row lg:items-start lg:gap-24">
         <div className="flex w-full shrink-0 flex-col gap-6 lg:w-[496px]">
           <HomeEyebrow>{section.eyebrow}</HomeEyebrow>
           <h2 data-tg="rise" style={tgDelay(80)} className="tg-h2">
             {section.title}
           </h2>
-          {link && <HomeGradLink href={link.href} label={link.label} sizeClass="w-fit text-[18px]" style={tgDelay(160)} />}
+          {link && <HomeGradLink arrow="phosphor" href={link.href} label={link.label} sizeClass="w-fit text-[18px]" style={tgDelay(160)} />}
         </div>
 
         <div data-tg="rise" style={tgDelay(120)} className="min-w-0 flex-1 border-t border-border-14">
