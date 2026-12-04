@@ -1,4 +1,5 @@
 import { resolveMediaUrl } from "../../utils/media";
+import type { StrapiHeroVisual } from "./hero";
 import type { AnySection, HomeIcon, StrapiMedia } from "./shared";
 import { toFeatureImage, toIcon } from "./shared";
 
@@ -35,8 +36,9 @@ export type StrapiDeliveryEngineSection = {
   subtitle: string;
   badgeLabel: string;
   image: StrapiMedia[];
-  orbitVideoLight?: StrapiMedia | null;
-  orbitVideoDark?: StrapiMedia | null;
+  // Orbit AI animation, six files (page-reusable-sections.hero-visuals): device size x theme. Typed as
+  // single-or-list so the site tolerates the field's repeatable flag either way.
+  visual?: StrapiHeroVisual | StrapiHeroVisual[] | null;
   features: StrapiFeature[];
   aiDashboard: StrapiAiDashboard | null;
   __component: "home.delivery-engine";
@@ -54,7 +56,7 @@ export type DeliveryEngineData = {
   subtitle: string;
   capabilities: PlatformCapability[];
   image: HomeIcon | null;
-  visual: { light: OrbitAsset; dark: OrbitAsset } | null;
+  visual: OrbitVisual | null;
   dashboard: {
     title: string;
     badgeLabel: string;
@@ -77,18 +79,37 @@ const PIPELINE_PALETTE = [
   "var(--color-orange)",
 ];
 
+/** One animation file; GIF/WebP/PNG render as an image, video mimes as a looping <video>. */
 export type OrbitAsset = { url: string; isVideo: boolean };
+/** One file per theme for a device size. */
+export type OrbitSource = { light: OrbitAsset; dark: OrbitAsset };
+/** Orbit AI animation, one source per device size. */
+export type OrbitVisual = { mobile: OrbitSource; tablet: OrbitSource; desktop: OrbitSource };
 
 function toOrbitAsset(media: StrapiMedia | null | undefined): OrbitAsset | null {
   if (!media?.url) return null;
   return { url: resolveMediaUrl(media.url), isVideo: media.mime?.startsWith("video/") ?? false };
 }
 
-function toOrbitVisual(light: StrapiMedia | null | undefined, dark: StrapiMedia | null | undefined): DeliveryEngineData["visual"] {
-  const l = toOrbitAsset(light);
-  const d = toOrbitAsset(dark);
-  if (!l && !d) return null;
-  return { light: (l ?? d)!, dark: (d ?? l)! };
+// A theme with no file falls back to the same size's other theme; a size with no files falls back to the
+// nearest size that has one (desktop <-> tablet <-> mobile). Null when nothing is uploaded.
+function toOrbitVisual(section: StrapiDeliveryEngineSection): OrbitVisual | null {
+  const group = Array.isArray(section.visual) ? section.visual[0] : section.visual;
+  const pair = (light: StrapiMedia | null | undefined, dark: StrapiMedia | null | undefined): OrbitSource | null => {
+    const l = toOrbitAsset(light);
+    const d = toOrbitAsset(dark);
+    return l || d ? { light: (l ?? d)!, dark: (d ?? l)! } : null;
+  };
+  const mobile = pair(group?.mobileLight, group?.mobileDark);
+  const tablet = pair(group?.tabletLight, group?.tabletDark);
+  const desktop = pair(group?.desktopLight, group?.desktopDark);
+  const any = desktop ?? tablet ?? mobile;
+  if (!any) return null;
+  return {
+    mobile: mobile ?? tablet ?? any,
+    tablet: tablet ?? desktop ?? any,
+    desktop: desktop ?? tablet ?? any,
+  };
 }
 
 export function toDeliveryEngine(section: StrapiDeliveryEngineSection): DeliveryEngineData {
@@ -122,7 +143,7 @@ export function toDeliveryEngine(section: StrapiDeliveryEngineSection): Delivery
     subtitle: section.subtitle,
     capabilities,
     image: toFeatureImage(section.image),
-    visual: toOrbitVisual(section.orbitVideoLight, section.orbitVideoDark),
+    visual: toOrbitVisual(section),
     dashboard: {
       title: section.aiDashboard?.title ?? "",
       badgeLabel: section.aiDashboard?.badgeLabel ?? "",

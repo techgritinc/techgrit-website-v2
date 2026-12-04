@@ -1,13 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import type { DeliveryEngineData } from "@/cms/api/home/delivery-engine";
+import type { DeliveryEngineData, OrbitVisual } from "@/cms/api/home/delivery-engine";
 import { HomeEyebrow, tgDelay } from "./home-ui";
 
 // S3 · Meet OrbitAI (design: app/_home-light/OrbitAI.tsx). Left: copy + the OrbitAI animation, which ships as
-// CMS assets (DeliveryEngine -> Orbit Video Light / Dark: GIF/image or video) in the design's 448px square slot.
-// Right: the CMS framework rows; hovering a row tints it.
+// CMS assets (DeliveryEngine -> Visual: one GIF/image or video per device size and theme) in the design's
+// 448px square slot. Right: the CMS framework rows; hovering a row tints it.
+
+// The file is chosen by the site's own breakpoints: < 560px mobile · 560-1139px tablet · >= 1140px desktop.
+type Band = keyof OrbitVisual;
+const BANDS: [string, Band][] = [
+  ["(min-width: 1140px)", "desktop"],
+  ["(min-width: 560px)", "tablet"],
+];
+
+function subscribeBand(onChange: () => void) {
+  const queries = BANDS.map(([q]) => window.matchMedia(q));
+  queries.forEach((q) => q.addEventListener("change", onChange));
+  return () => queries.forEach((q) => q.removeEventListener("change", onChange));
+}
+const getBand = (): Band => BANDS.find(([q]) => window.matchMedia(q).matches)?.[1] ?? "mobile";
 
 /** One theme's animation, shown only while that theme is active. */
 function OrbitMedia({ src, isVideo, themeClass }: { src: string; isVideo: boolean; themeClass: string }) {
@@ -20,7 +34,9 @@ function OrbitMedia({ src, isVideo, themeClass }: { src: string; isVideo: boolea
 
 export default function PlatformSection({ data }: { data: DeliveryEngineData }) {
   const [active, setActive] = useState(0);
-  const { visual } = data;
+  // Server render and the first client pass use the desktop file; the real band applies after hydration.
+  const band = useSyncExternalStore(subscribeBand, getBand, () => "desktop" as Band);
+  const source = data.visual?.[band];
 
   const rows = data.capabilities.map((c, i) => ({
     n: String(i + 1).padStart(2, "0"),
@@ -43,11 +59,11 @@ export default function PlatformSection({ data }: { data: DeliveryEngineData }) 
 
         {/* Same slot as the design's orbit drawing: 448px square, scaled down to the column width on narrow screens.
             Rendered only when the CMS supplies the animation files. */}
-        {visual && (
+        {source && (
           <div data-tg="settle" className="mt-2 flex w-full justify-center lg:justify-start" aria-hidden="true">
             <div className="relative aspect-square w-full max-w-[448px]">
-              <OrbitMedia src={visual.light.url} isVideo={visual.light.isVideo} themeClass="tg-theme-light-only" />
-              <OrbitMedia src={visual.dark.url} isVideo={visual.dark.isVideo} themeClass="tg-theme-dark-only" />
+              <OrbitMedia key={`light-${source.light.url}`} src={source.light.url} isVideo={source.light.isVideo} themeClass="tg-theme-light-only" />
+              <OrbitMedia key={`dark-${source.dark.url}`} src={source.dark.url} isVideo={source.dark.isVideo} themeClass="tg-theme-dark-only" />
             </div>
           </div>
         )}
