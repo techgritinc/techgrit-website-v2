@@ -1,8 +1,8 @@
 import { splitHighlight } from "@/cms/utils/text";
 import type { HeroData } from "@/cms/api/home/hero";
-import HeroTitle from "./HeroTitle";
-import HeroVisual from "./HeroVisual";
-import { HomeButton, tgDelay } from "./home-ui";
+import HeroTitle from "@/components/ui/HomeHeroTitle";
+import HeroVisual from "@/components/ui/HeroVisual";
+import { HomeButton, tgDelay } from "@/components/ui/home-ui";
 
 // S1 · Hero (design: app/_home-light/Hero.tsx). Copy, CTAs and stats come from the CMS (hero + the
 // 2nd statistics block). The right-hand visual is the designer's animated tracker video.

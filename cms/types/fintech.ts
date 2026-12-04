@@ -1,4 +1,4 @@
-import type { StrapiCtaBannerSection, StrapiHeroSection } from "../shared/reusable-sections";
+import type { HeroPanelContent, StrapiCtaBannerSection, StrapiHeroSection } from "../shared/reusable-sections";
 import type {
   EngineeringServicesSection,
   FeaturedCapabilitiesSection,
@@ -79,7 +79,11 @@ export interface HeroSection {
   subtitle: string;
   primaryCtaLabel: string; // the only CTA
   primaryCtaLink: string;
-  image: SectionImage | null; // null → defensive placeholder
+  secondaryCtaLabel: string; // empty until the CMS secondary button is filled — the page falls back to its design default
+  secondaryCtaLink: string;
+  chips: string[]; // empty until the CMS chips are entered — the page falls back to its design default
+  panel: HeroPanelContent | null; // null until the CMS panel is entered — the page falls back to its design default
+  image: SectionImage | null; // no longer rendered by the v2 hero (kept mapped, reversible)
 }
 
 export interface FinalCtaSection {

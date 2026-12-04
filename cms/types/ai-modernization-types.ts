@@ -1,3 +1,5 @@
+import type { StrapiHeroVisualField } from "../shared/hero-visual";
+
 export type StrapiImageFormat = {
   url: string;
   width: number;
@@ -28,6 +30,8 @@ export type StrapiAiModernizationHeroSection = {
   badgeLabel: string;
   highlightTitle: string;
   backgroundImage: StrapiMedia[];
+  visual?: StrapiHeroVisualField;
+  proofStats?: { id: number; value: string | null; label: string | null }[] | null;
   __component: "page-reusable-sections.hero";
 };
 
@@ -63,6 +67,8 @@ export type StrapiCapabilityCard = {
   title: string;
   subtitle: string;
   structureInfo: StrapiStructureInfo | null;
+  note?: string | null;
+  image?: StrapiMedia[] | null;
   features: StrapiFeature[];
 };
 
@@ -80,6 +86,7 @@ export type StrapiApproachStep = {
   subtitle: string | null;
   stepLabel: string | null;
   icon: StrapiMedia | null;
+  link?: string | null;
 };
 
 // Repeats five times in the dynamic zone (lifecycle, strategies, why, industries, and a
@@ -89,7 +96,10 @@ export type StrapiServiceDetailSection = {
   title: string;
   subtitle: string | null;
   serviceLabel: string | null;
+  extraTitle?: string | null;
   variant: string;
+  image?: StrapiMedia[] | null;
+  visual?: StrapiHeroVisualField; // light/dark × mobile/tablet/desktop animated visual (Why AI-assisted scan GIF)
   approachSteps: StrapiApproachStep[];
   __component: "page-reusable-sections.service-detail";
 };
@@ -105,6 +115,8 @@ export type StrapiAiModernizationFaqSection = {
   title: string;
   subtitle: string | null;
   questions: StrapiFaqQuestion[];
+  ctaLabel?: string | null;
+  ctaLink?: string | null;
   __component: "page-reusable-sections.pd-faq";
 };
 

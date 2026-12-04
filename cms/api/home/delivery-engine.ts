@@ -1,5 +1,4 @@
 import { resolveMediaUrl } from "../../utils/media";
-import type { StrapiHeroVisual } from "./hero";
 import type { AnySection, HomeIcon, StrapiMedia } from "./shared";
 import { toFeatureImage, toIcon } from "./shared";
 
@@ -30,6 +29,17 @@ export type StrapiAiDashboard = {
   pipelines: StrapiPipelines;
 };
 
+// Same Strapi group as the hero visual (page-reusable-sections.hero-visuals), but typed on the full media
+// object: unlike the hero's url-only reference, the Orbit mapper needs `mime` to tell a GIF from a video.
+export type StrapiOrbitVisual = {
+  mobileLight?: StrapiMedia | null;
+  mobileDark?: StrapiMedia | null;
+  tabletLight?: StrapiMedia | null;
+  tabletDark?: StrapiMedia | null;
+  desktopLight?: StrapiMedia | null;
+  desktopDark?: StrapiMedia | null;
+};
+
 export type StrapiDeliveryEngineSection = {
   id: number;
   title: string;
@@ -38,7 +48,7 @@ export type StrapiDeliveryEngineSection = {
   image: StrapiMedia[];
   // Orbit AI animation, six files (page-reusable-sections.hero-visuals): device size x theme. Typed as
   // single-or-list so the site tolerates the field's repeatable flag either way.
-  visual?: StrapiHeroVisual | StrapiHeroVisual[] | null;
+  visual?: StrapiOrbitVisual | StrapiOrbitVisual[] | null;
   features: StrapiFeature[];
   aiDashboard: StrapiAiDashboard | null;
   __component: "home.delivery-engine";

@@ -1,3 +1,5 @@
+import type { HeroVisualSources } from "@/cms/shared/hero-visual";
+
 export interface PageSeo {
   metaTitle: string;
   metaDescription: string;
@@ -10,33 +12,30 @@ export interface SectionImage {
   height: number;
 }
 
+// Hero roles are normalised in the mapper: Strapi still has the long headline in `badgeLabel` and the lede in `title`
+// (spec Q2); once the content moves to the standard roles (cms-spec D1) the same fields fill from badgeLabel/title/subtitle.
 export interface HeroSection {
   type: "hero";
   order: number;
-  eyebrow: string;
-  title: string;
-  titleHighlight: string; // exact substring of `title` rendered via the .text-gradient span
-  subtitle: string;
+  pill: string; // CMS badgeLabel (standard shape); empty while Strapi still holds the headline there
+  headline: string;
+  headlineHighlight: string; // CMS highlightTitle (standard shape); empty → the second sentence is highlighted
+  lede: string;
   primaryCtaLabel: string;
   primaryCtaLink: string;
   secondaryCtaLabel?: string;
   secondaryCtaLink?: string;
-  image: SectionImage | null;
+  chips: string[]; // Strapi: Hero → chips (schema change); empty until added
+  visual: HeroVisualSources | null; // Strapi: Hero → visual (portal card asset); null until uploaded
 }
 
-export interface Blocker {
-  id: string;
-  label: string;
-}
-
+// "Engineering Platforms…" block: header + the before/after diagram asset.
 export interface IntroSection {
   type: "intro";
   order: number;
-  eyebrow: string;
-  title: string;
-  description: string;
-  chipsLabel: string;
-  chips: Blocker[];
+  eyebrow: string; // CMS eyebrow, else the block title
+  title: string; // CMS extraTitle (the H2); empty until filled
+  description: string; // CMS subtitle (first paragraph is the lede)
 }
 
 export interface CapabilityBullet {
@@ -47,17 +46,18 @@ export interface CapabilityBullet {
 export interface Capability {
   id: string;
   order: number;
-  stepLabel: string;
+  stepLabel: string; // CMS categoryLabel (tab label once shortened)
   title: string;
   lede: string;
   note?: string; // optional outcome callout — not every capability has one
+  icon: SectionImage | null; // CMS card image; null until uploaded
   bullets: CapabilityBullet[];
 }
 
 export interface CapabilitiesSection {
   type: "capabilities";
   order: number;
-  eyebrow: string;
+  eyebrow: string; // CMS badgeLabel — empty until filled
   title: string;
   description: string;
   capabilities: Capability[];
@@ -81,6 +81,8 @@ export interface ModernizationStrategy {
   order: number;
   name: string;
   description: string;
+  icon: SectionImage | null;
+  href?: string;
 }
 
 export interface StrategiesSection {
@@ -88,6 +90,9 @@ export interface StrategiesSection {
   order: number;
   eyebrow: string;
   title: string;
+  headline: string; // CMS extraTitle (the H2); empty until filled
+  ctaLabel?: string;
+  ctaLink?: string;
   strategies: ModernizationStrategy[];
 }
 
@@ -103,33 +108,20 @@ export interface WhySection {
   order: number;
   eyebrow: string;
   title: string;
+  headline: string; // CMS extraTitle (the H2); empty until filled
+  lede: string; // CMS subtitle — only used together with `headline`
   tiles: ValuePropositionTile[];
 }
 
-export interface IndustryCard {
-  order: number;
-  icon: SectionImage | null;
-  name: string;
-  description: string;
-  href?: string; // the CMS doesn't currently supply a destination for every industry card
-}
-
-export interface IndustriesSection {
-  type: "industries";
-  order: number;
-  eyebrow: string;
-  title: string;
-  industries: IndustryCard[];
-}
-
-// Plain heading + description block — the "Why Choose TechGrit?" service-detail
-// occurrence, which carries no approachSteps at all.
+// Plain heading + description block — the "Why Choose TechGrit?" service-detail occurrence; chips come from the
+// `PD-whyTechGrit` variant's approachSteps titles.
 export interface OutcomeSection {
   type: "outcome";
   order: number;
   eyebrow?: string;
   heading: string;
   description: string;
+  chips: string[];
 }
 
 export interface FaqItem {
@@ -144,6 +136,8 @@ export interface FaqSection {
   order: number;
   eyebrow: string;
   title: string;
+  ctaLabel?: string; // Strapi: PD-FAQ → ctaLabel / ctaLink
+  ctaLink?: string;
   items: FaqItem[];
 }
 
@@ -166,7 +160,6 @@ export type PlatformEngineeringSection =
   | LifecycleSection
   | StrategiesSection
   | WhySection
-  | IndustriesSection
   | OutcomeSection
   | FaqSection
   | FinalCtaSection;

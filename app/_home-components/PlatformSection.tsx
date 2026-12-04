@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import type { DeliveryEngineData, OrbitVisual } from "@/cms/api/home/delivery-engine";
-import { HomeEyebrow, tgDelay } from "./home-ui";
+import { HomeEyebrow, tgDelay } from "@/components/ui/home-ui";
 
 // S3 · Meet OrbitAI (design: app/_home-light/OrbitAI.tsx). Left: copy + the OrbitAI animation, which ships as
 // CMS assets (DeliveryEngine -> Visual: one GIF/image or video per device size and theme) in the design's

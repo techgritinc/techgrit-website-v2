@@ -7,7 +7,7 @@ import type { NewsletterData } from "@/cms/api/home/newsletter";
 import { submitFormSubmission } from "@/cms/api/form-submissions";
 import { validateEmail, validateName } from "@/lib/validations";
 import Button from "@/components/ui/Button";
-import { HomeEyebrow, tgDelay } from "./home-ui";
+import { HomeEyebrow, tgDelay } from "@/components/ui/home-ui";
 
 // S9 · Webinars + newsletter (design: app/_home-light/Newsletter.tsx). Copy on the left, sign-up card
 // on the right. Field focus = 1.5px orange border + soft ring. Submission unchanged (category "webinar").

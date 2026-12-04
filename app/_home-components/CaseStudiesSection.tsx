@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import type { CaseStudiesData } from "@/cms/api/home/case-studies";
-import { HomeEyebrow, HomeGradLink, tgDelay } from "./home-ui";
+import { HomeEyebrow, HomeGradLink, tgDelay } from "@/components/ui/home-ui";
 
 // S8 · Case studies (design: app/_home-light/CaseStudies.tsx). Featured card (cover metric + copy) and
 // up to three metric cards, one orange accent. Hover: card lifts 4px, border warms, arrow nudges.

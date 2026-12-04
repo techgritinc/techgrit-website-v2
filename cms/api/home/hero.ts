@@ -1,7 +1,9 @@
-import { resolveMediaUrl } from "../../utils/media";
 import type { AnySection, StrapiMedia } from "./shared";
 import type { StrapiStatistic } from "./statistics";
 import { parseStatValue } from "./statistics";
+import { toHeroVisual, type HeroVisualSources, type StrapiHeroVisual } from "../../shared/hero-visual";
+
+export type { HeroVisualSource, HeroVisualSources, StrapiHeroVisual } from "../../shared/hero-visual";
 
 export type StrapiHeroSection = {
   id: number;
@@ -19,19 +21,6 @@ export type StrapiHeroSection = {
   __component: "page-reusable-sections.hero";
 };
 
-export type StrapiHeroVisual = {
-  mobileLight?: StrapiMedia | null;
-  mobileDark?: StrapiMedia | null;
-  tabletLight?: StrapiMedia | null;
-  tabletDark?: StrapiMedia | null;
-  desktopLight?: StrapiMedia | null;
-  desktopDark?: StrapiMedia | null;
-};
-
-/** One file per theme for a device size. */
-export type HeroVisualSource = { light: string; dark: string };
-/** Hero animated visual, one source per device size (phone / tablet / desktop card widths). */
-export type HeroVisualSources = { mobile: HeroVisualSource; tablet: HeroVisualSource; desktop: HeroVisualSource };
 
 export type HeroStat = {
   id: string;
@@ -76,29 +65,6 @@ export function toHeroStats(statistics: StrapiStatistic[] | undefined): HeroStat
       postSuffixClassName: parsed.postSuffix ? "text-amber-light text-stat ml-2" : undefined,
     };
   });
-}
-
-// A theme with no file falls back to the same size's other theme; a size with no files falls back to the
-// nearest size that has one (desktop <-> tablet <-> mobile). Null when the group is empty.
-function toHeroVisual(raw: StrapiHeroSection["visual"]): HeroVisualSources | null {
-  const group = Array.isArray(raw) ? raw[0] : raw;
-  if (!group) return null;
-  const url = (m: StrapiMedia | null | undefined) => (m?.url ? resolveMediaUrl(m.url) : null);
-  const pair = (light: StrapiMedia | null | undefined, dark: StrapiMedia | null | undefined): HeroVisualSource | null => {
-    const l = url(light);
-    const d = url(dark);
-    return l || d ? { light: (l ?? d)!, dark: (d ?? l)! } : null;
-  };
-  const mobile = pair(group.mobileLight, group.mobileDark);
-  const tablet = pair(group.tabletLight, group.tabletDark);
-  const desktop = pair(group.desktopLight, group.desktopDark);
-  const any = desktop ?? tablet ?? mobile;
-  if (!any) return null;
-  return {
-    mobile: mobile ?? tablet ?? any,
-    tablet: tablet ?? desktop ?? any,
-    desktop: desktop ?? tablet ?? any,
-  };
 }
 
 export function toHero(section: StrapiHeroSection, badgeStat: StrapiStatistic | undefined): HeroData {

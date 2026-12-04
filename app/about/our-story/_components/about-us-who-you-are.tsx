@@ -1,6 +1,6 @@
 import type { WhoYouAreSection } from "@/cms/types/our-story-types";
 import { QuestionIcon, WarningCircleIcon } from "@/components/ui/icons";
-import { Statement } from "./statement";
+import { Statement } from "@/components/ui/Statement";
 
 /** "Who you are" (v2): statement, then a bento — situations card, one tile per concern, and a gradient answer cell. */
 export function AboutUsWhoYouAre({ section, alt }: { section: WhoYouAreSection; alt?: boolean }) {

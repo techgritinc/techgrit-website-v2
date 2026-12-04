@@ -1,5 +1,5 @@
 import { fetchCms } from "../fetcher";
-import { mapHeroFields, mapStatistics, mapCtaBanner } from "../../shared/reusable-sections";
+import { mapHeroFields, mapHeroExtras, mapStatistics, mapCtaBanner, mapSectionIcon } from "../../shared/reusable-sections";
 import { mapConnectedSystems } from "../../shared/industry-sections";
 import type {
   StrapiCapabilitiesSection,
@@ -57,6 +57,7 @@ function toHeroSection(section: StrapiHeroSection, order: number): HeroSection {
     primaryCtaLink: fields.primaryCtaLink,
     secondaryCtaLabel: fields.secondaryCtaLabel || undefined,
     secondaryCtaLink: fields.secondaryCtaLink || undefined,
+    ...mapHeroExtras(section),
     image: fields.image,
   };
 }
@@ -144,7 +145,7 @@ function toAppliedAiSection(section: StrapiServiceDetailSection, order: number):
 // `extraTitle` is the plain-text extra card (styled like Orbit AI Ecosystem's "Built for
 // Real-World Engineering" callout); the 5 `approachSteps` split 2 + 3 across the two card rows.
 function toInstitutionalSection(section: StrapiServiceDetailSection, order: number): InstitutionalSection {
-  const cards = section.approachSteps.map((step, index) => ({ order: index + 1, label: step.stepLabel ?? "", title: step.title, description: step.subtitle ?? "" }));
+  const cards = section.approachSteps.map((step, index) => ({ order: index + 1, label: step.stepLabel ?? "", title: step.title, description: step.subtitle ?? "", icon: mapSectionIcon(step.icon) }));
   return {
     type: "institutional",
     order,
@@ -198,6 +199,8 @@ function toFaqSection(section: StrapiFaqSection, order: number): FaqSection {
     eyebrow: section.title,
     title: section.subtitle ?? "",
     items: section.questions.map((q, index) => ({ id: String(q.id), question: q.question, answer: q.answer, defaultOpen: index === 0 })),
+    linkLabel: section.linkLabel ?? "",
+    linkUrl: section.linkUrl ?? "",
   };
 }
 
