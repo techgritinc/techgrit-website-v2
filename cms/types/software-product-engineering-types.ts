@@ -1,3 +1,5 @@
+import type { StrapiHeroVisualField } from "../shared/hero-visual";
+
 export type StrapiImageFormat = {
   url: string;
   width: number;
@@ -28,6 +30,8 @@ export type StrapiSoftwareProductEngineeringHeroSection = {
   badgeLabel: string;
   highlightTitle: string;
   backgroundImage: StrapiMedia[];
+  visual?: StrapiHeroVisualField; // Hero → visual (device × theme animated asset)
+  proofStats?: { id: number; value: string | null; label: string | null }[] | null; // Hero → proofStats
   __component: "page-reusable-sections.hero";
 };
 
@@ -65,6 +69,9 @@ export type StrapiCapabilityCard = {
   subtitle: string;
   structureInfo: StrapiStructureInfo | null;
   features: StrapiFeature[];
+  image?: StrapiMedia[] | null; // stage icon
+  shortLabel?: string | null; // stepper label (planned field)
+  frameworks?: StrapiFeature[] | null; // "Frameworks used" chips (planned field)
 };
 
 export type StrapiModernizationCapabilitiesSection = {
@@ -91,8 +98,11 @@ export type StrapiServiceDetailSection = {
   title: string;
   subtitle: string | null;
   serviceLabel: string | null;
+  highlightTitle?: string | null; // gradient phrase inside the statement (planned field)
   variant: string;
   approachSteps: StrapiApproachStep[];
+  ctaLabel?: string | null;
+  ctaLink?: string | null;
   __component: "page-reusable-sections.service-detail";
 };
 
@@ -107,6 +117,8 @@ export type StrapiSoftwareProductEngineeringFaqSection = {
   title: string;
   subtitle: string | null;
   questions: StrapiFaqQuestion[];
+  ctaLabel?: string | null;
+  ctaLink?: string | null;
   __component: "page-reusable-sections.pd-faq";
 };
 

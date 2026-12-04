@@ -6,7 +6,9 @@ import type {
   StrapiStartupsHeroSection,
   StrapiStartupsPage,
   StrapiStartupsSection,
+  StrapiBlocks,
   StrapiFeature,
+  StrapiHeroChip,
   StrapiMedia,
   StrapiStartupsCapabilitiesSection,
   StrapiStartupsChallengesSection,
@@ -22,6 +24,7 @@ import type {
   GrowthJourneySection,
   GrowthStage,
   HeroSection,
+  HeroStep,
   IntroSection,
   SectionImage,
   StartupsPageContent,
@@ -30,6 +33,7 @@ import type {
   WhoWeHelpSection,
   WhySection,
 } from "@/app/what-we-do/startups/_data/types";
+import { capabilityAnchor } from "@/app/what-we-do/startups/_data/helpers";
 
 const STARTUPS_ENDPOINT = "/api/pages/by-slug/startups";
 
@@ -54,23 +58,50 @@ function toIconImage(media: StrapiMedia | null): SectionImage | null {
   };
 }
 
+// Chips render exactly as the CMS returns them (design parity). Any stray/leftover chip is a content fix in Strapi (cms-spec).
 function toChips(features: StrapiFeature[]): Challenge[] {
-  return features.map((f) => ({ id: String(f.id), label: f.title }));
+  return features.map((f) => ({ id: String(f.id), label: f.title ?? "" }));
+}
+
+/** Plain text of a Strapi rich-text ("blocks") field, or a plain string. */
+function blocksToText(value: StrapiBlocks | string | null | undefined): string {
+  if (!value) return "";
+  if (typeof value === "string") return value.trim();
+  return value
+    .map((block) => (block.children ?? []).map((c) => c.text ?? "").join(""))
+    .join(" ")
+    .trim();
+}
+
+// Hero → chips are the growth staircase: title = step, subtitle = outcome line, description = stage tag, ctaLink = anchor.
+function toHeroSteps(chips: StrapiHeroChip[] | null | undefined): HeroStep[] {
+  return (chips ?? [])
+    .filter((c) => c.title?.trim())
+    .map((c) => ({
+      id: String(c.id),
+      name: c.title.trim(),
+      sub: c.subtitle?.trim() ?? "",
+      stage: blocksToText(c.description),
+      href: c.ctaLink?.trim() ?? "",
+      icon: toIconImage(c.icon ?? null),
+    }));
 }
 
 function toHeroSection(section: StrapiStartupsHeroSection, order: number): HeroSection {
   return {
     type: "hero",
     order,
-    eyebrow: section.badgeLabel,
-    title: section.title,
+    eyebrow: section.badgeLabel ?? "",
+    title: section.title ?? "",
     titleHighlight: section.highlightTitle ?? "",
-    subtitle: section.subtitle,
-    primaryCtaLabel: section.primaryBtnLabel,
-    primaryCtaLink: section.primaryBtnLink,
-    secondaryCtaLabel: section.secondaryBtnLabel ?? undefined,
-    secondaryCtaLink: section.secondaryBtnLink ?? undefined,
-    image: toImage(section.backgroundImage),
+    subtitle: section.subtitle ?? "",
+    primaryCtaLabel: section.primaryBtnLabel ?? "",
+    primaryCtaLink: section.primaryBtnLink ?? "",
+    secondaryCtaLabel: section.secondaryBtnLabel?.trim() || undefined,
+    secondaryCtaLink: section.secondaryBtnLink?.trim() || undefined,
+    steps: toHeroSteps(section.chips),
+    visualCaption: section.visualCaption?.trim() || undefined,
+    capabilityAnchors: [], // filled once every section is mapped (see getStartupsData)
   };
 }
 
@@ -78,26 +109,27 @@ function toIntroSection(section: StrapiStartupsChallengesSection, order: number)
   return {
     type: "intro",
     order,
-    eyebrow: section.eyebrow ?? section.title,
-    title: section.extraTitle ?? section.title,
-    description: section.subtitle,
-    chipsLabel: section.blockers?.name ?? "",
+    eyebrow: section.eyebrow ?? section.title, // same as the design mapper
+    title: section.extraTitle?.trim() ?? "",
+    description: section.subtitle?.trim() ?? "",
+    chipsLabel: section.blockers?.name?.trim() ?? "",
     chips: section.blockers ? toChips(section.blockers.features) : [],
+    ctaLabel: section.ctaLabel?.trim() || undefined,
+    ctaLink: section.ctaLink?.trim() || undefined,
   };
 }
 
-// The first card is visually distinguished on this page (stronger background/border) —
-// a presentational rule applied to whichever card the CMS returns first, not content
-// the CMS supplies itself (Speckit analysis U1, TMS-86-startups).
+// The last stage card is visually highlighted on this page — a presentational rule the component applies by
+// position, not content the CMS supplies.
 function toGrowthJourneySection(section: StrapiStartupsCapabilitiesSection, order: number): GrowthJourneySection {
   const stages: GrowthStage[] = section.capabilityCard.map((card, index) => ({
     id: String(card.id),
     order: index + 1,
     badgeLabel: card.categoryLabel,
-    title: card.title,
-    lede: card.subtitle,
-    bullets: card.features.map((f) => ({ id: String(f.id), text: f.title })),
-    highlighted: index === 0,
+    title: (card.title ?? "").trim(),
+    lede: card.subtitle?.trim() ?? "",
+    bullets: card.features.map((f) => ({ id: String(f.id), text: (f.title ?? "").trim() })),
+    icon: toImage(card.image ?? undefined),
   }));
 
   return {
@@ -105,6 +137,7 @@ function toGrowthJourneySection(section: StrapiStartupsCapabilitiesSection, orde
     order,
     eyebrow: section.badgeLabel ?? "",
     title: section.title,
+    lede: section.subtitle?.trim() ?? "",
     stages,
   };
 }
@@ -114,10 +147,9 @@ function toCapabilitiesSection(section: StrapiStartupsCapabilitiesSection, order
     id: String(card.id),
     order: index + 1,
     stepLabel: card.categoryLabel,
-    title: card.title,
-    lede: card.subtitle,
-    note: card.structureInfo?.description ?? undefined,
-    bullets: card.features.map((f) => ({ id: String(f.id), text: f.title })),
+    title: (card.title ?? "").trim(),
+    lede: card.subtitle?.trim() ?? "",
+    bullets: card.features.map((f) => ({ id: String(f.id), text: (f.title ?? "").trim() })),
   }));
 
   return {
@@ -202,6 +234,8 @@ function toFaqSection(section: StrapiStartupsFaqSection, order: number): FaqSect
     order,
     eyebrow: section.title,
     title: section.subtitle ?? "",
+    ctaLabel: section.ctaLabel?.trim() || undefined,
+    ctaLink: section.ctaLink?.trim() || undefined,
     items: section.questions.map((q, index) => ({
       id: String(q.id),
       question: q.question,
@@ -218,14 +252,15 @@ function toFaqSection(section: StrapiStartupsFaqSection, order: number): FaqSect
 // a secondary button when the CMS has actually labeled one.
 function toCtaSection(section: StrapiStartupsCtaBannerSection, order: number): FinalCtaSection {
   const primaryCtaLink = section.primaryCtaLink ?? section.secondaryCtaLink ?? "";
-  const hasSecondary = Boolean(section.secondaryCtaLabel) && Boolean(section.secondaryCtaLink) && section.secondaryCtaLink !== primaryCtaLink;
+  // A secondary shows whenever the CMS labelled it (the mis-filed-link case has no label). It may legitimately share the primary link.
+  const hasSecondary = Boolean(section.secondaryCtaLabel?.trim() && section.secondaryCtaLink?.trim());
 
   return {
     type: "finalCta",
     order,
-    eyebrow: section.badgeLabel,
+    eyebrow: section.badgeLabel ?? "",
     title: section.title,
-    description: section.subtitle,
+    description: section.subtitle ?? "",
     primaryCtaLabel: section.primaryCtaLabel ?? "",
     primaryCtaLink,
     secondaryCtaLabel: hasSecondary ? section.secondaryCtaLabel! : undefined,
@@ -252,6 +287,14 @@ function toSection(raw: StrapiStartupsSection, order: number): StartupsSection |
   }
 }
 
+// The hero staircase links to capability rows, so its anchors are derived from the capabilities section once every
+// section is mapped.
+function resolveCrossSection(sections: StartupsSection[]): void {
+  const hero = sections.find((s): s is HeroSection => s.type === "hero");
+  const capabilities = sections.find((s): s is CapabilitiesSection => s.type === "capabilities");
+  if (hero && capabilities) hero.capabilityAnchors = capabilities.capabilities.map((c) => capabilityAnchor(c.stepLabel));
+}
+
 // Called directly from the (async) Startups Server Component (await getStartupsData()) —
 // runs on the server for every request, so CMS edits show up on the next page load with
 // no rebuild. Mirrors every sibling "What We Do" page's own fetcher exactly: the dynamic
@@ -273,6 +316,8 @@ export async function getStartupsData(): Promise<StartupsPageContent | null> {
     .filter((section): section is StartupsSection => section !== null);
 
   if (sections.length === 0) return null;
+
+  resolveCrossSection(sections);
 
   return {
     seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription } : null,
