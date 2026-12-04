@@ -2,13 +2,22 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import { ArrowForwardIcon } from "@/components/ui/icons";
 import { tgDelay } from "@/components/ui/home-ui";
 import type { LifecycleSection } from "../_data/types";
-import { CHART_LEDE, CHART_LINK, CHART_SPANS, CHART_STAGES } from "../_data/fallbacks";
 
 // Frameworks span chart (design: software-product-engineering/_light/Frameworks.tsx). Framework names + one-line
-// descriptions come from the CMS lifecycle service-detail block (5 steps); the lede and link come from the block's
-// subtitle and ctaLabel/ctaLink (design copy while empty). Stage columns and which stages each framework spans are
-// diagram structure and stay in _data/fallbacks.ts. From 1140px it is a table; below, one card per framework.
+// descriptions come from the CMS lifecycle service-detail block (5 steps); the lede and link come only from the block's
+// subtitle and ctaLabel/ctaLink (each omitted when empty). From 1140px it is a table; below, one card per framework.
 // CMS descriptions read as continuations ("for product validation…", "to identify…") — drop the lead-in word.
+
+// Diagram structure with no CMS field (not content): the stage columns and which stages each framework spans, in row
+// order (Discovery Sprint, AI IMPACT™, PRISM™, 4D™, OrbitAI™).
+const CHART_STAGES = ["Discover", "Design", "Architect", "Develop", "Quality", "Release", "Enhance"];
+const CHART_SPANS: [number, number][] = [
+  [1, 1],
+  [1, 2],
+  [1, 3],
+  [1, 6],
+  [4, 7],
+];
 const tidy = (d: string) => {
   const t = d.replace(/^(for|to)\s+/i, "").trim();
   return t.charAt(0).toUpperCase() + t.slice(1);
@@ -17,22 +26,19 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 export function SoftwareProductEngineeringLifecycle({ section }: { section: LifecycleSection }) {
   const rows = section.stages.slice(0, CHART_SPANS.length);
-  const link = section.ctaLabel && section.ctaLink ? { label: section.ctaLabel, href: section.ctaLink } : CHART_LINK;
+  const link = section.ctaLabel && section.ctaLink ? { label: section.ctaLabel, href: section.ctaLink } : null;
+  const linkEl = link && (
+    <a href={link.href} className="tg-grad-link inline-flex w-fit items-center gap-2 text-[18px] font-semibold leading-6">
+      <span className="tg-grad-text">{link.label}</span>
+      <ArrowForwardIcon fill="url(#tg-grad-deep-fill)" />
+    </a>
+  );
 
   return (
     <section className="px-(--container-padding) py-[32px] lg:py-[120px]">
-      <SectionHeader
-        eyebrow={section.eyebrow}
-        title={section.title.trim()}
-        lede={section.lede || CHART_LEDE}
-        wide
-        extra={
-          <a href={link.href} className="tg-grad-link inline-flex w-fit items-center gap-2 text-[18px] font-semibold leading-6">
-            <span className="tg-grad-text">{link.label}</span>
-            <ArrowForwardIcon fill="url(#tg-grad-deep-fill)" />
-          </a>
-        }
-      />
+      {/* SectionHeader only shows `extra` under a lede, so a link without a lede is rendered just below the header. */}
+      <SectionHeader eyebrow={section.eyebrow} title={section.title.trim()} lede={section.lede} wide extra={section.lede ? linkEl : undefined} />
+      {!section.lede && linkEl && <div className="mt-4">{linkEl}</div>}
 
       {/* Phones + tablets: the span chart becomes a simple card list */}
       <div className="mt-7 flex flex-col gap-4 md:mt-10 lg:hidden">

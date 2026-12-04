@@ -28,7 +28,7 @@ export function HomeButton({
   variant?: "primary" | "ghost";
   /** "phosphor" = the design's filled Phosphor arrow (service pages); "stroke" = the original line arrow. */
   arrow?: "stroke" | "phosphor";
-  /** Opt-in: a long text label swaps to a short phone variant below 560px (see CtaLabel). Ignored for non-string labels. */
+  /** Opt-in: long (string) labels swap to a short phone variant below 560px (see CtaLabel). */
   shortLabel?: boolean;
 }) {
   return (

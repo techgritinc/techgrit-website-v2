@@ -2,9 +2,8 @@ import type { CSSProperties } from "react";
 import { tgDelay } from "@/components/ui/home-ui";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import type { IntroSection } from "../_data/types";
-import { INTRO_TITLE } from "../_data/fallbacks";
 
-// Intro: centred header + the before/after "shared platform" diagram. H2 = CMS extraTitle, else the design H2; lede = first
+// Intro: centred header + the before/after "shared platform" diagram. H2 = CMS extraTitle (omitted when empty); lede = first
 // CMS paragraph. The diagram is a light, code-built illustration (decision 2026-12-02: kept in code, not a CMS asset), so its
 // labels are fixed design copy here. It is aria-hidden; the sr-only sentence carries the meaning.
 const DIAGRAM_SR =
@@ -25,9 +24,11 @@ export function PlatformEngineeringSharedPlatform({ section }: { section: IntroS
         <p data-tg="fade" className="tg-eyebrow tg-grad-text m-0">
           {section.eyebrow}
         </p>
-        <h2 data-tg="rise" style={tgDelay(80)} className="m-0 text-h2-fluid leading-[1.17] font-bold tracking-[-0.02em] text-primary">
-          {section.title || INTRO_TITLE}
-        </h2>
+        {section.title && (
+          <h2 data-tg="rise" style={tgDelay(80)} className="m-0 text-h2-fluid leading-[1.17] font-bold tracking-[-0.02em] text-primary">
+            {section.title}
+          </h2>
+        )}
         {lede && (
           <p data-tg="rise" style={tgDelay(160)} className="tg-body-l m-0 text-secondary">
             {lede}

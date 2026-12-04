@@ -6,7 +6,6 @@ import HomeMotion from "@/components/ui/HomeMotion";
 import ServiceFaq from "@/components/ui/ServiceFaq";
 import ServiceCtaCard from "@/components/ui/ServiceCtaCard";
 import type { CapabilitiesSection, WhySection } from "./_data/types";
-import { CTA_SECONDARY, FAQ_LINK } from "./_data/fallbacks";
 import { SoftwareProductEngineeringHero } from "./_components/software-product-engineering-hero";
 import { SoftwareProductEngineeringExplorer } from "./_components/software-product-engineering-explorer";
 import { SoftwareProductEngineeringLifecycle } from "./_components/software-product-engineering-lifecycle";
@@ -34,9 +33,8 @@ export default async function SoftwareProductEngineeringPage() {
 
   const capabilities = content.sections.find((s): s is CapabilitiesSection => s.type === "capabilities");
   // The CMS has two "why" blocks: "Why Software Product Engineering?" (5 tiles, no v2 design) and "Why Choose TechGrit?"
-  // (7 steps). Only the latter is in the design — the `PD-whyTechGrit` variant marks it; ≥ 6 steps is the fallback.
-  const whyBlocks = content.sections.filter((s): s is WhySection => s.type === "why");
-  const whyChoose = whyBlocks.find((s) => s.variant === "PD-whyTechGrit") ?? whyBlocks.find((s) => s.tiles.length >= 6);
+  // (7 steps). Only the latter is in the design — the `PD-whyTechGrit` variant marks it, and only that variant renders.
+  const whyChoose = content.sections.find((s): s is WhySection => s.type === "why" && s.variant === "PD-whyTechGrit");
   const firstIntro = content.sections.find((s) => s.type === "intro");
 
   return (
@@ -60,7 +58,7 @@ export default async function SoftwareProductEngineeringPage() {
           case "why":
             return section === whyChoose ? <SoftwareProductEngineeringWhy key={section.order} section={section} /> : null;
           case "faq":
-            return <ServiceFaq key={section.order} section={section} fallbackLink={FAQ_LINK} />;
+            return <ServiceFaq key={section.order} section={section} />;
           case "finalCta":
             return (
               <ServiceCtaCard
@@ -72,7 +70,7 @@ export default async function SoftwareProductEngineeringPage() {
                 secondary={
                   section.secondaryCtaLabel && section.secondaryCtaLink
                     ? { label: section.secondaryCtaLabel, href: section.secondaryCtaLink }
-                    : CTA_SECONDARY
+                    : undefined
                 }
                 dedupeLede
               />

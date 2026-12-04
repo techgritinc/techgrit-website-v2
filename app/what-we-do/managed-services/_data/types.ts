@@ -25,7 +25,7 @@ export interface HeroSection {
   eyebrow: string;
   title: string;
   titleHighlight: string; // exact substring of `title` rendered in the gradient
-  subtitle: string; // CMS paragraph(s); the hero only shows it when it is a short one-sentence lede (see fallbacks.ts)
+  subtitle: string; // CMS paragraph(s), shown as written as the hero lede
   primaryCtaLabel: string;
   primaryCtaLink: string;
   secondaryCtaLabel?: string;
@@ -128,7 +128,7 @@ export interface FaqSection {
   eyebrow: string;
   title: string;
   items: FaqItem[];
-  ctaLabel?: string; // Strapi: PD-FAQ → ctaLabel / ctaLink; absent → hardcoded fallback
+  ctaLabel?: string; // Strapi: PD-FAQ → ctaLabel / ctaLink; absent → the link is omitted
   ctaLink?: string;
 }
 

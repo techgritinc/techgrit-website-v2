@@ -2,20 +2,17 @@ import Image from "next/image";
 import { tgDelay } from "@/components/ui/home-ui";
 import { QuoteFillIcon } from "@/components/ui/icons";
 import type { WhySection } from "../_data/types";
-import { LEGACY_WHY_TITLES, WHY_HIGHLIGHT, WHY_REASONS, WHY_STATEMENT } from "../_data/fallbacks";
+
+// The phrase swept in the gradient — a design rule with no CMS field on this branch (the copy in Strapi must keep it).
+const WHY_HIGHLIGHT = "help it evolve";
 
 // Why TechGrit: eyebrow = CMS `title`, statement = CMS `extraTitle` (leading "We believe" dropped, first letter capitalised,
-// "help it evolve" swept in the gradient). The four reasons are the CMS tiles — except while Strapi still holds the
-// Platform Engineering copy, in which case the design's four reasons apply (spec Q2b; the CMS takes over as soon as the
-// tiles are replaced).
+// "help it evolve" swept in the gradient). The reasons are the CMS tiles (title, description, icon), exactly as entered.
 export function ManagedServicesWhy({ section }: { section: WhySection }) {
-  const text = (section.statement?.trim() || WHY_STATEMENT).replace(/^we believe\s+/i, "").replace(/^./, (c) => c.toUpperCase());
+  const text = (section.statement?.trim() ?? "").replace(/^we believe\s+/i, "").replace(/^./, (c) => c.toUpperCase());
   const i = text.toLowerCase().indexOf(WHY_HIGHLIGHT);
 
-  const legacy = section.tiles.length === 0 || section.tiles.some((t) => LEGACY_WHY_TITLES.test(t.title));
-  const reasons = legacy
-    ? WHY_REASONS.map((r) => ({ key: r.title, title: r.title, description: r.description, src: undefined as string | undefined }))
-    : section.tiles.map((t) => ({ key: `${t.order}`, title: t.title, description: t.description, src: t.icon?.url }));
+  const reasons = section.tiles.map((t) => ({ key: `${t.order}`, title: t.title, description: t.description, src: t.icon?.url }));
 
   return (
     <section className="px-(--container-padding) py-10 sm:py-12 lg:py-[120px]">
@@ -23,22 +20,24 @@ export function ManagedServicesWhy({ section }: { section: WhySection }) {
         <p data-tg="fade" className="tg-eyebrow tg-grad-text m-0">
           {section.eyebrow}
         </p>
-        <div data-tg="rise" style={tgDelay(100)} className="flex flex-col items-center gap-6">
-          <span className="flex" aria-hidden="true">
-            <QuoteFillIcon width={48} height={48} fill="url(#tg-grad-deep-fill)" />
-          </span>
-          <h2 className="m-0 text-statement leading-[1.0625] font-bold tracking-[-0.02em] text-primary">
-            {i === -1 ? (
-              text
-            ) : (
-              <>
-                {text.slice(0, i)}
-                <span className="tg-sweep">{text.slice(i, i + WHY_HIGHLIGHT.length)}</span>
-                {text.slice(i + WHY_HIGHLIGHT.length)}
-              </>
-            )}
-          </h2>
-        </div>
+        {text && (
+          <div data-tg="rise" style={tgDelay(100)} className="flex flex-col items-center gap-6">
+            <span className="flex" aria-hidden="true">
+              <QuoteFillIcon width={48} height={48} fill="url(#tg-grad-deep-fill)" />
+            </span>
+            <h2 className="m-0 text-statement leading-[1.0625] font-bold tracking-[-0.02em] text-primary">
+              {i === -1 ? (
+                text
+              ) : (
+                <>
+                  {text.slice(0, i)}
+                  <span className="tg-sweep">{text.slice(i, i + WHY_HIGHLIGHT.length)}</span>
+                  {text.slice(i + WHY_HIGHLIGHT.length)}
+                </>
+              )}
+            </h2>
+          </div>
+        )}
       </div>
 
       <ul className="tg-ms-reasons">

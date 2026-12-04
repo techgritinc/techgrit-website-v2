@@ -24,7 +24,7 @@ export interface HeroSection {
   secondaryCtaLabel?: string;
   secondaryCtaLink?: string;
   image: SectionImage | null;
-  chips?: string[]; // Strapi: Hero → chips (planned field); empty → design fallback
+  chips?: string[]; // Strapi: Hero → chips (features.title); empty → the chip row is omitted
   visual?: HeroVisualSources | null; // Strapi: Hero → visual (desktop >= 768, mobile < 768); null until uploaded
 }
 
@@ -50,7 +50,7 @@ export interface IntroSection {
   chipsLabel: string;
   chips: Blocker[];
   highlight?: string; // Strapi: modernization-challenges → highlightTitle (gradient phrase)
-  requirements?: Requirement[]; // empty → design fallback columns
+  requirements?: Requirement[]; // blockers.features; empty → the requirement columns are omitted
 }
 
 export interface CapabilityBullet {
@@ -67,7 +67,7 @@ export interface Capability {
   note?: string; // optional framework/outcome callout — not every capability has one
   bullets: CapabilityBullet[];
   icon?: SectionImage | null; // Strapi: capabilityCard → image
-  shortLabel?: string; // Strapi: capabilityCard → shortLabel (planned) — the layer kicker
+  shortLabel?: string; // Strapi: capabilityCard → shortLabel — the layer kicker; empty → omitted
 }
 
 export interface CapabilitiesSection {
@@ -76,8 +76,7 @@ export interface CapabilitiesSection {
   eyebrow: string;
   title: string;
   description: string;
-  hasEyebrowField?: boolean; // true once badgeLabel is filled: eyebrow = badgeLabel, heading = title, lede = description
-  footnote?: string; // Strapi: PD-ModernizationCapabilities → footnote (planned) — the loop pill
+  footnote?: string; // Strapi: PD-ModernizationCapabilities → footnote — the loop pill; empty → omitted
   capabilities: Capability[];
 }
 
@@ -108,8 +107,7 @@ export interface StrategiesSection {
   order: number;
   eyebrow: string;
   title: string;
-  hasEyebrowField?: boolean; // true once serviceLabel is filled: eyebrow = serviceLabel, heading = title
-  ctaLabel?: string; // Strapi: ServiceDetail → ctaLabel / ctaLink
+  ctaLabel?: string; // Strapi: ServiceDetail → ctaLabel / ctaLink; empty → the header link is omitted
   ctaLink?: string;
   strategies: ModernizationStrategy[];
 }
@@ -127,7 +125,6 @@ export interface WhySection {
   order: number;
   eyebrow: string;
   title: string;
-  hasEyebrowField?: boolean; // true once serviceLabel is filled: eyebrow = serviceLabel, heading = title, lede = lede
   lede?: string;
   tiles: ValuePropositionTile[];
 }

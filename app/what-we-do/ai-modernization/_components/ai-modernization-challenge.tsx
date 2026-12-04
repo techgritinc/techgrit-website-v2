@@ -1,20 +1,15 @@
 import { ArrowRightIcon, CircleCheckIcon, XCircleIcon } from "@/components/ui/icons";
 import { tgDelay } from "@/components/ui/home-ui";
 import type { IntroSection } from "../_data/types";
-import { CHALLENGE_COLUMN_TITLES } from "../_data/fallbacks";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 // Left column = first "modernization-challenges" block (the blockers), right column = the second block
-// (what the approach delivers). Column titles come from each block's `title` once the CMS eyebrow is filled; fixed copy before.
+// (what the approach delivers). The section header eyebrow is block 1's CMS `eyebrow`; each column's title is its own block's CMS `title`.
 const stripColon = (s: string) => s.replace(/[:：]\s*$/, "");
 
 export function AiModernizationChallenge({ challenge, approach }: { challenge: IntroSection; approach?: IntroSection }) {
-  // Once block 1 has its `eyebrow` filled, the section header takes that eyebrow and each block's `title` becomes its
-  // column title (the new content model). Until then the old model applies: `title` is the header eyebrow and the
-  // column titles come from the fallback — so the two never change out of step.
-  const cmsTitles = challenge.hasEyebrowField;
-  const legacyTitle = (cmsTitles && challenge.title.trim()) || CHALLENGE_COLUMN_TITLES.legacy;
-  const approachTitle = (cmsTitles && approach?.title.trim()) || CHALLENGE_COLUMN_TITLES.approach;
+  const legacyTitle = challenge.columnTitle.trim();
+  const approachTitle = approach?.columnTitle.trim() ?? "";
   return (
     <section className="px-(--container-padding) py-8 lg:py-[120px]">
       <SectionHeader wide eyebrow={challenge.eyebrow} title={challenge.title} lede={challenge.description} />
@@ -58,7 +53,7 @@ function Column({ eyebrow, title, rows, tone }: { eyebrow: string; title: string
     <div className={`flex min-w-0 flex-1 flex-col px-6 pb-8 pt-10 sm:px-14 sm:pb-10 sm:pt-12 ${approach ? "tg-am-approach" : ""}`}>
       <div className="flex flex-col gap-2 pb-6">
         <p className={`tg-eyebrow ${approach ? "tg-grad-text" : "text-muted"}`}>{eyebrow}</p>
-        <p className={`tg-h3 ${approach ? "text-primary" : "text-secondary"}`}>{title}</p>
+        {title && <p className={`tg-h3 ${approach ? "text-primary" : "text-secondary"}`}>{title}</p>}
       </div>
       {rows.map((label, i) => (
         <div

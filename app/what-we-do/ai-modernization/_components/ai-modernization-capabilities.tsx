@@ -5,7 +5,6 @@ import Image from "next/image";
 import { tgDelay } from "@/components/ui/home-ui";
 import { ArrowRightIcon, ArrowUpRightIcon, SparkleIcon } from "@/components/ui/icons";
 import type { CapabilitiesSection, ModernizationCapability } from "../_data/types";
-import { SERVICE_ICON_FALLBACKS, SERVICE_INSIGHT_FALLBACK } from "../_data/fallbacks";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { sentenceLines } from "./ai-modernization-section-header";
 
@@ -25,11 +24,14 @@ function splitLede(lede: string) {
   return { text: m[1].trim(), cue: m[2].trim() || "What's included" };
 }
 
-function ServiceIcon({ cap, size }: { cap: ModernizationCapability; size: number }) {
-  // CMS card image first; the design icon (by card position) is a placeholder until the images are uploaded.
-  const src = cap.icon?.url ?? SERVICE_ICON_FALLBACKS[cap.order - 1];
-  if (!src) return null;
-  return <Image src={src} alt="" width={size} height={size} unoptimized className="tg-am-svc-icon" style={{ width: size, height: size }} />;
+/** The card's CMS image on its gradient circle. Rendered only when the CMS supplies the image — no circle otherwise. */
+function ServiceIcon({ cap, size, circleClassName }: { cap: ModernizationCapability; size: number; circleClassName: string }) {
+  if (!cap.icon) return null;
+  return (
+    <span className={`flex shrink-0 items-center justify-center rounded-full bg-brand-70 ${circleClassName}`}>
+      <Image src={cap.icon.url} alt="" width={size} height={size} unoptimized className="tg-am-svc-icon" style={{ width: size, height: size }} />
+    </span>
+  );
 }
 
 export function AiModernizationCapabilities({ section }: { section: CapabilitiesSection }) {
@@ -80,9 +82,7 @@ export function AiModernizationCapabilities({ section }: { section: Capabilities
           return (
             <article key={c.id} className="flex flex-col gap-4 rounded-[24px] border border-border-faint bg-ink-card p-5 sm:p-8">
               <div className="flex items-center gap-4">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-70">
-                  <ServiceIcon cap={c} size={24} />
-                </span>
+                <ServiceIcon cap={c} size={24} circleClassName="size-12" />
                 <div className="flex min-w-0 flex-col gap-1">
                   <p className="tg-mono-label text-muted">
                     Service {st.n} of {total}
@@ -158,9 +158,7 @@ export function AiModernizationCapabilities({ section }: { section: Capabilities
             className="tg-am-panel relative flex h-full flex-col gap-6 p-6 sm:p-12 md:gap-8"
           >
             <div className="flex items-center gap-5">
-              <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand-70">
-                <ServiceIcon cap={cap} size={32} />
-              </span>
+              <ServiceIcon cap={cap} size={32} circleClassName="h-16 w-16" />
               <div className="flex min-w-0 flex-col gap-1">
                 <p className="tg-mono-label text-muted">
                   Service {step.n} of {total}
@@ -180,10 +178,12 @@ export function AiModernizationCapabilities({ section }: { section: Capabilities
               ))}
             </ul>
 
-            <div className="flex items-center gap-4 rounded-2xl border border-border-orange-35 bg-overlay-orange-08 p-5">
-              <SparkleIcon width={24} height={24} className="shrink-0" fill="url(#tg-grad-deep-fill)" />
-              <p className="tg-body-s min-w-0 flex-1 text-primary">{cap.note ?? SERVICE_INSIGHT_FALLBACK}</p>
-            </div>
+            {cap.note && (
+              <div className="flex items-center gap-4 rounded-2xl border border-border-orange-35 bg-overlay-orange-08 p-5">
+                <SparkleIcon width={24} height={24} className="shrink-0" fill="url(#tg-grad-deep-fill)" />
+                <p className="tg-body-s min-w-0 flex-1 text-primary">{cap.note}</p>
+              </div>
+            )}
 
             <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-border-faint pt-6">
               <div className="flex items-center gap-[6px]" role="presentation">

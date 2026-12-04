@@ -1,18 +1,18 @@
 import Image from "next/image";
 import { tgDelay } from "@/components/ui/home-ui";
 import type { WhySection } from "../_data/types";
-import { WHY_HIGHLIGHT, WHY_STATEMENT_FALLBACK } from "../_data/fallbacks";
 
 // Why TechGrit (design: software-product-engineering/_light/WhyList.tsx). The CMS "Why Choose TechGrit?" block has 7
 // steps: the first six are the numbered reasons (with their CMS icons), the last is the statement headline (title)
-// and sub-line (subtitle). The gradient phrase is the block's highlightTitle (design phrase while empty); if the copy
-// no longer contains it the statement renders without a highlight.
+// and sub-line (subtitle). The gradient phrase is the block's highlightTitle (CMS only: no highlight when empty); if
+// the copy no longer contains it the statement renders without a highlight.
 
 export function SoftwareProductEngineeringWhy({ section }: { section: WhySection }) {
   const statement = section.tiles.length > 6 ? section.tiles[section.tiles.length - 1] : undefined;
   const reasons = statement ? section.tiles.slice(0, section.tiles.length - 1) : section.tiles;
   const title = (statement?.title ?? "").trim().replace(/\.$/, "");
-  const HIGHLIGHT = (section.highlight || WHY_HIGHLIGHT).trim().replace(/[.s]+$/, "").toLowerCase();
+  const HIGHLIGHT = (section.highlight ?? "").trim().replace(/[.s]+$/, "").toLowerCase();
+  const subline = statement?.description?.trim();
   const i = HIGHLIGHT ? title.toLowerCase().indexOf(HIGHLIGHT) : -1;
 
   return (
@@ -35,9 +35,11 @@ export function SoftwareProductEngineeringWhy({ section }: { section: WhySection
               )}
             </h2>
           )}
-          <p data-tg="rise" style={tgDelay(160)} className="tg-body-s max-w-[480px] text-secondary">
-            {statement?.description?.trim() || WHY_STATEMENT_FALLBACK}
-          </p>
+          {subline && (
+            <p data-tg="rise" style={tgDelay(160)} className="tg-body-s max-w-[480px] text-secondary">
+              {subline}
+            </p>
+          )}
         </div>
 
         <ol className="m-0 min-w-0 flex-1 list-none border-t border-border-12 p-0">

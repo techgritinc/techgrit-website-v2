@@ -46,11 +46,10 @@ export default function HomeHeroTitle({
     return () => window.removeEventListener("resize", apply);
   }, []);
 
+  const base = fluid ? "tg-display text-hero-fluid leading-[1.0625]" : hero ? "tg-display leading-[1.0625]" : "tg-display";
+
   return (
-    <h1
-      ref={ref}
-      className={`${fluid ? "tg-display text-hero-fluid leading-[1.0625]" : hero ? "tg-display leading-[1.0625]" : "tg-display"} ${sizeClass}`.trim()}
-    >
+    <h1 ref={ref} className={`${base} ${sizeClass}`.trim()}>
       {parts.map((part, pi) => (
         <Fragment key={pi}>
           {part.breakBefore && <br />}

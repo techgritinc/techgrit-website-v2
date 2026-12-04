@@ -1529,7 +1529,8 @@ export function ArrowUpRightIcon({ width = 16, height = 16, fill = "currentColor
   );
 }
 
-/** Phosphor "arrows-clockwise" (regular) — Data & AI Engineering "continuous intelligence" loop pill. */
+/** Phosphor "arrows-clockwise" (regular) — Data & AI Engineering "continuous intelligence" loop pill (default 20px) and the
+ * Managed Services lifecycle caption (which passes an explicit 16px). */
 export function ArrowsClockwiseIcon({ width = 20, height = 20, fill = "currentColor", ...props }: IconProps) {
   return (
     <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
@@ -1646,4 +1647,3 @@ export function UsersThreeIcon({ width = 24, height = 24, fill = "currentColor",
     </svg>
   );
 }
-

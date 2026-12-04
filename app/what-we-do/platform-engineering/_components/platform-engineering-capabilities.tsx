@@ -5,18 +5,15 @@ import Image from "next/image";
 import { tgDelay } from "@/components/ui/home-ui";
 import { ArrowRightIcon, CircleCheckIcon } from "@/components/ui/icons";
 import type { Capability, CapabilitiesSection, LifecycleSection } from "../_data/types";
-import {
-  CAPABILITIES_EYEBROW,
-  CAPABILITIES_LEDE,
-  CAPABILITIES_TITLE,
-  CAPABILITY_SHORT_LABELS,
-  CAPABILITY_STEP_OF,
-} from "../_data/fallbacks";
 
-// Capabilities, segmented tabs (>= 1140px) + one panel; stacked cards below. Capability title / lede / outcome / bullets,
-// tab labels (`categoryLabel`) and icons (card `image`) come from the CMS; journey tags come from the lifecycle block's
-// step names (the lifecycle block no longer renders as its own section). Roving tabindex, arrow/Home/End keys.
-// The CMS lede ends with a stray "Capabilities" heading word, which is stripped.
+// Capabilities, segmented tabs (>= 1140px) + one panel; stacked cards below. Header (badgeLabel / title / subtitle),
+// capability title / lede / outcome / bullets, tab labels (`categoryLabel`) and icons (card `image`) all come from the CMS,
+// each omitted when empty; journey tags come from the lifecycle block's step names (the lifecycle block no longer renders as
+// its own section). Roving tabindex, arrow/Home/End keys. The CMS lede ends with a stray "Capabilities" heading word, which
+// is stripped.
+// Design rule with no CMS field: which lifecycle step each of the six capabilities belongs to (capability index ->
+// lifecycle step index); applied only when there are exactly six capabilities, otherwise the position is used.
+const CAPABILITY_STEP_OF = [0, 1, 2, 2, 4, 3];
 const clean = (s: string) => s.replace(/\s*Capabilities\s*$/i, "").trim();
 const stepName = (s: string) => s.replace(/^Platform\s+/i, "").trim();
 
@@ -60,14 +57,11 @@ export function PlatformEngineeringCapabilities({ section, lifecycle }: { sectio
 
   if (!caps.length) return null;
 
-  // Header: the CMS values win once `badgeLabel` is filled (title/subtitle then carry the new H2/lede); until then
-  // the CMS title is the eyebrow and the design H2 / lede show — so the three never change out of step.
-  const headerFromCms = Boolean(section.eyebrow.trim());
-  const eyebrow = headerFromCms ? section.eyebrow : section.title || CAPABILITIES_EYEBROW;
-  const title = headerFromCms ? section.title : CAPABILITIES_TITLE;
-  const lede = headerFromCms ? section.description || CAPABILITIES_LEDE : CAPABILITIES_LEDE;
+  const eyebrow = section.eyebrow.trim();
+  const title = section.title.trim();
+  const lede = section.description.trim();
 
-  const labelOf = (i: number) => caps[i].stepLabel.trim() || CAPABILITY_SHORT_LABELS[i] || caps[i].title;
+  const labelOf = (i: number) => caps[i].stepLabel.trim() || caps[i].title;
   const stages = lifecycle?.stages ?? [];
   const journeyOf = (i: number) => {
     const idx = caps.length === CAPABILITY_STEP_OF.length ? CAPABILITY_STEP_OF[i] : i;
@@ -94,21 +88,27 @@ export function PlatformEngineeringCapabilities({ section, lifecycle }: { sectio
   return (
     <section id="capabilities" className="tg-band px-(--container-padding) py-10 sm:py-12 lg:py-[120px]">
       <div className="mx-auto flex max-w-[860px] flex-col items-center gap-5 text-center">
-        <p data-tg="fade" className="tg-eyebrow tg-grad-text m-0">
-          {eyebrow}
-        </p>
-        <h2 data-tg="rise" style={tgDelay(80)} className="m-0 text-h2-fluid leading-[1.17] font-bold tracking-[-0.02em] text-primary">
-          {title}
-        </h2>
-        <p data-tg="rise" style={tgDelay(160)} className="tg-body-l m-0 text-secondary">
-          {lede}
-        </p>
+        {eyebrow && (
+          <p data-tg="fade" className="tg-eyebrow tg-grad-text m-0">
+            {eyebrow}
+          </p>
+        )}
+        {title && (
+          <h2 data-tg="rise" style={tgDelay(80)} className="m-0 text-h2-fluid leading-[1.17] font-bold tracking-[-0.02em] text-primary">
+            {title}
+          </h2>
+        )}
+        {lede && (
+          <p data-tg="rise" style={tgDelay(160)} className="tg-body-l m-0 text-secondary">
+            {lede}
+          </p>
+        )}
       </div>
 
       {/* Desktop: segmented tabs + one panel */}
       <div className="mt-8 hidden md:mt-12 lg:block">
         <div data-tg="fade" style={tgDelay(200)} className="flex justify-center">
-          <div ref={tabsRef} role="tablist" aria-label={section.title || CAPABILITIES_TITLE} className="tg-pe-tabs">
+          <div ref={tabsRef} role="tablist" aria-label={title || "Capabilities"} className="tg-pe-tabs">
             <span ref={pillRef} aria-hidden="true" className="tg-pe-pill" />
             {caps.map((c, i) => (
               <button

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import type { DeliveryEngineData } from "@/cms/api/home/delivery-engine";
-import { ORBIT_FALLBACK } from "./cms-gaps";
 import { HomeEyebrow, tgDelay } from "@/components/ui/home-ui";
 
 // S3 · Meet OrbitAI (design: app/_home-light/OrbitAI.tsx). Left: copy + the OrbitAI animation, which ships as
@@ -42,23 +41,16 @@ export default function PlatformSection({ data }: { data: DeliveryEngineData }) 
           {data.subtitle}
         </p>
 
-        {/* Same slot as the design's orbit drawing: 448px square, scaled down to the column width on narrow screens. */}
-        <div data-tg="settle" className="mt-2 flex w-full justify-center lg:justify-start" aria-hidden="true">
-          <div className="relative aspect-square w-full max-w-[448px]">
-            {visual ? (
-              <>
-                <OrbitMedia src={visual.light.url} isVideo={visual.light.isVideo} themeClass="tg-theme-light-only" />
-                <OrbitMedia src={visual.dark.url} isVideo={visual.dark.isVideo} themeClass="tg-theme-dark-only" />
-              </>
-            ) : (
-              <>
-                {/* TODO(cms): remove once the OrbitAI animations are published in Strapi. */}
-                <OrbitMedia src={ORBIT_FALLBACK.light} isVideo={false} themeClass="tg-theme-light-only" />
-                <OrbitMedia src={ORBIT_FALLBACK.dark} isVideo={false} themeClass="tg-theme-dark-only" />
-              </>
-            )}
+        {/* Same slot as the design's orbit drawing: 448px square, scaled down to the column width on narrow screens.
+            Rendered only when the CMS supplies the animation files. */}
+        {visual && (
+          <div data-tg="settle" className="mt-2 flex w-full justify-center lg:justify-start" aria-hidden="true">
+            <div className="relative aspect-square w-full max-w-[448px]">
+              <OrbitMedia src={visual.light.url} isVideo={visual.light.isVideo} themeClass="tg-theme-light-only" />
+              <OrbitMedia src={visual.dark.url} isVideo={visual.dark.isVideo} themeClass="tg-theme-dark-only" />
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       <div className="min-w-0 flex-1 border-t border-border-14">
