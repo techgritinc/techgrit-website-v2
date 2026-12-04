@@ -2575,6 +2575,48 @@
   @media (min-width: 560px) { .tg-row.tg-row-lg { padding: 28px 8px; } }
 }
 
+@layer components {
+  /* Industries (Construction): challenge/node row (design: .ind-pain). Border = --color-border (design ink 10%). */
+  .tg-pain {
+    display: flex; align-items: center; gap: 14px; padding: 18px 22px; border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border); background: var(--tg-bg-surface);
+    transition: transform 150ms var(--ease-standard), border-color 150ms var(--ease-standard);
+  }
+  .tg-pain:hover { transform: translateX(-4px); border-color: var(--color-orange); }
+
+  /* Lifecycle hub (design: .ind-hub / .ind-core / .ind-nw / .ind-node). Ported from industries/_light/ind.css; keyframe renamed tgpop. */
+  .tg-hub { position: relative; }
+  .tg-hub-line { stroke: var(--color-border-orange-45); stroke-width: 1.5; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
+  .tg-core {
+    position: absolute; left: 50%; top: 50%; width: 180px; height: 180px; transform: translate(-50%, -50%);
+    display: grid; place-items: center; text-align: center; border-radius: 50%;
+    background: var(--gradient-brand-70); color: var(--color-badge-text); box-shadow: var(--shadow-btn-hover); padding: 20px;
+  }
+  /* Design renders the core label at white 72% (its global p colour wins over the card colour) — matched exactly. */
+  .tg-core p, .tg-core-card p, .tg-on-orange p { color: rgb(255 255 255 / var(--opacity-72)); }
+  .tg-on-orange h3 { color: rgb(255 255 255); }
+  .tg-nw { position: absolute; transform: translate(-50%, -50%); }
+  .tg-hubnode {
+    display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-orange-40); background: var(--tg-bg-surface);
+    font: 500 17px/24px var(--font-body); color: var(--color-text-primary); white-space: nowrap;
+    transition: border-color 150ms var(--ease-standard), transform 150ms var(--ease-standard), box-shadow 150ms var(--ease-standard);
+  }
+  /* One-off decorative glow (design .ind-node:hover: accent 16%, 0 8px 24px) — single use, so kept literal rather than a token. */
+  .tg-hubnode:hover { border-color: var(--color-orange); transform: translateY(-2px); box-shadow: 0 8px 24px rgb(var(--tg-accent-tint-rgb) / 0.16); }
+  @keyframes tgpop { from { opacity: 0; transform: scale(0.6); } }
+  [data-tg][data-in] .tg-core { animation: tgpop 500ms var(--ease-enter) backwards; }
+  [data-tg][data-in] .tg-hubnode { animation: tgpop 450ms var(--ease-enter) calc(300ms + var(--i, 0) * 70ms) backwards; }
+  [data-tg][data-in] .tg-hub-line { animation: tgnavin 600ms linear 200ms backwards; }
+  .tg-js [data-tg]:not([data-in]) .tg-core, .tg-js [data-tg]:not([data-in]) .tg-hubnode, .tg-js [data-tg]:not([data-in]) .tg-hub-line { opacity: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tg-pain:hover, .tg-hubnode:hover { transform: none; }
+    [data-tg][data-in] .tg-core, [data-tg][data-in] .tg-hubnode, [data-tg][data-in] .tg-hub-line { animation: none; }
+    .tg-js [data-tg]:not([data-in]) .tg-core, .tg-js [data-tg]:not([data-in]) .tg-hubnode, .tg-js [data-tg]:not([data-in]) .tg-hub-line { opacity: 1; }
+  }
+}
+
 /* ----------------------------------------------------------
  * v2 WHAT WE DO · AI-ACCELERATED MODERNIZATION — app/what-we-do/ai-modernization/_components/*
  * (specs/v2-revamp/ai-accelerated-modernization). Ported from the design repo's
