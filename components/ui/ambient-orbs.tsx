@@ -84,6 +84,9 @@ export function AmbientOrbs() {
   // 141-146) — same geometry/opacities as the shared /what-we-do/ set below, but with a violet
   // second orb (matching that reference file exactly) instead of blue. Checked before the shared
   // /what-we-do/ branch so it matches first for this one route.
+  // v2 AI-Accelerated Modernization is a flat light/dark surface with its own section glows — no orbs.
+  if (pathname?.startsWith("/what-we-do/ai-modernization")) return null;
+
   if (pathname === "/what-we-do/managed-services/") {
     return (
       <div key="managed-services" aria-hidden="true" className="bg-ambient-orbs fixed inset-0 z-0 pointer-events-none">

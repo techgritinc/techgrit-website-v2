@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import type { BlogSectionData } from "@/cms/api/home/blog-section";
-import { HomeEyebrow, HomeGradLink, tgDelay } from "./home-ui";
+import { HomeEyebrow, HomeGradLink, tgDelay } from "@/components/ui/home-ui";
 
 // S10 · From the blog (design: app/_home-light/BlogTeasers.tsx). Phones: a snap carousel that bleeds to
 // the screen edge; 2 columns from sm, 3 from lg. Card hover: image scales, title turns gradient, arrow nudges.

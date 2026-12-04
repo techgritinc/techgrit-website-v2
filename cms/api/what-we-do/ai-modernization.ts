@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { fetchCms } from "../fetcher";
 import { resolveMediaUrl } from "../../utils/media";
+import { toHeroVisual } from "../../shared/hero-visual";
 import type {
   StrapiAiModernizationCtaBannerSection,
   StrapiAiModernizationFaqSection,
@@ -72,19 +73,22 @@ function toHeroSection(section: StrapiAiModernizationHeroSection, order: number)
     secondaryCtaLabel: section.secondaryBtnLabel ?? undefined,
     secondaryCtaLink: section.secondaryBtnLink ?? undefined,
     image: toImage(section.backgroundImage),
+    visual: toHeroVisual(section.visual),
+    proofStats: (section.proofStats ?? [])
+      .filter((p): p is typeof p & { value: string; label: string } => Boolean(p.value?.trim() && p.label?.trim()))
+      .map((p) => ({ value: p.value.trim(), label: p.label.trim() })),
   };
 }
 
-// The CMS's own `title` field for this component reads as a short label ("Modernization
-// Is More Than Migration") rather than a full headline, while `extraTitle` carries the
-// punchy declarative sentence the reference design puts in the big H2 — so title→eyebrow,
-// extraTitle→heading, subtitle→paragraph, matching content length/role rather than field
-// names 1:1. `eyebrow` itself is null on both occurrences this component has shipped with.
+// `extraTitle` carries the punchy declarative sentence the reference design puts in the big H2 (extraTitle→heading,
+// subtitle→paragraph). The block's `eyebrow` is the section-header eyebrow (block 1) and its own `title` is the comparison
+// column title ("The legacy reality" / "The TechGrit approach") — each read from its own field, no cross-field backfill.
 function toIntroSection(section: StrapiModernizationChallengesSection, order: number): IntroSection {
   return {
     type: "intro",
     order,
-    eyebrow: section.eyebrow ?? section.title,
+    eyebrow: section.eyebrow ?? "",
+    columnTitle: section.title,
     title: section.extraTitle,
     description: section.subtitle,
     blockersLabel: section.blockers.name,
@@ -99,7 +103,8 @@ function toCapabilitiesSection(section: StrapiModernizationCapabilitiesSection, 
     stepLabel: card.categoryLabel,
     title: card.title,
     lede: card.subtitle,
-    note: card.structureInfo?.description,
+    note: card.note || card.structureInfo?.description || undefined,
+    icon: toImage(card.image ?? undefined),
     bullets: card.features.map((f) => ({ id: String(f.id), text: f.title })),
   }));
 
@@ -133,6 +138,7 @@ function toStrategiesSection(section: StrapiServiceDetailSection, order: number)
     order,
     eyebrow: section.serviceLabel ?? "",
     title: section.title,
+    description: section.subtitle ?? "",
     strategies: section.approachSteps.map((step, index) => ({
       order: index + 1,
       name: step.title,
@@ -154,6 +160,8 @@ function toWhySection(section: StrapiServiceDetailSection, order: number): WhySe
     order,
     eyebrow: section.serviceLabel ?? "",
     title: section.title,
+    image: toImage(section.image ?? undefined),
+    visual: toHeroVisual(section.visual),
     tiles,
   };
 }
@@ -164,12 +172,25 @@ function toIndustriesSection(section: StrapiServiceDetailSection, order: number)
     order,
     eyebrow: section.serviceLabel ?? "",
     title: section.title,
+    description: section.subtitle ?? "",
     industries: section.approachSteps.map((step, index) => ({
       order: index + 1,
       icon: toIconImage(step.icon),
       name: step.title,
       description: step.subtitle ?? "",
+      href: step.link?.trim() || undefined,
     })),
+  };
+}
+
+// "Why TechGrit?" authored with the `PD-whyTechGrit` variant: label → serviceLabel, chips → approachSteps titles,
+// closing note → extraTitle. Folded into the closing CTA like the legacy text-only occurrence below.
+function toWhyTechGritSection(section: StrapiServiceDetailSection, order: number): OutcomeSection {
+  return {
+    ...toOutcomeSection(section, order),
+    chipsLabel: section.serviceLabel?.trim() || undefined,
+    chips: section.approachSteps.map((s) => s.title?.trim()).filter(Boolean),
+    note: section.extraTitle?.trim() || undefined,
   };
 }
 
@@ -196,6 +217,8 @@ function toServiceDetailSection(section: StrapiServiceDetailSection, order: numb
       return section.approachSteps.length > 0 ? toWhySection(section, order) : toOutcomeSection(section, order);
     case "PD-IndustriesWeModernize":
       return toIndustriesSection(section, order);
+    case "PD-whyTechGrit":
+      return toWhyTechGritSection(section, order);
     default:
       return null;
   }
@@ -210,6 +233,8 @@ function toFaqSection(section: StrapiAiModernizationFaqSection, order: number): 
     order,
     eyebrow: section.title,
     title: section.subtitle ?? "",
+    ctaLabel: section.ctaLabel?.trim() || undefined,
+    ctaLink: section.ctaLink?.trim() || undefined,
     items: section.questions.map((q, index) => ({
       id: String(q.id),
       question: q.question,
@@ -222,10 +247,10 @@ function toFaqSection(section: StrapiAiModernizationFaqSection, order: number): 
 // The CTA banner's `primaryCtaLink` has shipped as null while the real destination
 // landed in `secondaryCtaLink` (with `secondaryCtaLabel` also null) — a swapped-field
 // CMS data quirk, same category as `normalizeCta()` in cms/api/insights/webinar.ts.
-// Falls back to the mis-filed link, then to /contact-us/ if genuinely nothing is set;
-// only renders a secondary button when the CMS has actually labeled one.
+// Uses the mis-filed link when the primary one is null; with nothing set the link stays empty and the button is omitted.
+// Only renders a secondary button when the CMS has actually labeled one.
 function toCtaSection(section: StrapiAiModernizationCtaBannerSection, order: number): FinalCtaSection {
-  const primaryCtaLink = section.primaryCtaLink ?? section.secondaryCtaLink ?? "/contact-us/";
+  const primaryCtaLink = section.primaryCtaLink ?? section.secondaryCtaLink ?? "";
   const hasSecondary = Boolean(section.secondaryCtaLabel) && Boolean(section.secondaryCtaLink) && section.secondaryCtaLink !== primaryCtaLink;
 
   return {
@@ -234,7 +259,7 @@ function toCtaSection(section: StrapiAiModernizationCtaBannerSection, order: num
     eyebrow: section.badgeLabel,
     title: section.title,
     description: section.subtitle,
-    primaryCtaLabel: section.primaryCtaLabel ?? "Get in touch",
+    primaryCtaLabel: section.primaryCtaLabel ?? "",
     primaryCtaLink,
     secondaryCtaLabel: hasSecondary ? section.secondaryCtaLabel! : undefined,
     secondaryCtaLink: hasSecondary ? section.secondaryCtaLink! : undefined,
@@ -287,9 +312,7 @@ export const getAiModernizationData = cache(async (): Promise<AiModernizationPag
   if (sections.length === 0) return null;
 
   return {
-    seo: data.seo
-      ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription }
-      : { metaTitle: "AI-Accelerated Modernization | TechGrit", metaDescription: "" },
+    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription } : null,
     sections,
   };
 });

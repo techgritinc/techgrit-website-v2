@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { ArrowRightIcon, ArrowUpRightStrokeIcon } from "@/components/ui/icons";
 import type { FutureIndustryData } from "@/cms/api/home/future-industry";
-import { HomeEyebrow, HomeGradLink, tgDelay } from "./home-ui";
+import { HomeEyebrow, HomeGradLink, tgDelay } from "@/components/ui/home-ui";
 
 // S6 · Industries (design: app/_home-light/Industries.tsx). The header pins beside the rows on desktop;
 // hovering a row adds the orange wash, turns the title gradient and fills the arrow circle.

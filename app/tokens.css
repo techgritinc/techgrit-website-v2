@@ -769,6 +769,10 @@
   --lh-fluid-body:        1.55;
   --ls-fluid-tight:       -0.02em;  /* display + H2 */
   --ls-eyebrow:           2px;      /* TG eyebrow 14/20 +2px uppercase */
+  /* v2 What We Do · AI-Accelerated Modernization (specs/v2-revamp/ai-accelerated-modernization) */
+  --text-20:              20px;     /* step numbers (service tabs, lifecycle nodes), 26px line */
+  --color-border-orange-80: rgb(var(--tg-accent-solid-rgb) / 0.80); /* lifecycle step-node border (accent-solid, not tint) */
+  --color-accent-tint:    var(--tg-accent-tint);               /* active-tab rule: #FF7B00 in both themes */
 }
 
 /* ----------------------------------------------------------

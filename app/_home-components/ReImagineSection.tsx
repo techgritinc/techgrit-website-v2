@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ValuePropositionData } from "@/cms/api/home/value-proposition";
-import { tgDelay } from "./home-ui";
+import { tgDelay } from "@/components/ui/home-ui";
 
 // S5 · Re-Imagine (design: app/_home-light/ReImagine.tsx). Centered heading, the CMS comparison card
 // (bars grow from 0 on reveal), then the three CMS pillars (icon, title, text); pillars lift on hover.

@@ -1,3 +1,5 @@
+import type { HeroVisualSources } from "@/cms/shared/hero-visual";
+
 export interface PageSeo {
   metaTitle: string;
   metaDescription: string;
@@ -21,7 +23,9 @@ export interface HeroSection {
   primaryCtaLink: string;
   secondaryCtaLabel?: string;
   secondaryCtaLink?: string;
-  image: SectionImage | null; // replacement hero-card image (FR-004) — composed into Hero's `media` slot
+  image: SectionImage | null; // legacy hero-card image — still read by the Insights pages; the v2 AI-Modernization hero ignores it
+  visual?: HeroVisualSources | null; // animated "Before → After" asset (Strapi: Hero → Hero Visual); null until uploaded
+  proofStats?: { value: string; label: string }[]; // Strapi: Hero → proofStats; absent/empty → the proof rail is omitted
 }
 
 export interface Blocker {
@@ -33,6 +37,7 @@ export interface IntroSection {
   type: "intro";
   order: number;
   eyebrow: string;
+  columnTitle: string; // this block's CMS `title`, shown as its comparison column title
   title: string;
   description: string;
   blockersLabel: string;
@@ -45,7 +50,8 @@ export interface ModernizationCapability {
   stepLabel: string;
   title: string;
   lede: string;
-  note?: string; // optional framework callout (e.g. PRISM™ line) — not every capability has one
+  note?: string; // optional insight callout (e.g. PRISM™ line) — not every capability has one
+  icon: SectionImage | null; // CMS card image (icon on the gradient circle); null until uploaded
   bullets: { id: string; text: string }[];
 }
 
@@ -83,6 +89,7 @@ export interface StrategiesSection {
   order: number;
   eyebrow: string;
   title: string;
+  description: string; // lede under the heading (CMS subtitle); empty when unset
   strategies: ModernizationStrategy[];
 }
 
@@ -98,6 +105,8 @@ export interface WhySection {
   order: number;
   eyebrow: string;
   title: string;
+  image?: SectionImage | null; // single-file alternative for the scan visual (CMS section image), used only when `visual` is empty
+  visual?: HeroVisualSources | null; // codebase-scan visual, light/dark × mobile/tablet/desktop (Strapi: ServiceDetail → visual)
   tiles: ValuePropositionTile[];
 }
 
@@ -114,6 +123,7 @@ export interface IndustriesSection {
   order: number;
   eyebrow: string;
   title: string;
+  description: string; // lede under the heading (CMS subtitle); empty when unset
   industries: IndustryCard[];
 }
 
@@ -125,6 +135,10 @@ export interface OutcomeSection {
   eyebrow?: string;
   heading: string;
   description: string;
+  // Set by the `PD-whyTechGrit` variant (CMS fields); absent → the closing CTA's chips block is omitted.
+  chipsLabel?: string;
+  chips?: string[];
+  note?: string;
 }
 
 export interface FaqItem {
@@ -139,24 +153,9 @@ export interface FaqSection {
   order: number;
   eyebrow: string;
   title: string;
+  ctaLabel?: string; // Strapi: PD-FAQ → ctaLabel / ctaLink; absent → the link is omitted
+  ctaLink?: string;
   items: FaqItem[];
-}
-
-export interface RelatedServiceLink {
-  order: number;
-  iconKey: string;
-  name: string;
-  description: string;
-  href: string;
-}
-
-export interface RelatedServicesSection {
-  type: "related";
-  order: number;
-  title: string;
-  seeAllLabel: string;
-  seeAllHref: string;
-  links: RelatedServiceLink[];
 }
 
 export interface FinalCtaSection {
@@ -181,10 +180,9 @@ export type AiModernizationSection =
   | IndustriesSection
   | OutcomeSection
   | FaqSection
-  | RelatedServicesSection
   | FinalCtaSection;
 
 export interface AiModernizationPageContent {
-  seo: PageSeo;
+  seo: PageSeo | null;
   sections: AiModernizationSection[];
 }
