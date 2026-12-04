@@ -5,8 +5,7 @@ import { ROUTES } from "@/lib/routes";
 
 // Site-wide decorative glow layer. Construction carries its own accent-driven background
 // and must not show this orb set (per its own reference file — its second orb is amber,
-// not blue). The Case Studies *list* page (exact "/insights/case-studies/") and *detail* route
-// ("/insights/case-studies/<slug>/") each own their own dedicated set below.
+// not blue). Home, Blog and Case Studies are v2 "light" pages and draw no orbs (see below).
 // Each returned variant carries an explicit `key` distinct from every other variant's key: without it,
 // a client-side route change between two pages with different orb sets (e.g. Home's 3 orbs -> Services'
 // 4 orbs) updates the existing <span> elements in place (same position in the tree, same element type)
@@ -27,41 +26,11 @@ export function AmbientOrbs() {
     );
   }
 
-  if (pathname === `${ROUTES.caseStudies}/`) {
-    return (
-      <div key="case-studies" aria-hidden="true" className="bg-ambient-orbs fixed inset-0 z-0 pointer-events-none">
-        <span className="absolute top-[-160px] right-[-120px] w-[560px] h-[560px] rounded-full bg-overlay-orange blur-[120px] animate-[tgorb_16s_ease-in-out_infinite]" />
-        <span className="absolute top-[1100px] left-[-180px] w-[520px] h-[520px] rounded-full bg-overlay-orange-10 blur-[130px] animate-[tgorb_20s_ease-in-out_infinite_reverse]" />
-        <span className="absolute bottom-[-160px] left-[40%] w-[600px] h-[600px] rounded-full bg-overlay-teal-08 blur-[140px] animate-[tgorb_22s_ease-in-out_infinite]" />
-      </div>
-    );
-  }
-
-  // detail page's own 2-orb set (distinct from the list page's 3-orb set above).
-  if (pathname?.startsWith(ROUTES.caseStudies)) {
-    return (
-      <div key="case-study-detail" aria-hidden="true" className="bg-ambient-orbs fixed inset-0 z-0 pointer-events-none">
-        <span className="absolute top-[-160px] right-[-120px] w-[560px] h-[560px] rounded-full bg-overlay-orange blur-[120px] animate-[tgorb_16s_ease-in-out_infinite]" />
-        <span className="absolute top-[35%] left-[-220px] w-[560px] h-[560px] rounded-full bg-overlay-amber-light-10 blur-[140px] animate-[tgorb_20s_ease-in-out_infinite_reverse]" />
-      </div>
-    );
-  }
-
   // The v2 homepage has no ambient orbs (its design page surface is opaque, specs/v2-revamp/home).
   if (pathname === "/") return null;
 
-  // Blog keeps the 4-orb, all-warm-toned set the old homepage reference introduced
-  // (TechGrit Homepage.dc.html lines 148-158).
-  if (pathname?.startsWith("/insights/blog")) {
-    return (
-      <div key="home" aria-hidden="true" className="bg-ambient-orbs fixed inset-0 z-0 pointer-events-none">
-        <span className="absolute -top-45 -right-35 h-155 w-155 rounded-full bg-overlay-orange-18 blur-[130px] animate-[tgorb_16s_ease-in-out_infinite]" />
-        <span className="absolute top-[35%] -left-55 h-140 w-140 rounded-full bg-overlay-amber-light-10 blur-[140px] animate-[tgorb_20s_ease-in-out_infinite_reverse]" />
-        <span className="absolute top-[60%] -right-40 h-130 w-130 rounded-full bg-overlay-orange-11 blur-[140px] animate-[tgorb_24s_ease-in-out_infinite_reverse]" />
-        <span className="absolute -bottom-50 left-[38%] h-165 w-165 rounded-full bg-overlay-orange-13 blur-[150px] animate-[tgorb_22s_ease-in-out_infinite]" />
-      </div>
-    );
-  }
+  // Blog and Case Studies (listings, articles and their drafts) are v2 "light" pages: the design draws no ambient orbs.
+  if (pathname?.startsWith("/insights/blog") || pathname?.startsWith(ROUTES.caseStudies) || pathname?.startsWith("/preview/insights/")) return null;
 
   // Webinar and Whitepapers are v2 "light" pages: the design draws no ambient orbs.
   if (pathname?.startsWith("/insights/webinar") || pathname?.startsWith("/insights/whitepapers")) return null;

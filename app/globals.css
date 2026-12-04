@@ -115,6 +115,7 @@
   --color-border-orange-40: var(--color-border-orange-40);
   --color-border-orange-50: var(--color-border-orange-50);
   --color-error-warm: var(--color-error-warm);
+  --color-table-positive: var(--color-table-positive);
   --text-hero-fluid: var(--text-hero-fluid);
   --text-h2-fluid: var(--text-h2-fluid);
   --text-body-l-fluid: var(--text-body-l-fluid);
@@ -1812,7 +1813,7 @@
     transition: border-color 150ms var(--ease-standard), background-color 150ms var(--ease-standard);
   }
   .tg-chip:hover { border-color: var(--color-orange); }
-  .tg-chip[aria-pressed="true"] { background: var(--gradient-brand-70); border-color: transparent; color: var(--color-badge-text); font-weight: 600; }
+  .tg-chip[aria-pressed="true"], .tg-chip[aria-current="page"] { background: var(--gradient-brand-70); border-color: transparent; color: var(--color-badge-text); font-weight: 600; }
 }
 
 /* ----------------------------------------------------------

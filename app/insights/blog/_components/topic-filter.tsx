@@ -1,28 +1,21 @@
 import Link from "next/link";
 import type { Topic } from "../_data/types";
 
+/** Topic chips (v2): real links to `?category=<slug>` (the CMS filters the grid); the active one is marked. */
 export function TopicFilter({ topics, activeCategory }: { topics: Topic[]; activeCategory: string }) {
   return (
-    <div className="flex items-center gap-2.5 flex-nowrap" role="group" aria-label="Filter posts by topic">
-      {topics.map((topic) => {
-        const active = topic.value === activeCategory;
-        const href = topic.value === "all" ? "/insights/blog" : `/insights/blog?category=${topic.value}`;
-        return (
-          <Link
-            key={topic.value}
-            href={href}
-            scroll={false}
-            aria-current={active ? "page" : undefined}
-            className={
-              active
-                ? "leading-[normal] cursor-pointer rounded-full border border-border-orange-strong bg-[image:var(--gradient-brand)] px-tg-7 py-tg-3 text-[14px] font-bold tracking-01 whitespace-nowrap text-on-brand shadow-chip-active transition-all duration-200 ease-out"
-                : "leading-[normal] cursor-pointer rounded-full border border-border-14 bg-glass-4 px-tg-7 py-tg-3 text-[14px] font-bold tracking-01 whitespace-nowrap text-secondary transition-all duration-200 ease-out"
-            }
-          >
-            {topic.label}
-          </Link>
-        );
-      })}
+    <div role="group" aria-label="Filter posts by topic" className="mb-10 flex flex-wrap gap-3">
+      {topics.map((topic) => (
+        <Link
+          key={topic.value}
+          href={topic.value === "all" ? "/insights/blog" : `/insights/blog?category=${topic.value}`}
+          scroll={false}
+          aria-current={topic.value === activeCategory ? "page" : undefined}
+          className="tg-chip"
+        >
+          {topic.label}
+        </Link>
+      ))}
     </div>
   );
 }

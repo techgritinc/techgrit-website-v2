@@ -6,14 +6,14 @@ import type { StrapiBlocksContent, StrapiBlocksInline } from "@/cms/types/strapi
 // paragraphs, bold text, and inline links — matching cms/types/strapi-common.ts's
 // StrapiBlocksNode union. A future node or mark type not handled here is skipped rather
 // than throwing.
-function BlockInline({ node }: { node: StrapiBlocksInline }) {
+function BlockInline({ node, article }: { node: StrapiBlocksInline; article?: boolean }) {
   // An inline link carries its own text children; without this branch the whole anchor
   // (e.g. a mid-sentence "Contact TechGrit") would silently render as nothing.
   if (node.type === "link") {
     return (
-      <Link href={node.url} className="text-amber-light underline underline-offset-2">
+      <Link href={node.url} className={article ? "text-primary underline decoration-orange underline-offset-[3px]" : "text-amber-light underline underline-offset-2"}>
         {node.children.map((text, textIndex) => (
-          <BlockInline key={textIndex} node={text} />
+          <BlockInline key={textIndex} node={text} article={article} />
         ))}
       </Link>
     );
@@ -32,7 +32,7 @@ function BlockInline({ node }: { node: StrapiBlocksInline }) {
 }
 
 /** `size="lg"` is the v2 role-page body (18/28 text, 10px list gaps, accent bullets); the default keeps the article look. */
-export function BlocksContent({ content, size = "default" }: { content: StrapiBlocksContent; size?: "default" | "lg" }) {
+export function BlocksContent({ content, size = "default", articleLinks }: { content: StrapiBlocksContent; size?: "default" | "lg"; /** v2 article links: primary text with an accent underline. */ articleLinks?: boolean }) {
   const lg = size === "lg";
   return (
     <>
@@ -46,7 +46,7 @@ export function BlocksContent({ content, size = "default" }: { content: StrapiBl
                   <span className={`h-1.5 w-1.5 shrink-0 rounded-full bg-orange ${lg ? "mt-[11px]" : "mt-[8px]"}`} />
                   <span className={`${lg ? "text-body-fluid leading-[1.55]" : "text-[16px] leading-[1.7]"} text-secondary whitespace-pre-line`}>
                     {item.children.map((inline, inlineIndex) => (
-                      <BlockInline key={inlineIndex} node={inline} />
+                      <BlockInline key={inlineIndex} node={inline} article={articleLinks} />
                     ))}
                   </span>
                 </li>
@@ -63,7 +63,7 @@ export function BlocksContent({ content, size = "default" }: { content: StrapiBl
             // the end of the previous sentence — this keeps the authored breaks.
             <p key={nodeIndex} className={`${lg ? "m-0 text-body-fluid leading-[1.55]" : "text-[16px] leading-[1.7]"} text-secondary whitespace-pre-line`}>
               {node.children.map((inline, inlineIndex) => (
-                <BlockInline key={inlineIndex} node={inline} />
+                <BlockInline key={inlineIndex} node={inline} article={articleLinks} />
               ))}
             </p>
           );

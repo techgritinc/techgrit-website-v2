@@ -38,6 +38,7 @@
   --tg-accent-hover:    #E66F00;  /* Derived hover step — Figma defines no hover swatch */
   --tg-amber:           #FFAA00;  /* Linear Primary start stop */
   --tg-status-success:  #3FBF63;  /* status/success — v2 design dark (was #33C75A) */
+  --tg-table-positive:  #3DDC84;  /* v2 Insights table 'positive' tone (design --dai-ok, dark) */
   --tg-status-error:    #FB7185;  /* Dark-surface error (Figma error red #b42318 is light-only, SG 04 note) */
   --tg-border-strong:   #2E2E33;  /* border/strong — v2 design dark (was #343A40) */
 
@@ -92,6 +93,7 @@
   --color-teal-light:   #2dd4bf;  /* Teal light — accent on teal sections */
   --color-teal-bright:  #2DDFBF;  /* Teal bright — accent on teal sections */
   --color-green:        var(--tg-status-success); /* Figma TG Theme status/success — live status, confirmation states */
+  --color-table-positive: var(--tg-table-positive); /* v2 Insights table 'positive' column tone */
   --color-green-live:   var(--tg-status-success); /* Figma TG Theme status/success — hero blinking status dot (TMS-86) */
   --color-error:        var(--tg-status-error); /* Error / danger — Figma SG 04 note: #b42318 on light */
   --color-purple:       #A78BFA;  /* Blog category accent — "Engineering" / "AI" article tags (violet) */
@@ -940,6 +942,7 @@
   --tg-accent-hover:    #8F3F00;  /* Linear Deep end stop */
   --tg-amber:           #A84B00;  /* Amber text/icons switch to the deep accent on white */
   --tg-status-success:  #1E7B34;
+  --tg-table-positive:  #1F9D55;  /* v2 Insights table 'positive' tone (design --dai-ok, light) */
   --tg-status-error:    #B42318;  /* Figma SG 04 note: --hl-error */
   --tg-border-strong:   #D6D2CC;
 

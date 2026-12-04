@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import AutoplayVideo from "@/components/ui/AutoplayVideo";
 import YouTubePreview from "@/components/ui/YouTubePreview";
-import { ArrowLeftIcon, ArrowRightIcon, CloseIcon, PlayIcon, QuoteIcon } from "@/components/ui/icons";
+import { CarouselArrowLeftIcon, ArrowRightIcon, CloseIcon, PlayIcon, QuoteIcon } from "@/components/ui/icons";
 import { disableYouTubeCaptions, youTubePlayerSrc } from "@/cms/utils/youtube";
 import type { ReviewsData } from "@/cms/api/home/reviews";
 import { HomeEyebrow, tgDelay } from "@/components/ui/home-ui";
@@ -164,7 +164,7 @@ export default function HomeTestimonials({ data }: { data: ReviewsData }) {
           onClick={() => by(-1)}
           className="tg-icon-btn flex size-11 items-center justify-center rounded-full border border-border-ghost text-primary hover:border-orange hover:bg-glass"
         >
-          <ArrowLeftIcon width={20} height={20} strokeWidth={1.6} />
+          <CarouselArrowLeftIcon width={20} height={20} strokeWidth={1.6} />
         </button>
         <button
           type="button"
