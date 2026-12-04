@@ -1,47 +1,215 @@
-import { GlassCard, GlassCardTitle, GlassCardDescription } from "@/components/ui/GlassCard";
-import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
-import type { CapabilitiesSection } from "../_data/types";
+"use client";
+
+import { useRef, useState, type KeyboardEvent } from "react";
+import Image from "next/image";
+import { tgDelay } from "@/components/ui/home-ui";
+import { ArrowRightIcon, ArrowUpRightIcon, SparkleIcon } from "@/components/ui/icons";
+import type { CapabilitiesSection, ModernizationCapability } from "../_data/types";
+import SectionHeader from "@/components/ui/SectionHeader";
+import { sentenceLines } from "./ai-modernization-section-header";
+
+// Services explorer: tablist (left) + tabpanel (right) from 1140px; stacked cards below. Roving tabindex,
+// arrow-key navigation, panel content cross-fades (320ms) on change; "Next: …" advances (wraps at the end).
+
+/** "01 · Assess" -> { n: "01", label: "Assess" } */
+function parseStep(label: string, index: number) {
+  const [n, ...rest] = label.split(/\s*[·•|-]\s*/);
+  return { n: rest.length ? n.trim() : String(index + 1).padStart(2, "0"), label: (rest.length ? rest.join(" ") : label).trim() };
+}
+
+/** "Understand … decisions. We assess:" -> { text: "Understand … decisions.", cue: "We assess" } */
+function splitLede(lede: string) {
+  const m = lede.trim().match(/^([\s\S]*?)\s*([^.!?:]*):\s*$/);
+  if (!m) return { text: lede, cue: "What's included" };
+  return { text: m[1].trim(), cue: m[2].trim() || "What's included" };
+}
+
+/** The card's CMS image on its gradient circle. Rendered only when the CMS supplies the image — no circle otherwise. */
+function ServiceIcon({ cap, size, circleClassName }: { cap: ModernizationCapability; size: number; circleClassName: string }) {
+  if (!cap.icon) return null;
+  return (
+    <span className={`flex shrink-0 items-center justify-center rounded-full bg-brand-70 ${circleClassName}`}>
+      <Image src={cap.icon.url} alt="" width={size} height={size} unoptimized className="tg-am-svc-icon" style={{ width: size, height: size }} />
+    </span>
+  );
+}
 
 export function AiModernizationCapabilities({ section }: { section: CapabilitiesSection }) {
+  const caps = section.capabilities;
+  const [active, setActive] = useState(0);
+  const [animKey, setAnimKey] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const select = (i: number, focus = false) => {
+    if (i === active) return;
+    setActive(i);
+    setAnimKey((k) => k + 1);
+    if (focus) tabRefs.current[i]?.focus();
+  };
+
+  const onKey = (e: KeyboardEvent) => {
+    const last = caps.length - 1;
+    const map: Record<string, number> = {
+      ArrowDown: active === last ? 0 : active + 1,
+      ArrowRight: active === last ? 0 : active + 1,
+      ArrowUp: active === 0 ? last : active - 1,
+      ArrowLeft: active === 0 ? last : active - 1,
+      Home: 0,
+      End: last,
+    };
+    if (e.key in map) {
+      e.preventDefault();
+      select(map[e.key], true);
+    }
+  };
+
+  if (caps.length === 0) return null;
+  const cap = caps[active];
+  const next = caps[(active + 1) % caps.length];
+  const step = parseStep(cap.stepLabel, active);
+  const { text, cue } = splitLede(cap.lede);
+  const total = String(caps.length).padStart(2, "0");
+
   return (
-    <section id="capabilities" className="relative scroll-mt-24">
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) py-[64px]">
-        <RevealOnScroll>
-          <div className="mb-11 text-center">
-            <div className="mb-3 text-[14px] font-extrabold uppercase tracking-[0.16em] text-orange">
-              {section.eyebrow}
-            </div>
-            <h2 className="text-[clamp(30px,3.6vw,42px)] leading-[1.06] font-bold tracking-[-0.03em] text-white">
-              {section.title}
-            </h2>
-            <p className="mx-auto mt-3.5 max-w-[640px] text-[16px] leading-[1.6] text-text-66">
-              {section.description}
-            </p>
-          </div>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {section.capabilities.map((capability) => (
-              <GlassCard key={capability.id} variant="serviceCapability">
-                <div className="mb-[8px] text-[14px] font-extrabold tracking-[0.14em] text-orange">
-                  {capability.stepLabel}
+    <section id="services" className="px-(--container-padding) pb-9 pt-10 lg:pb-[120px]">
+      <SectionHeader eyebrow={section.eyebrow} title={sentenceLines(section.title)} lede={section.description} />
+
+      {/* Phones + tablets: all services as stacked cards, no tab list. */}
+      <div className="mt-7 flex flex-col gap-4 md:mt-10 lg:hidden">
+        {caps.map((c, i) => {
+          const st = parseStep(c.stepLabel, i);
+          const sp = splitLede(c.lede);
+          return (
+            <article key={c.id} className="flex flex-col gap-4 rounded-[24px] border border-border-faint bg-ink-card p-5 sm:p-8">
+              <div className="flex items-center gap-4">
+                <ServiceIcon cap={c} size={24} circleClassName="size-12" />
+                <div className="flex min-w-0 flex-col gap-1">
+                  <p className="tg-mono-label text-muted">
+                    Service {st.n} of {total}
+                  </p>
+                  <h3 className="tg-h4">{c.title}</h3>
                 </div>
-                <GlassCardTitle variant="serviceCapability">{capability.title}</GlassCardTitle>
-                <GlassCardDescription variant="serviceCapability">{capability.lede}</GlassCardDescription>
-                <ul className="mt-3.5 flex flex-col gap-[8px]">
-                  {capability.bullets.map((bullet) => (
-                    <li key={bullet.id} className="relative pl-4 text-[14px] leading-[1.5] text-70">
-                      <span className="absolute top-2 left-0 h-1.5 w-1.5 rounded-full bg-orange" />
-                      {bullet.text}
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex-1" />
-                {capability.note && (
-                  <p className="mt-4 line-clamp-2 min-h-[40px] border-t border-border-8 pt-3 text-[14px] leading-[1.5] text-60 italic">{capability.note}</p>
-                )}
-              </GlassCard>
-            ))}
+              </div>
+              <p className="tg-body text-secondary">{sp.text}</p>
+              <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                {c.bullets.map((b) => (
+                  <li key={b.id} className="tg-caption rounded-full border border-border-14 bg-glass px-3 py-[7px] text-primary">
+                    {b.text}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          );
+        })}
+      </div>
+
+      <div className="mt-9 hidden gap-7 md:mt-14 md:gap-10 lg:flex lg:flex-row lg:items-start">
+        <div
+          role="tablist"
+          aria-label={section.title}
+          aria-orientation="vertical"
+          onKeyDown={onKey}
+          data-tg="rise"
+          style={tgDelay(100)}
+          className="flex w-full shrink-0 flex-col lg:w-[500px]"
+        >
+          {caps.map((c, i) => {
+            const s = parseStep(c.stepLabel, i);
+            const selected = i === active;
+            return (
+              <button
+                key={c.id}
+                ref={(el) => {
+                  tabRefs.current[i] = el;
+                }}
+                role="tab"
+                id={`am-tab-${i}`}
+                aria-selected={selected}
+                aria-controls="am-tabpanel"
+                tabIndex={selected ? 0 : -1}
+                onClick={() => select(i)}
+                className="tg-am-tab"
+              >
+                <span className={`text-20 font-semibold ${selected ? "tg-grad-text" : "text-muted"}`}>{s.n}</span>
+                <span className="flex min-w-0 flex-1 flex-col gap-[6px]">
+                  <span className={`tg-eyebrow ${selected ? "tg-grad-text" : "text-muted"}`}>{s.label}</span>
+                  <span className="tg-am-tab-title tg-h4">{c.title}</span>
+                </span>
+                <span className="tg-am-tab-circle" aria-hidden="true">
+                  {selected ? <ArrowRightIcon width={20} height={20} strokeWidth={1.8} /> : <ArrowUpRightIcon width={20} height={20} strokeWidth={1.8} />}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          data-tg="slide-x-24"
+          style={tgDelay(200)}
+          className="relative min-w-0 flex-1 self-stretch overflow-hidden rounded-[32px] border border-border-faint bg-ink-card"
+        >
+          <span aria-hidden="true" className="tg-am-panel-glow pointer-events-none absolute -bottom-10 right-0 h-[320px] w-[420px]" />
+          <div
+            key={animKey}
+            role="tabpanel"
+            id="am-tabpanel"
+            aria-labelledby={`am-tab-${active}`}
+            tabIndex={0}
+            className="tg-am-panel relative flex h-full flex-col gap-6 p-6 sm:p-12 md:gap-8"
+          >
+            <div className="flex items-center gap-5">
+              <ServiceIcon cap={cap} size={32} circleClassName="h-16 w-16" />
+              <div className="flex min-w-0 flex-col gap-1">
+                <p className="tg-mono-label text-muted">
+                  Service {step.n} of {total}
+                </p>
+                <h3 className="tg-h3">{cap.title}</h3>
+              </div>
+            </div>
+
+            <p className="tg-body text-secondary">{text}</p>
+
+            <p className="tg-eyebrow text-muted">{cue}</p>
+            <ul className="m-0 flex list-none flex-wrap gap-[10px] p-0">
+              {cap.bullets.map((b) => (
+                <li key={b.id} className="tg-am-chip tg-caption rounded-full border border-border-14 bg-glass px-[14px] py-2 text-primary">
+                  {b.text}
+                </li>
+              ))}
+            </ul>
+
+            {cap.note && (
+              <div className="flex items-center gap-4 rounded-2xl border border-border-orange-35 bg-overlay-orange-08 p-5">
+                <SparkleIcon width={24} height={24} className="shrink-0" fill="url(#tg-grad-deep-fill)" />
+                <p className="tg-body-s min-w-0 flex-1 text-primary">{cap.note}</p>
+              </div>
+            )}
+
+            <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-border-faint pt-6">
+              <div className="flex items-center gap-[6px]" role="presentation">
+                {caps.map((c, i) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    aria-label={`Go to ${c.title}`}
+                    data-on={i === active}
+                    onClick={() => select(i)}
+                    className="tg-am-seg"
+                    tabIndex={-1}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => select((active + 1) % caps.length)}
+                className="tg-am-next tg-body-s inline-flex cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-primary"
+              >
+                Next: {next.title}
+                <ArrowRightIcon width={16} height={16} strokeWidth={1.8} stroke="url(#tg-grad-deep)" className="tg-am-next-arrow" />
+              </button>
+            </div>
           </div>
-        </RevealOnScroll>
+        </div>
       </div>
     </section>
   );

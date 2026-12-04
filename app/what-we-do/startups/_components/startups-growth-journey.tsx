@@ -1,66 +1,41 @@
-import { GlassCard, GlassCardTitle, GlassCardDescription } from "@/components/ui/GlassCard";
-import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
+import Image from "next/image";
+import { tgDelay } from "@/components/ui/home-ui";
 import type { GrowthJourneySection } from "../_data/types";
+import { StartupsSectionHeader } from "./startups-section-header";
 
+// "We grow with you" (design: startups/_light/Stages.tsx) — three stage cards, ascending in height from 1140px, the last one
+// highlighted. Eyebrow, H2, lede, and each card's pill, title, lede and bullets are all CMS, exactly as entered. Stage icons
+// are the CMS card image and render only when uploaded.
 export function StartupsGrowthJourney({ section }: { section: GrowthJourneySection }) {
+  const stages = [...section.stages].sort((a, b) => a.order - b.order).slice(0, 3);
+  if (!stages.length) return null;
+
   return (
-    <section className="relative">
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) py-10">
-        <RevealOnScroll>
-          <div
-            className="rounded-4xl border border-[var(--color-overlay-orange)] p-[40px]"
-            style={{ background: "linear-gradient(160deg, var(--color-overlay-orange-07), rgb(var(--tg-contrast-rgb)/0.02))" }}
-          >
-            <div className="mb-9 text-center">
-              <div className="mb-3 text-[14px] leading-[normal] font-extrabold uppercase tracking-[0.16em] text-orange">
-                {section.eyebrow}
+    <section id="stages" className="tg-rule-top px-(--container-padding) py-10 sm:py-12 lg:py-[112px]">
+      <StartupsSectionHeader eyebrow={section.eyebrow} title={section.title} lede={section.lede} layout="split" />
+      <ul className={`tg-st-stage-grid ${stages.length === 3 ? "tg-st-stage-grid-3" : ""}`}>
+        {stages.map((s, i) => {
+          const icon = s.icon?.url;
+          return (
+            <li key={s.id} data-tg="fade" style={tgDelay(i * 150)}>
+              <div className={`tg-st-stage ${i === stages.length - 1 ? "tg-st-stage-hot" : ""}`}>
+                {icon && <Image src={icon} alt="" width={36} height={36} unoptimized className="tg-cms-icon tg-cms-icon-accent" style={{ width: 36, height: 36 }} />}
+                <span className="tg-st-pill tg-mono-label text-primary">{s.badgeLabel}</span>
+                <h3 className="m-0 text-[28px] font-semibold leading-[34px] text-primary">{s.title}</h3>
+                <p className="tg-body m-0 text-secondary">{s.lede}</p>
+                <ul className="tg-st-bullets">
+                  {s.bullets.map((b) => (
+                    <li key={b.id}>
+                      <span aria-hidden="true" className="tg-st-dot" />
+                      <span className="tg-body-s text-primary">{b.text}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <h2 className="text-[clamp(26px,3vw,36px)] leading-[normal] font-bold tracking-[-0.03em] text-white">
-                {section.title}
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {section.stages.map((stage) => (
-                <GlassCard
-                  key={stage.id}
-                  variant="serviceCapability"
-                  className={
-                    stage.highlighted
-                      ? "!p-[24px] !bg-[var(--color-overlay-orange-07)] !border-border-orange-22"
-                      : "!p-[24px] !bg-[var(--color-overlay-orange-04)] !border-[var(--color-overlay-orange-14)]"
-                  }
-                >
-                  <div
-                    className={`mb-[16px] inline-flex items-center gap-2 rounded-[30px] border px-3 py-[4px] ${
-                      stage.highlighted
-                        ? "border-[var(--color-hover-orange-border-40)] bg-[var(--color-hover-orange-fill-15)]"
-                        : "border-[var(--color-overlay-orange-strong)] bg-[var(--color-overlay-orange-10)]"
-                    }`}
-                  >
-                    <span className="text-[14px] leading-[normal] font-extrabold uppercase tracking-[0.12em] text-amber-badge">
-                      {stage.badgeLabel}
-                    </span>
-                  </div>
-                  <GlassCardTitle variant="serviceCapability" className="!text-[20px] !leading-[normal] !tracking-normal">
-                    {stage.title}
-                  </GlassCardTitle>
-                  <GlassCardDescription variant="serviceCapability" className="!mt-[8px] !text-[14px] !leading-[1.6]">
-                    {stage.lede}
-                  </GlassCardDescription>
-                  <ul className="mt-4 flex flex-col gap-2">
-                    {stage.bullets.map((bullet) => (
-                      <li key={bullet.id} className="relative pl-4 text-[14px] leading-[normal] text-70">
-                        <span className="absolute top-[7px] left-0 h-1.5 w-1.5 rounded-full bg-orange" />
-                        {bullet.text}
-                      </li>
-                    ))}
-                  </ul>
-                </GlassCard>
-              ))}
-            </div>
-          </div>
-        </RevealOnScroll>
-      </div>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }
