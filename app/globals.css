@@ -2479,6 +2479,24 @@
 }
 
 /* ----------------------------------------------------------
+ * v2 INSIGHTS — dotted placeholder and play-badge shadow (everything else is utilities in the components).
+ * Ported from the design's ins.css / dai.css; values routed through production tokens.
+ * ---------------------------------------------------------- */
+@layer components {
+  /* Placeholder when a card has no image (design: .ins-ph): dotted grid. */
+  .tg-ph {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background-image: radial-gradient(var(--color-border-14) 1px, transparent 1.5px);
+    background-size: 22px 22px;
+  }
+  /* Play badge over a thumbnail; one-off decorative shadow (black 35%, literal, not a reusable token). */
+  .tg-play { box-shadow: 0 8px 30px rgb(0 0 0 / 0.35); }
+}
+
+/* ----------------------------------------------------------
  * v2 WHAT WE DO · AI-ACCELERATED MODERNIZATION — app/what-we-do/ai-modernization/_components/*
  * (specs/v2-revamp/ai-accelerated-modernization). Ported from the design repo's
  * app/what-we-do/ai-modernization/_light/am.css: the design hl/am CSS variables resolved onto production tokens, keyframes

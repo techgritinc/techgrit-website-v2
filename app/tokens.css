@@ -339,7 +339,6 @@
   --gradient-webinar-released-blue: linear-gradient(150deg, rgba(56, 189, 248, 0.18), rgba(15, 118, 110, 0.06)); /* Webinar released-session cover — blue accent (TMS-73) */
   --gradient-webinar-released-teal: linear-gradient(150deg, rgba(45, 212, 191, 0.18), rgba(56, 189, 248, 0.06)); /* Webinar released-session cover — teal accent (TMS-73) */
   --gradient-webinar-released-orange: linear-gradient(150deg, rgb(var(--tg-accent-tint-rgb) / 0.18), rgba(2, 132, 199, 0.06)); /* Webinar released-session cover — orange accent (v2.2 FR-031), replaces the borrowed --gradient-blog-featured (0.20, a 2% delta) */
-  --gradient-webinar-announce: linear-gradient(90deg, rgb(var(--tg-amber-rgb) / 0.14), rgb(var(--tg-accent-tint-rgb) / 0.05)); /* Webinar announcement-strip resting background (v2.2 FR-030) */
   --gradient-hover-orange-amber: linear-gradient(135deg, rgb(var(--tg-accent-tint-rgb) / 0.28), rgb(var(--tg-amber-rgb) / 0.18)); /* v2 hover-state gradient (additive, FR-024) */
   --gradient-footer-wordmark: linear-gradient(180deg, rgb(var(--tg-contrast-rgb) / 0.09), rgb(var(--tg-contrast-rgb) / 0)); /* Footer decorative "TechGrit" wordmark fill (TMS-63) */
   --gradient-footer-follow-line: linear-gradient(90deg, rgb(var(--tg-accent-tint-rgb) / 0.70), rgb(var(--tg-accent-tint-rgb) / 0)); /* Footer "Follow us" label accent line (TMS-63) */
@@ -374,8 +373,6 @@
   --text-h3:    clamp(24px, 2.4vw, 32px); /* Figma TG/H3 32/38 */
   --text-h4:    clamp(20px, 1.8vw, 24px); /* Figma TG/H4 24/30 */
   --text-blog-hero: clamp(40px, 5.4vw, 58px); /* Blog hero headline — narrower clamp than --text-h1 */
-  --text-webinar-hero: clamp(40px, 5vw, 56px); /* Webinar hero headline (TMS-73) — heading-only, unmapped per Principle I exception */
-  --text-webinar-h2: clamp(26px, 3vw, 34px); /* Webinar "Sessions" heading (TMS-73) — heading-only, unmapped per Principle I exception */
   --text-construction-hero: 48px; /* Construction page hero headline — v2 per-page value (FR-022) — heading-only, unmapped per Principle I exception */
   --text-case-study-hero: clamp(34px, 4.4vw, 52px); /* Case Study page hero headline — v2 per-page value (FR-022) — heading-only, unmapped per Principle I exception */
   --text-footer-wordmark: clamp(74px, 17vw, 232px); /* Footer decorative "TechGrit" wordmark (TMS-63) — heading-only, unmapped per Principle I exception */
@@ -412,7 +409,6 @@
   --text-testimonial-stat: 24px; /* Testimonials trust-metrics card stat digit (v2.2 FR-009) */
   --text-blog-card: clamp(26px, 2.9vw, 34px); /* Blog/Case Study card title */
   --text-blog-newsletter-heading: clamp(26px, 3vw, 36px); /* Blog newsletter panel heading — unmapped, arbitrary-value only */
-  --text-webinar-newsletter-heading: clamp(26px, 3.2vw, 36px); /* Webinar newsletter panel heading — unmapped, arbitrary-value only */
   --text-2xs-lg: 14px;
   --text-h3-values: 18px;
   --text-22: 20px;
@@ -638,7 +634,6 @@
   --shadow-industry-glow-blue: 0 0 50px -12px rgba(59, 130, 246, 0.35); /* Homepage Industries card hover glow — Construction (v2.2 FR-008) */
   --shadow-testimonial-hover-video: 0 24px 60px -20px rgb(var(--tg-accent-tint-rgb) / 0.60); /* Testimonials video-card hover shadow (v2.2 FR-009) */
   --shadow-testimonial-hover-text: 0 24px 54px -20px rgb(var(--tg-accent-tint-rgb) / 0.28); /* Testimonials text-card hover shadow (v2.2 FR-009) */
-  --shadow-webinar-announce: 0 12px 40px -18px rgb(var(--tg-accent-tint-rgb) / 0.5); /* Webinar announcement-strip ambient shadow (v2.2 FR-030) */
   --shadow-testimonial-avatar: 0 6px 16px -4px rgb(var(--tg-accent-tint-rgb) / 0.55); /* Testimonials text-card avatar circle shadow (v2.2 FR-009) */
   /* Ambient-orb radii (--blur-glow*, §14) and coloured status-dot glows (--shadow-glow-*, above) already form a coherent v2-covering group — confirmed, no gaps (FR-025) */
   --shadow-live-badge: 0 18px 46px -14px rgb(var(--tg-accent-tint-rgb) / 0.70), 0 4px 16px -6px rgb(var(--tg-accent-tint-rgb) / 0.40);   /* Hero Live-Webinar badge outer shadow (v2.2 Phase 2) */
