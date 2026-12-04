@@ -1,6 +1,6 @@
 import PageHero from "@/components/ui/PageHero";
 import { withSource } from "@/lib/routes";
-import { HeroActions } from "../../_components/hero-actions";
+import { HeroActions } from "@/components/ui/HeroActions";
 import { LeaderRoster } from "./leader-roster";
 import type { LeaderProfile, LeadershipHeroSection } from "@/cms/types/leadership-types";
 

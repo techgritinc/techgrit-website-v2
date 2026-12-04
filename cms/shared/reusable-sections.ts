@@ -33,6 +33,11 @@ export type StrapiHeroSection = {
   backgroundImage: StrapiMedia[];
   /** Optional YouTube links; a valid one replaces an uploaded video in `backgroundImage`. */
   videoLinks?: { id: number; url: string | null; label?: string | null; thumbnail?: { url: string } | null }[] | null;
+  /** Industries heroes (v2): optional chip row + illustrative workflow panel. Absent until the CMS schema ships them. */
+  chips?: { label: string | null }[] | null;
+  panelTitle?: string | null;
+  panelRows?: { label: string | null; status: string | null; tone: "ok" | "warn" | "mute" | "ink" | null }[] | null;
+  panelFootnote?: string | null;
 };
 
 export type StrapiStatItem = {
@@ -94,6 +99,27 @@ export function mapHeroFields(cms: StrapiHeroSection): HeroFields {
             height: asset.height,
           }
         : null,
+  };
+}
+
+// Industries hero (v2): chip row + illustrative workflow panel. Both are optional CMS content; the page supplies its own
+// design copy as the default while the CMS fields are empty.
+export type HeroPanelTone = "ok" | "warn" | "mute" | "ink";
+export interface HeroPanelContent {
+  title: string;
+  rows: { label: string; status: string; tone?: HeroPanelTone }[];
+  foot: string;
+}
+export type HeroExtras = { chips: string[]; panel: HeroPanelContent | null };
+
+export function mapHeroExtras(cms: StrapiHeroSection): HeroExtras {
+  const chips = (cms.chips ?? []).map((c) => c.label?.trim() ?? "").filter(Boolean);
+  const rows = (cms.panelRows ?? [])
+    .filter((r) => r.label?.trim())
+    .map((r) => ({ label: r.label as string, status: r.status ?? "", tone: r.tone ?? undefined }));
+  return {
+    chips,
+    panel: rows.length ? { title: cms.panelTitle ?? "", rows, foot: cms.panelFootnote ?? "" } : null,
   };
 }
 

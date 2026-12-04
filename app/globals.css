@@ -2498,6 +2498,84 @@
 }
 
 /* ----------------------------------------------------------
+ * v2 INDUSTRIES — status tones, category cards, whole-card link, FAQ accordion, large numbers.
+ * Ported from the design's ind.css / dai.css / am.css; values routed through production tokens.
+ * Everything else on the Consumer Lending / FinTech pages reuses the .tg-* classes above.
+ * ---------------------------------------------------------- */
+@layer components {
+  /* Large gradient step number (design: .ind-num). */
+  .tg-num { font: 700 36px/40px var(--font-body); letter-spacing: -0.5px; width: fit-content; }
+
+  /* Status pill tone dot (design: .ind-dot / .ind-status[data-tone]). The pill itself is .tg-status. */
+  .tg-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-border-25); flex: none; }
+  .tg-status[data-tone="ok"] .tg-dot { background: var(--color-table-positive); }
+  .tg-status[data-tone="warn"] .tg-dot { background: var(--color-orange); }
+  .tg-status[data-tone="ink"] .tg-dot { background: var(--color-text-primary); }
+
+  /* Category / chip-group card (design: .dai-mcard + .ind-lift). */
+  .tg-mcard {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-3xl);
+    background: var(--tg-bg-surface);
+    transition: transform 150ms var(--ease-standard), border-color 150ms var(--ease-standard), box-shadow 150ms var(--ease-standard);
+  }
+  .tg-mcard:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-orange);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* Whole-card link (design: .ind-card-link): the tile lifts via .tg-tile-lift; this adds layout, focus ring and the arrow nudge. */
+  .tg-card-link { display: flex; flex-direction: column; text-decoration: none; }
+  .tg-card-link:focus-visible { outline: 2px solid var(--color-orange); outline-offset: 2px; }
+  .tg-card-arrow { transition: transform 150ms var(--ease-standard); }
+  .tg-card-link:hover .tg-card-arrow { transform: translateX(4px); }
+
+  /* Non-interactive chip (design: .dai-chip): hairline pill that lifts 1px on hover. */
+  .tg-pill {
+    border: 1px solid var(--color-border-14);
+    background: var(--color-glass);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-primary);
+    transition: border-color 150ms var(--ease-standard), transform 150ms var(--ease-standard);
+  }
+  .tg-pill:hover { border-color: var(--color-orange); transform: translateY(-1px); }
+
+  /* Single-open FAQ accordion (design: am-acc*). */
+  .tg-acc { border-bottom: 1px solid var(--color-border-14); }
+  .tg-acc-head { display: flex; width: 100%; align-items: center; gap: 24px; padding: 28px 0; background: transparent; border: 0; text-align: left; cursor: pointer; color: var(--color-text-primary); }
+  .tg-acc-q { transition: color 200ms; }
+  .tg-acc-head:hover .tg-acc-q { color: var(--color-orange); }
+  .tg-acc-toggle {
+    display: flex; height: 40px; width: 40px; flex: none; align-items: center; justify-content: center; border-radius: 999px;
+    background: var(--color-glass); border: 1px solid var(--color-border-14); color: var(--color-text-primary);
+    transition: background 200ms, border-color 200ms, color 200ms;
+  }
+  .tg-acc-head:hover .tg-acc-toggle { border-color: var(--color-orange); }
+  .tg-acc[data-open="true"] .tg-acc-toggle { background: var(--gradient-brand-70); border-color: transparent; color: var(--color-badge-text); }
+  .tg-acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 240ms ease-out; }
+  .tg-acc[data-open="true"] .tg-acc-panel { grid-template-rows: 1fr; }
+  .tg-acc-panel > div { overflow: hidden; min-height: 0; }
+  .tg-acc-body { padding-bottom: 28px; opacity: 0; transition: opacity 240ms ease-out; }
+  .tg-acc[data-open="true"] .tg-acc-body { opacity: 1; }
+
+  /* Link arrow nudge on hover (design: .hl-link-arrow). */
+  .tg-link-arrow { transition: transform 150ms var(--ease-standard); }
+  a:hover > .tg-link-arrow { transform: translateX(4px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tg-mcard:hover, .tg-pill:hover, .tg-card-link:hover .tg-card-arrow, a:hover > .tg-link-arrow { transform: none; }
+    .tg-acc-panel, .tg-acc-body, .tg-acc-toggle { transition: none; }
+  }
+}
+
+@layer components {
+  /* Service-row link variant (design: .ind-row): taller than the Careers role rows. */
+  .tg-row.tg-row-lg { padding: 24px 4px; }
+  @media (min-width: 560px) { .tg-row.tg-row-lg { padding: 28px 8px; } }
+}
+
+/* ----------------------------------------------------------
  * v2 WHAT WE DO · AI-ACCELERATED MODERNIZATION — app/what-we-do/ai-modernization/_components/*
  * (specs/v2-revamp/ai-accelerated-modernization). Ported from the design repo's
  * app/what-we-do/ai-modernization/_light/am.css: the design hl/am CSS variables resolved onto production tokens, keyframes

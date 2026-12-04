@@ -16,6 +16,8 @@ import { ROUTES } from "@/lib/routes";
 // instead of the old orbs jumping to new values in place.
 export function AmbientOrbs() {
   const pathname = usePathname();
+  // Consumer Lending and FinTech are v2 "light" pages: the design draws no ambient orbs.
+  if (pathname?.startsWith("/industries/consumer-lending") || pathname?.startsWith("/industries/fintech")) return null;
   if (pathname?.startsWith("/industries")) {
     return (
       <div key="industries" aria-hidden="true" className="bg-ambient-orbs fixed inset-0 z-0 pointer-events-none">

@@ -3,11 +3,11 @@ import SectionHeader from "@/components/ui/SectionHeader";
 
 export type InsightTile = { title: string; description?: string; icon: { url: string; alternativeText: string } | null };
 
-/** Icon tiles (v2): shared section header, then a grid of tiles with the CMS icon, title and optional description. */
-export function TileGrid({ eyebrow, title, lede, tiles }: { eyebrow?: string; title: string; lede?: string; tiles: InsightTile[] }) {
+/** Icon tiles (v2, shared by Insights and Industries; optional `id` is an in-page anchor): shared section header, then a grid of tiles with the CMS icon, title and optional description. */
+export function TileGrid({ id, eyebrow, title, lede, tiles, alt }: { id?: string; eyebrow?: string; title: string; lede?: string; tiles: InsightTile[]; alt?: boolean }) {
   if (!tiles.length) return null;
   return (
-    <section className="px-(--container-padding) py-[32px] lg:py-[120px]">
+    <section id={id} className={`${alt ? "tg-band " : ""}scroll-mt-24 px-(--container-padding) py-[32px] lg:py-[120px]`}>
       <SectionHeader eyebrow={eyebrow} title={title} lede={lede} wide />
       <div data-tg="fade" className="mt-8 grid gap-5 sm:grid-cols-2 md:mt-12 xl:grid-cols-4">
         {tiles.map((tile, i) => (
