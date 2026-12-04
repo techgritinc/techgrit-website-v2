@@ -1857,7 +1857,10 @@
   .tg-body-s { font-weight: 400; font-size: var(--text-sm); line-height: 24px; }
   .tg-caption { font-weight: 400; font-size: var(--text-xs); line-height: 20px; }
   .tg-eyebrow { font-weight: 600; font-size: var(--text-xs); line-height: 20px; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; }
-  .tg-stat { font-family: var(--font-display); font-weight: 700; font-size: var(--text-stat-40); line-height: 44px; letter-spacing: -1px; }
+  /* `.tg-home-stat` is the homepage metric (case-study cards, testimonial stats). Do NOT use `.tg-stat` for it: that is the About
+     Stats band cell, whose `background`/`padding` (below, ~line 2102) wipe out `.tg-grad-text`'s gradient and leave the text invisible.
+     `.tg-stat` stays in this list only so the About band keeps the type it already renders with. */
+  .tg-home-stat, .tg-stat { font-family: var(--font-display); font-weight: 700; font-size: var(--text-stat-40); line-height: 44px; letter-spacing: -1px; }
   .tg-home :is(h1, h2, h3, h4, h5, h6, p, blockquote, figure, ol, hr) { margin: 0; }
   /* The design's .hl-h4/.hl-h5 set no tracking, so on an h3/h4 they inherit its base heading tracking (-0.02em). */
   :is(h3, h4).tg-h4, :is(h3, h4).tg-h5 { letter-spacing: var(--ls-fluid-tight); }
