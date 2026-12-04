@@ -92,6 +92,9 @@ export function AmbientOrbs() {
     pathname?.startsWith("/what-we-do/data-ai-engineering")
   )
     return null;
+  // v2 Platform Engineering and Managed Services are flat surfaces with their own section glows — no orbs.
+  if (pathname?.startsWith("/what-we-do/platform-engineering")) return null;
+  if (pathname?.startsWith("/what-we-do/managed-services")) return null;
 
   if (pathname === "/what-we-do/managed-services/") {
     return (

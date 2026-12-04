@@ -1,7 +1,7 @@
 import { ArrowRightIcon, CircleCheckIcon, XCircleIcon } from "@/components/ui/icons";
 import { tgDelay } from "@/components/ui/home-ui";
 import type { IntroSection } from "../_data/types";
-import { SectionHeader } from "./ai-modernization-section-header";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 // Left column = first "modernization-challenges" block (the blockers), right column = the second block
 // (what the approach delivers). The section header eyebrow is block 1's CMS `eyebrow`; each column's title is its own block's CMS `title`.
