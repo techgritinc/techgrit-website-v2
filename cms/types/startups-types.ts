@@ -28,6 +28,10 @@ export type StrapiStartupsHeroSection = {
   badgeLabel: string;
   highlightTitle: string | null;
   backgroundImage: StrapiMedia[];
+  /** Growth staircase (Strapi: Hero → chips, `features.features`): title = step, subtitle = outcome, description = stage, ctaLink = anchor, icon. */
+  chips?: StrapiHeroChip[] | null;
+  /** Caption chip under the staircase — planned field (spec A2); absent until the schema change ships. */
+  visualCaption?: string | null;
   __component: "page-reusable-sections.hero";
 };
 
@@ -36,6 +40,14 @@ export type StrapiFeature = {
   title: string;
   subtitle: string | null;
   icon: StrapiMedia | null;
+};
+
+/** Strapi rich-text ("blocks") — only the plain text is read. */
+export type StrapiBlocks = { type: string; children?: { text?: string; children?: unknown[] }[] }[];
+
+export type StrapiHeroChip = StrapiFeature & {
+  description?: StrapiBlocks | string | null;
+  ctaLink?: string | null;
 };
 
 export type StrapiStartupsChallengesSection = {
@@ -47,6 +59,9 @@ export type StrapiStartupsChallengesSection = {
     name: string;
     features: StrapiFeature[];
   } | null;
+  /** Button under the checklist — planned fields (spec A1); absent until the schema change ships. */
+  ctaLabel?: string | null;
+  ctaLink?: string | null;
   __component: "page-reusable-sections.modernization-challenges";
 };
 
@@ -62,6 +77,8 @@ export type StrapiCapabilityCard = {
   subtitle: string;
   structureInfo: StrapiStructureInfo | null;
   features: StrapiFeature[];
+  /** Stage icon (growth-journey cards) — a repeatable media field; the first file is used. */
+  image?: StrapiMedia[] | null;
 };
 
 // This `__component` occurs twice in this page's dynamic zone with no `variant` field
@@ -105,6 +122,8 @@ export type StrapiFaqQuestion = {
 export type StrapiStartupsFaqSection = {
   title: string;
   subtitle: string | null;
+  ctaLabel?: string | null;
+  ctaLink?: string | null;
   questions: StrapiFaqQuestion[];
   __component: "page-reusable-sections.pd-faq";
 };

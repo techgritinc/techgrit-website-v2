@@ -161,8 +161,6 @@
   --color-overlay-orange-25: var(--color-overlay-orange-25);
   --color-overlay-orange-8: var(--color-overlay-orange-8);
   --color-overlay-orange-14: var(--color-overlay-orange-14);
-  --color-overlay-orange-07: var(--color-overlay-orange-07);
-  --color-overlay-orange-04: var(--color-overlay-orange-04);
   --color-border-orange-22: var(--color-border-orange-22);
   --color-border-orange-18: var(--color-border-orange-18);
   --color-overlay-orange-12: var(--color-overlay-orange-12);
@@ -593,6 +591,8 @@
   --shadow-input-focus: var(--shadow-input-focus);
   --text-fluid-hero-spe: var(--text-fluid-hero-spe);
   --text-fluid-hero-dai: var(--text-fluid-hero-dai);
+  --text-fluid-hero-cto: var(--text-fluid-hero-cto);
+  --text-fluid-hero-st: var(--text-fluid-hero-st);
   --text-fluid-statement: var(--text-fluid-statement);
   --text-fluid-score: var(--text-fluid-score);
   --text-fluid-score--line-height: 1.2;
@@ -2841,4 +2841,207 @@
     .tg-ms-panel, .tg-ms-body, .tg-ms-dot, .tg-ms-stage { transition: none; }
   }
   /* ===== v2 MANAGED SERVICES END ===== */
+}
+
+/* ----------------------------------------------------------
+ * v2 What We Do · AI STRATEGY & ROADMAP — page CSS (ported from design)
+ * Owned by the ai-strategy-roadmap page build; edit only between the markers.
+ * ---------------------------------------------------------- */
+@layer components {
+  /* ===== v2 AI STRATEGY & ROADMAP BEGIN ===== */
+  /* Ported from the design's cto.css (triggers bubbles, pillars, engagement chevrons, reasons grid, audience cards). The hero
+     roadmap card (Gantt, "Board-approved" pill, floating CTO chip) ships as CMS media, so its CSS is intentionally not ported.
+     Values route through production tokens; only the hover glows stay literal (one-off decorative values).
+     Reveal keyframes reuse the identical v2 Platform Engineering ones (tgpefade / tgpepop / tgperise / tgpedraw). */
+  @keyframes tgctoslide { from { opacity: 0; transform: translateX(-24px); } }
+
+  /* ---------- Sequenced pieces (chevrons): .tg-cto-s + one .tg-cto-k-* + --cto-d ---------- */
+  .tg-js .tg-cto-seq:not([data-in]) .tg-cto-s { opacity: 0; }
+  .tg-cto-seq[data-in] .tg-cto-k-fade { animation: tgpefade 500ms var(--ease-enter) var(--cto-d, 0ms) backwards; }
+  .tg-cto-seq[data-in] .tg-cto-k-pop { animation: tgpepop 450ms var(--ease-enter) var(--cto-d, 0ms) backwards; }
+  .tg-cto-seq[data-in] .tg-cto-k-slide { animation: tgctoslide 500ms var(--ease-enter) var(--cto-d, 0ms) backwards; }
+
+  /* ---------- Trigger bubbles ---------- */
+  .tg-cto-bubble { display: flex; align-items: center; gap: 14px; padding: 21px; border-radius: 28px 28px 28px 8px; border: 1px solid var(--color-border-14); background: var(--color-raised); transition: background-color 150ms var(--ease-standard), border-color 150ms var(--ease-standard), transform 150ms var(--ease-standard); }
+  .tg-cto-bubble:hover { background: var(--color-overlay-orange-08); border-color: var(--color-border-orange-50); }
+  .tg-cto-bico { display: flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: var(--color-overlay-orange-12); transition: background-color 150ms var(--ease-standard); }
+  .tg-cto-bubble:hover .tg-cto-bico { background: var(--color-overlay-orange); }
+
+  /* ---------- Pillars ---------- */
+  .tg-cto-pillar { position: relative; display: flex; flex-direction: column; gap: 20px; height: 100%; padding: 28px; border-radius: 24px; border: 1px solid var(--color-border-14); background: var(--color-raised); transition: border-color 150ms var(--ease-standard), box-shadow 150ms var(--ease-standard); }
+  @media (min-width: 560px) { .tg-cto-pillar { flex-direction: row; gap: 28px; padding: 36px; } }
+  .tg-cto-pillar:hover { border-color: var(--color-border-orange-50); box-shadow: 0 0 40px rgb(var(--tg-accent-tint-rgb) / 0.16); }
+  .tg-cto-num { flex: none; min-width: 66px; font: 700 44px/52px var(--font-display); letter-spacing: -0.02em; background: var(--gradient-text-70); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+  @media (min-width: 560px) { .tg-cto-num { font-size: 56px; line-height: 68px; } }
+  .tg-cto-kick { display: inline-flex; align-items: center; gap: 8px; font: 600 14px/20px var(--font-body); letter-spacing: 2px; text-transform: uppercase; color: var(--color-text-primary); }
+
+  /* ---------- Engagement chevrons ---------- */
+  .tg-cto-chevs { display: flex; align-items: stretch; }
+  .tg-cto-chev { --cut: 30px; position: relative; flex: 1 1 0; min-width: 0; height: 88px; margin-left: -14px; padding: 0; border: 0; background: var(--color-border-24); cursor: pointer; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, 0 100%, var(--cut) 50%); transition: background-color 150ms var(--ease-standard); }
+  .tg-cto-chev:first-child { margin-left: 0; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, 0 100%); }
+  .tg-cto-chev-in { position: absolute; inset: 1px; background: var(--color-raised); clip-path: inherit; transition: background-color 150ms var(--ease-standard); }
+  .tg-cto-chev:hover .tg-cto-chev-in { background: color-mix(in srgb, var(--color-nav-hover-06), var(--color-raised)); }
+  .tg-cto-chev[aria-current="step"] { background: transparent; }
+  .tg-cto-chev[aria-current="step"] .tg-cto-chev-in { background: var(--gradient-brand-70); inset: 0; }
+  .tg-cto-chev-lbl { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; height: 100%; padding: 0 calc(var(--cut) + 8px); color: var(--color-text-primary); transition: color 150ms var(--ease-standard); }
+  .tg-cto-chev:first-child .tg-cto-chev-lbl { padding-left: 28px; }
+  .tg-cto-chev-lbl small { font: 500 14px/20px var(--font-body); letter-spacing: 0.5px; color: var(--color-text-muted); }
+  .tg-cto-chev-lbl b { font: 600 24px/30px var(--font-display); }
+  .tg-cto-chev:hover:not([aria-current="step"]) .tg-cto-chev-lbl b { color: var(--tg-text-accent); }
+  .tg-cto-chev[aria-current="step"] .tg-cto-chev-lbl, .tg-cto-chev[aria-current="step"] .tg-cto-chev-lbl small { color: var(--color-badge-text); }
+  .tg-cto-chev:focus-visible { outline: none; }
+  .tg-cto-chevs:has(.tg-cto-chev:focus-visible) { outline: 2px solid var(--color-orange); outline-offset: 6px; border-radius: 8px; }
+  .tg-cto-desc { margin: 0; font: 400 16px/24px var(--font-body); color: var(--color-text-secondary); transition: color 150ms var(--ease-standard); }
+  .tg-cto-desc[data-on="true"] { color: var(--color-text-primary); }
+  .tg-cto-dur { display: inline-flex; align-items: center; width: fit-content; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--color-hover-orange-border-40); background: var(--color-overlay-orange-08); font: 500 14px/20px var(--font-body); color: var(--color-text-primary); }
+  .tg-cto-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .tg-cto-step { display: flex; align-items: flex-start; gap: 16px; padding: 20px; border-radius: 20px; border: 1px solid var(--color-border-14); background: var(--color-raised); }
+  .tg-cto-step-n { display: flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--gradient-brand-70); color: var(--color-badge-text); font: 700 15px/20px var(--font-body); }
+
+  /* ---------- Reasons hairline grid ---------- */
+  .tg-cto-rgrid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; background: var(--color-border-14); border-top: 1px solid var(--color-border-14); border-bottom: 1px solid var(--color-border-14); }
+  @media (min-width: 560px) { .tg-cto-rgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1140px) { .tg-cto-rgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .tg-cto-rcell { display: flex; flex-direction: column; gap: 12px; padding: 32px; background: var(--tg-bg-page); }
+  .tg-cto-rgrid::before { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 100%; background: var(--color-border-orange-50); transform-origin: left; z-index: 1; pointer-events: none; }
+  .tg-cto-rgrid[data-in]::before { animation: tgpedraw 600ms var(--ease-enter) 100ms backwards; }
+  .tg-js .tg-cto-rgrid:not([data-in])::before { transform: scaleX(0); }
+  .tg-cto-rgrid[data-in] .tg-cto-rcell { animation: tgperise 500ms var(--ease-enter) calc(300ms + var(--i, 0) * 70ms) backwards; }
+  .tg-js .tg-cto-rgrid:not([data-in]) .tg-cto-rcell { opacity: 0; }
+
+  /* ---------- Audience cards ---------- */
+  .tg-cto-aud { display: flex; flex-direction: column; gap: 14px; height: 100%; padding: 28px 25px; border-radius: 24px; border: 1px solid var(--color-border-14); background: var(--color-raised); transition: transform 150ms var(--ease-standard), border-color 150ms var(--ease-standard), box-shadow 150ms var(--ease-standard); }
+  .tg-cto-aud:hover { transform: translateY(-4px); border-color: var(--color-hover-orange-border-40); box-shadow: 0 16px 40px rgb(15 15 15 / 0.08); }
+  .tg-cto-aud-ico { display: flex; width: 56px; height: 56px; align-items: center; justify-content: center; border-radius: 50%; background: var(--color-overlay-orange-12); border: 1px solid var(--color-border-orange-35); }
+  [data-in] .tg-cto-aud-ico { animation: tgpepop 450ms var(--ease-enter) calc(var(--tg-d, 0ms) + 100ms) backwards; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tg-js .tg-cto-seq:not([data-in]) .tg-cto-s { opacity: 1; }
+    .tg-cto-seq[data-in] .tg-cto-s, .tg-cto-rgrid[data-in]::before, .tg-cto-rgrid[data-in] .tg-cto-rcell, [data-in] .tg-cto-aud-ico { animation: none; }
+    .tg-js .tg-cto-rgrid:not([data-in]) .tg-cto-rcell { opacity: 1; }
+    .tg-js .tg-cto-rgrid:not([data-in])::before { transform: none; }
+    .tg-cto-aud:hover { transform: none; }
+  }
+  /* ===== v2 AI STRATEGY & ROADMAP END ===== */
+}
+
+/* ----------------------------------------------------------
+ * v2 What We Do · STARTUPS — page CSS (ported from design)
+ * Owned by the startups page build; edit only between the markers.
+ * ---------------------------------------------------------- */
+@layer components {
+  /* ===== v2 STARTUPS BEGIN ===== */
+  /* Ported from the design's st.css (Startups). Every colour/gradient/ease routes through production tokens; the few
+     decorative literals (gradient-step ink, result-strip shadow, reason-tile glow) are one-off values. Reveals ride the
+     v2 motion system (data-tg / data-in); keyframes reuse tgdaipop / tgdaidrawy / tgpedraw (identical to the design's
+     st-pop / st-grow-y / st-draw). Below 768px / from 768px edges are literal, taken from the design. */
+  @keyframes tgstrise { from { opacity: 0; transform: translateY(40px); } }
+  @keyframes tgstslide { from { opacity: 0; transform: translateX(-40px); } }
+
+  /* ---------- S1 · Growth staircase ---------- */
+  .tg-st-stairs-wrap { position: relative; width: 100%; }
+  .tg-st-stairs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .tg-st-step { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 18px; border: 1px solid var(--color-border-14); background: color-mix(in srgb, var(--color-border-orange-35) calc(var(--i, 0) * 6%), var(--color-raised)); color: var(--color-text-primary); text-decoration: none; transition: transform 150ms var(--ease-standard), border-color 150ms var(--ease-standard); }
+  .tg-st-step:hover, .tg-st-step:focus-visible { border-color: var(--color-border-orange-50); }
+  .tg-st-step-ico { display: flex; width: 44px; height: 44px; flex: none; align-items: center; justify-content: center; border-radius: 50%; background: var(--color-overlay-orange-12); border: 1px solid var(--color-border-orange-35); }
+  .tg-st-step b { display: block; font: 600 20px/26px var(--font-body); }
+  .tg-st-step small { display: block; font: 400 14px/20px var(--font-body); color: var(--color-text-secondary); }
+  .tg-st-step em { margin-left: auto; font: 500 12px/16px var(--font-body); letter-spacing: 0.5px; text-transform: uppercase; font-style: normal; color: var(--color-text-muted); white-space: nowrap; }
+  .tg-st-step-more { display: none; font: 500 13px/18px var(--font-body); color: var(--color-text-primary); }
+  .tg-st-step-last { background: var(--gradient-brand-70); border: 0; color: var(--tg-text-on-brand); }
+  .tg-st-step-last small, .tg-st-step-last em { color: rgba(15, 15, 15, 0.75); }
+  .tg-st-step-last .tg-st-step-ico { background: rgba(255, 255, 255, 0.4); border-color: rgba(15, 15, 15, 0.15); }
+  .tg-st-chip { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 14px 8px 10px; border-radius: 999px; border: 1px solid var(--color-border-orange-50); background: var(--color-raised); font: 500 14px/20px var(--font-body); color: var(--color-text-primary); }
+
+  @media (min-width: 768px) {
+    .tg-st-scroll { overflow-x: auto; padding: 8px 4px 4px; margin: 0 -4px; }
+    .tg-st-stairs { display: flex; align-items: flex-end; gap: 12px; min-width: 640px; }
+    .tg-st-step { flex: 1 1 0; min-width: 0; height: var(--h); flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 6px; padding: 18px; transform-origin: bottom center; }
+    .tg-st-step:hover, .tg-st-step:focus-visible { transform: translateY(-4px); }
+    .tg-st-step em { margin: 0; order: -1; position: absolute; top: 16px; right: 16px; }
+    .tg-st-step:hover .tg-st-step-more, .tg-st-step:focus-visible .tg-st-step-more { display: block; }
+    .tg-st-step-ico { position: absolute; top: 14px; left: 16px; }
+    [data-in] .tg-st-step { animation: tgdaidrawy 450ms var(--ease-enter) calc(var(--i, 0) * 100ms + 250ms) backwards; }
+  }
+  .tg-js .tg-st-stairs-wrap:not([data-in]) .tg-st-step { opacity: 0; }
+  @media (max-width: 767px) { [data-in] .tg-st-step { animation: tgstrise 400ms var(--ease-enter) calc(var(--i, 0) * 70ms + 200ms) backwards; } }
+
+  /* CMS / fallback icons that sit on a gradient fill or a gradient tile are ink in both themes. */
+  .tg-st-ink .tg-cms-icon, [data-theme="dark"] .tg-st-ink .tg-cms-icon { filter: brightness(0) saturate(100%); opacity: 1; }
+
+  /* ---------- S2 · Checklist ---------- */
+  .tg-st-check-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 768px) { .tg-st-check-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tg-st-check { display: flex; width: 100%; align-items: center; gap: 14px; padding: 20px; text-align: left; border-radius: 20px; border: 1px solid var(--color-border-14); background: var(--color-raised); color: var(--color-text-primary); font: 500 18px/26px var(--font-body); cursor: pointer; transition: background-color 150ms var(--ease-standard), border-color 150ms var(--ease-standard); }
+  .tg-st-check:hover { border-color: var(--color-hover-orange-border-40); }
+  .tg-st-check[aria-checked="true"] { background: var(--color-overlay-orange-10); border-color: var(--color-border-orange-80); }
+  .tg-st-box { display: flex; width: 26px; height: 26px; flex: none; align-items: center; justify-content: center; border-radius: 8px; border: 1.5px solid var(--color-border-25); background: transparent; color: var(--tg-text-on-brand); transition: background 150ms var(--ease-standard), border-color 150ms var(--ease-standard); }
+  .tg-st-box svg { opacity: 0; transform: scale(0.5); transition: opacity 150ms, transform 150ms; }
+  .tg-st-check[aria-checked="true"] .tg-st-box { background: var(--gradient-brand-70); border-color: transparent; }
+  .tg-st-check[aria-checked="true"] .tg-st-box svg { opacity: 1; transform: none; }
+  .tg-st-result { display: flex; flex-direction: column; gap: 16px; padding: 20px 24px; border-radius: 24px; border: 1px solid var(--color-border-orange-50); background: var(--color-overlay-orange-08); }
+  @media (min-width: 768px) { .tg-st-result { flex-direction: row; align-items: center; justify-content: space-between; } }
+  @media (max-width: 767px) { .tg-st-result-sticky { position: sticky; bottom: 12px; z-index: 5; box-shadow: 0 12px 30px rgba(15, 15, 15, 0.12); background: var(--color-raised); } }
+  [data-in] .tg-st-check { animation: tgstrise 450ms var(--ease-enter) calc(var(--i, 0) * 50ms) backwards; }
+  .tg-js .tg-st-check-wrap:not([data-in]) .tg-st-check { opacity: 0; }
+
+  /* ---------- S3 · Stages ---------- */
+  .tg-st-stage-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 1140px) {
+    .tg-st-stage-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
+    .tg-st-stage-grid-3 > li:nth-child(1) .tg-st-stage { min-height: 535px; }
+    .tg-st-stage-grid-3 > li:nth-child(2) .tg-st-stage { min-height: 595px; }
+    .tg-st-stage-grid-3 > li:nth-child(3) .tg-st-stage { min-height: 716px; }
+  }
+  .tg-st-stage { display: flex; height: 100%; flex-direction: column; gap: 16px; padding: 32px 28px; border-radius: 28px; border: 1px solid var(--color-border-14); background: var(--color-raised); transition: transform 150ms var(--ease-standard), border-color 150ms var(--ease-standard); }
+  .tg-st-stage:hover { transform: translateY(-4px); border-color: var(--color-border-orange-50); }
+  .tg-st-stage-hot { background: linear-gradient(180deg, var(--color-overlay-orange-10), var(--color-raised) 60%); border-color: var(--color-border-orange-50); }
+  .tg-st-pill { align-self: flex-start; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--color-hover-orange-border-40); background: var(--color-overlay-orange-08); }
+  .tg-st-bullets { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .tg-st-bullets li { display: flex; gap: 10px; align-items: flex-start; }
+  .tg-st-dot { margin-top: 9px; width: 6px; height: 6px; flex: none; border-radius: 999px; background: var(--gradient-brand-70); }
+  [data-in] .tg-st-stage { animation: tgstrise 500ms var(--ease-enter) var(--tg-d, 0ms) backwards; }
+
+  /* ---------- S4 · Giant verbs ---------- */
+  .tg-st-cap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 36px 0; border-top: 1px solid var(--color-border-14); transition: background-color 200ms var(--ease-standard); }
+  @media (min-width: 960px) { .tg-st-cap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; padding: 56px 24px; margin: 0 -24px; } }
+  .tg-st-cap:hover { background: var(--color-overlay-orange-08); }
+  .tg-st-verb { margin: 0; font: 700 clamp(40px, 8vw, 64px)/1.05 var(--font-body); letter-spacing: -0.02em; color: var(--color-text-primary); }
+  .tg-st-cap:hover .tg-st-verb { background: var(--gradient-brand-70); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tg-st-cap-n { font: 500 14px/20px var(--font-body); letter-spacing: 1px; color: var(--color-text-muted); }
+  .tg-st-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .tg-st-tags li { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--color-border-14); font: 400 15px/22px var(--font-body); color: var(--color-text-primary); transition: border-color 150ms; }
+  .tg-st-cap:hover .tg-st-tags li { border-color: var(--color-border-orange-50); }
+  [data-in] .tg-st-verb { animation: tgstslide 500ms var(--ease-enter) backwards; }
+
+  /* ---------- S5 · Reasons ---------- */
+  .tg-st-rgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 560px) { .tg-st-rgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1140px) { .tg-st-rgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .tg-st-rcard { display: flex; height: 100%; flex-direction: column; gap: 14px; padding: 28px 25px; border-radius: 24px; border: 1px solid var(--color-border-14); background: var(--color-raised); transition: transform 150ms var(--ease-standard), border-color 150ms; }
+  .tg-st-rcard:hover { transform: translateY(-4px); border-color: var(--color-hover-orange-border-40); }
+  .tg-st-rico { display: flex; width: 56px; height: 56px; align-items: center; justify-content: center; border-radius: 16px; background: var(--gradient-brand-70); transition: box-shadow 200ms var(--ease-standard); }
+  .tg-st-rcard:hover .tg-st-rico { box-shadow: 0 0 28px rgb(var(--tg-accent-tint-rgb) / 0.45); }
+  [data-in] .tg-st-rcard { animation: tgdaipop 450ms var(--ease-enter) var(--tg-d, 0ms) backwards; }
+
+  /* ---------- S6 · Audiences ---------- */
+  .tg-st-acols { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-border-14); }
+  @media (min-width: 560px) { .tg-st-acols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1140px) { .tg-st-acols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .tg-st-acol { display: flex; flex-direction: column; gap: 14px; padding: 28px 24px; border-bottom: 1px solid var(--color-border-14); }
+  @media (min-width: 560px) { .tg-st-acol:nth-child(even) { border-left: 1px solid var(--color-border-14); } }
+  @media (min-width: 1140px) { .tg-st-acol { border-bottom: 0; } .tg-st-acol:not(:first-child) { border-left: 1px solid var(--color-border-14); } }
+  .tg-st-acol .tg-cms-icon { transition: transform 150ms var(--ease-standard), filter 200ms var(--ease-standard); }
+  .tg-st-acol:hover .tg-cms-icon { transform: translateX(4px); }
+  .tg-st-acol h3 { transition: color 150ms var(--ease-standard); }
+  .tg-st-acol:hover h3 { color: var(--color-border-orange-80); }
+  .tg-st-acols::before { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 100%; background: var(--color-border-orange-50); transform-origin: left; }
+  [data-in].tg-st-acols::before { animation: tgpedraw 600ms var(--ease-enter) 100ms backwards; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-in] .tg-st-step, [data-in] .tg-st-check, [data-in] .tg-st-stage, [data-in] .tg-st-verb, [data-in] .tg-st-rcard, [data-in].tg-st-acols::before { animation: none; }
+    .tg-js .tg-st-stairs-wrap:not([data-in]) .tg-st-step, .tg-js .tg-st-check-wrap:not([data-in]) .tg-st-check { opacity: 1; }
+    .tg-st-step:hover, .tg-st-stage:hover, .tg-st-rcard:hover { transform: none; }
+  }
+  /* ===== v2 STARTUPS END ===== */
 }

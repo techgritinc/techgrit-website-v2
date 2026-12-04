@@ -9,7 +9,8 @@ import { Fragment, useLayoutEffect, useRef } from "react";
 // (--text-hero-fluid, design HeroTitle `fluid`, e.g. Platform Engineering / Managed Services); `breakBefore` starts a part on its own line.
 type Part = { text: string; highlight?: boolean; breakBefore?: boolean };
 
-// `sizeClass` swaps the headline size for a page-specific fluid token (e.g. "text-fluid-hero-spe").
+// `sizeClass` swaps the headline size for a page-specific fluid token (e.g. "text-fluid-hero-spe"); use it instead of
+// `fluid`, not together with it.
 export default function HomeHeroTitle({
   parts,
   hero = false,
