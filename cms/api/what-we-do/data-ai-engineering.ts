@@ -119,7 +119,6 @@ function toCapabilitiesSection(section: StrapiDataAiEngineeringCapabilitiesSecti
     eyebrow: section.badgeLabel ?? "",
     title: section.title,
     description: section.subtitle,
-    hasEyebrowField: Boolean(section.badgeLabel?.trim()),
     footnote: section.footnote?.trim() || undefined,
     capabilities,
   };
@@ -153,7 +152,6 @@ function toStrategiesSection(section: StrapiServiceDetailSection, order: number)
     order,
     eyebrow: section.serviceLabel ?? "",
     title: section.title,
-    hasEyebrowField: Boolean(section.serviceLabel?.trim()),
     ctaLabel: section.ctaLabel?.trim() || undefined,
     ctaLink: section.ctaLink?.trim() || undefined,
     strategies,
@@ -174,7 +172,6 @@ function toWhySection(section: StrapiServiceDetailSection, order: number): WhySe
     order,
     eyebrow: section.serviceLabel ?? "",
     title: section.title,
-    hasEyebrowField: Boolean(section.serviceLabel?.trim()),
     lede: section.subtitle?.trim() || undefined,
     tiles,
   };

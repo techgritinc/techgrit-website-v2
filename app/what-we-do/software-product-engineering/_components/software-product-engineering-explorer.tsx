@@ -6,14 +6,13 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import { tgDelay } from "@/components/ui/home-ui";
 import { ArrowForwardIcon } from "@/components/ui/icons";
 import type { CapabilitiesSection, IntroSection, SectionImage } from "../_data/types";
-import { QUALITY_STAGE, STAGE_FRAMEWORKS, STAGE_SHORT_LABELS } from "../_data/fallbacks";
 
-// Lifecycle explorer (design: software-product-engineering/_light/Explorer.tsx): a 7-stage tablist + detail panel.
+// Lifecycle explorer (design: software-product-engineering/_light/Explorer.tsx): a stage tablist + detail panel.
 // From 1140px — when it fits under the header and motion is allowed — the section pins and scrolling drives the stage;
-// below 1140px every stage is a stacked card. CMS supplies the section header (intro block), stage 1 = the
-// capabilities block header + card 1, then one card per stage. Strapi has 6 cards for 7 stages: until a 7th card is
-// added in position 5 (content), stage 5 uses QUALITY_STAGE. Short labels / frameworks come from the card when its
-// planned field is filled, else the design's values; stage icons are the card `image` (no stand-in icons).
+// below 1140px every stage is a stacked card. CMS supplies everything: the section header (intro block), stage 1 = the
+// capabilities block header + card 1, then one stage per capability card (the design has 7 stages; the explorer shows
+// exactly the cards the CMS has — none is invented). Short labels / frameworks come only from the card's `shortLabel` /
+// `frameworks` fields and stage icons from the card `image`; each is omitted when empty.
 type Stage = {
   short: string;
   icon: SectionImage | null;
@@ -25,9 +24,6 @@ type Stage = {
   frameworks: string[];
 };
 
-const STAGE_COUNT = 7;
-const QUALITY_INDEX = 4;
-
 // Scroll-driven mode: each STEP px of scrolling advances one stage (~45vh, like the AI Modernization lifecycle).
 const stepFor = (vh: number) => Math.round(Math.min(460, Math.max(320, vh * 0.45)));
 const TRACK_PAD = 48; // gap between the section header and the stepper (lg:pt-12)
@@ -38,28 +34,24 @@ const flat = (s: string) => s.replace(/\s*\n+\s*/g, " ").trim();
 const pad = (n: number) => String(n).padStart(2, "0");
 const idx = (n: number) => ({ "--i": n }) as CSSProperties; // panel stagger index
 
-function buildStages(cap: CapabilitiesSection): Stage[] {
-  const cards = cap.capabilities;
-  // 7 cards → 1:1; 6 cards → the Quality stage (position 5) has no card yet.
-  const cardFor = (i: number) => (cards.length >= STAGE_COUNT ? cards[i] : i === QUALITY_INDEX ? undefined : cards[i < QUALITY_INDEX ? i : i - 1]);
+/** A stage's short label, or "" when the CMS has none (callers omit the label instead of inventing one). */
+const shortOf = (st: Stage) => st.short.trim();
 
-  return Array.from({ length: STAGE_COUNT }, (_, i) => {
-    const card = cardFor(i);
-    let body: { kicker: string; headline: string; body: string; chips: string[]; outcome: string };
-    if (i === 0 && card) {
-      // Stage 1 headline/lede live on the capabilities block itself; the card holds chips + outcome.
-      body = { kicker: cap.eyebrow, headline: cap.title, body: flat(cap.description), chips: card.bullets.map((b) => b.text), outcome: card.note ?? "" };
-    } else if (card) {
-      body = { kicker: card.stepLabel, headline: card.title, body: flat(card.lede), chips: card.bullets.map((b) => b.text), outcome: card.note ?? "" };
-    } else {
-      body = QUALITY_STAGE;
-    }
+function buildStages(cap: CapabilitiesSection): Stage[] {
+  return cap.capabilities.map((card, i) => {
+    // Stage 1 headline/lede live on the capabilities block itself; the card holds chips + outcome.
+    const body =
+      i === 0
+        ? { kicker: cap.eyebrow, headline: cap.title, body: flat(cap.description) }
+        : { kicker: card.stepLabel, headline: card.title, body: flat(card.lede) };
     return {
       ...body,
+      chips: card.bullets.map((b) => b.text),
+      outcome: card.note ?? "",
       kicker: `Stage ${pad(i + 1)} · ${body.kicker.trim()}`,
-      short: card?.shortLabel || STAGE_SHORT_LABELS[i],
-      icon: card?.icon ?? null,
-      frameworks: card?.frameworks?.length ? card.frameworks : STAGE_FRAMEWORKS[i],
+      short: card.shortLabel ?? "",
+      icon: card.icon ?? null,
+      frameworks: card.frameworks ?? [],
     };
   });
 }
@@ -167,8 +159,16 @@ export function SoftwareProductEngineeringExplorer({ intro, capabilities }: { in
     }
   };
 
+  if (stages.length === 0) return null;
   const s = stages[active];
   const nextStage = stages[(active + 1) % stages.length];
+  const nextLabel = shortOf(nextStage)
+    ? active === last
+      ? `Back to ${shortOf(nextStage).toLowerCase()}`
+      : `Next: ${shortOf(nextStage)}`
+    : active === last
+      ? "Back to start"
+      : "Next stage";
 
   return (
     <section id="lifecycle" className="px-(--container-padding) py-[32px] lg:py-[120px]">
@@ -177,7 +177,7 @@ export function SoftwareProductEngineeringExplorer({ intro, capabilities }: { in
       {/* Phones + tablets: every stage as a stacked card, no selector strip (users just scroll). */}
       <div className="mt-7 flex flex-col gap-4 md:mt-10 lg:hidden">
         {stages.map((st, i) => (
-          <article key={st.short} className="tg-spe-panel flex flex-col gap-4 p-5 sm:p-8">
+          <article key={i} className="tg-spe-panel flex flex-col gap-4 p-5 sm:p-8">
             <div className="relative z-[1] flex flex-col gap-4">
               <div className="flex items-center gap-3">
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border-18 bg-ink-card">
@@ -223,7 +223,7 @@ export function SoftwareProductEngineeringExplorer({ intro, capabilities }: { in
               </div>
               {stages.map((st, i) => (
                 <button
-                  key={st.short}
+                  key={i}
                   ref={(el) => {
                     tabs.current[i] = el;
                   }}
@@ -241,7 +241,7 @@ export function SoftwareProductEngineeringExplorer({ intro, capabilities }: { in
                     <StageIcon icon={st.icon} size={24} />
                   </span>
                   <span className="tg-spe-num">{pad(i + 1)}</span>
-                  <span className="tg-spe-label">{st.short}</span>
+                  {shortOf(st) && <span className="tg-spe-label">{shortOf(st)}</span>}
                 </button>
               ))}
             </div>
@@ -286,23 +286,25 @@ export function SoftwareProductEngineeringExplorer({ intro, capabilities }: { in
                   <p className="tg-eyebrow tg-grad-text">Outcome</p>
                   <p className="tg-h5">{s.outcome}</p>
                 </div>
-                <div style={idx(3)} className="tg-spe-aside-card flex flex-col gap-3 px-[25px] py-[21px]">
-                  <p className="tg-eyebrow text-muted">Frameworks used</p>
-                  <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
-                    {s.frameworks.map((f) => (
-                      <li key={f} className="tg-spe-chip tg-caption rounded-full border border-border-14 bg-glass px-4 py-[9px] text-primary">
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {s.frameworks.length > 0 && (
+                  <div style={idx(3)} className="tg-spe-aside-card flex flex-col gap-3 px-[25px] py-[21px]">
+                    <p className="tg-eyebrow text-muted">Frameworks used</p>
+                    <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                      {s.frameworks.map((f) => (
+                        <li key={f} className="tg-spe-chip tg-caption rounded-full border border-border-14 bg-glass px-4 py-[9px] text-primary">
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 <div style={idx(4)} className="mt-2 flex items-center justify-between gap-4">
                   <div className="flex items-center gap-[6px]" role="group" aria-label="Stage progress">
                     {stages.map((st, i) => (
                       <button
-                        key={st.short}
+                        key={i}
                         type="button"
-                        aria-label={`Go to stage ${pad(i + 1)}: ${st.short}`}
+                        aria-label={`Go to stage ${pad(i + 1)}${shortOf(st) ? `: ${shortOf(st)}` : ""}`}
                         className="tg-spe-dash"
                         data-on={i === active}
                         data-past={i < active}
@@ -311,7 +313,7 @@ export function SoftwareProductEngineeringExplorer({ intro, capabilities }: { in
                     ))}
                   </div>
                   <button type="button" onClick={() => go(active + 1)} className="tg-spe-next inline-flex items-center gap-2 text-[16px] font-medium leading-6 text-primary">
-                    <span>{active === last ? `Back to ${nextStage.short.toLowerCase()}` : `Next: ${nextStage.short}`}</span>
+                    <span>{nextLabel}</span>
                     <ArrowForwardIcon className="tg-spe-next-arrow" fill="url(#tg-grad-deep-fill)" />
                   </button>
                 </div>

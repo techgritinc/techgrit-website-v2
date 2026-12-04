@@ -1,12 +1,11 @@
 import Image from "next/image";
 import { tgDelay } from "@/components/ui/home-ui";
 import type { IntroSection } from "../_data/types";
-import { PRINCIPLE_HIGHLIGHT, PRINCIPLE_REQUIREMENTS } from "../_data/fallbacks";
 
 // Principle (design: data-ai-engineering/_light/Principle.tsx). Eyebrow + statement + lede come from the CMS intro
-// block (description paragraphs: 1 = statement, last = lede); the gradient sweeps across the block's highlightTitle (design phrase
-// while empty; if the copy no longer contains it the statement renders without it). The four requirement columns come from the
-// block's blockers.features (title / subtitle / CMS icon) with the design's four as fallback.
+// block (description paragraphs: 1 = statement, last = lede); the gradient sweeps across the block's highlightTitle (CMS
+// only; if it is empty or the copy no longer contains it the statement renders without it). The four requirement columns
+// come only from the block's blockers.features (title / subtitle / CMS icon); the row is omitted when there are none.
 export function DataAiEngineeringPrinciple({ section }: { section: IntroSection }) {
   const paras = section.description
     .split(/\n\s*\n/)
@@ -14,11 +13,9 @@ export function DataAiEngineeringPrinciple({ section }: { section: IntroSection 
     .filter(Boolean);
   const statement = (paras[0] ?? section.title).trim();
   const lede = paras.length > 1 ? paras[paras.length - 1] : "";
-  const highlight = (section.highlight || PRINCIPLE_HIGHLIGHT).trim().replace(/[.s]+$/, "").toLowerCase();
+  const highlight = (section.highlight ?? "").trim().replace(/[.s]+$/, "").toLowerCase();
   const i = highlight ? statement.toLowerCase().indexOf(highlight) : -1;
-  const reqs = section.requirements?.length
-    ? section.requirements
-    : PRINCIPLE_REQUIREMENTS.map((r) => ({ id: r.title, title: r.title, text: r.text, icon: null }));
+  const reqs = section.requirements ?? [];
 
   return (
     <section className="tg-rule-top px-(--container-padding) py-[32px] lg:py-[112px]">
@@ -44,17 +41,19 @@ export function DataAiEngineeringPrinciple({ section }: { section: IntroSection 
         )}
       </div>
 
-      <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 md:mt-12 md:gap-8 lg:grid-cols-4">
-        {reqs.map((r, idx) => (
-          <li key={r.id} data-tg="rise" style={tgDelay(300 + idx * 80)} className="tg-dai-req flex flex-col gap-3 pt-6">
-            <span className="tg-dai-req-ico flex h-8">
-              {r.icon && <Image src={r.icon.url} alt="" width={32} height={32} unoptimized className="tg-cms-icon tg-cms-icon-accent" style={{ width: 32, height: 32 }} />}
-            </span>
-            <p className="text-24 font-semibold text-primary">{r.title}</p>
-            <p className="tg-body-s text-secondary">{r.text}</p>
-          </li>
-        ))}
-      </ul>
+      {reqs.length > 0 && (
+        <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 md:mt-12 md:gap-8 lg:grid-cols-4">
+          {reqs.map((r, idx) => (
+            <li key={r.id} data-tg="rise" style={tgDelay(300 + idx * 80)} className="tg-dai-req flex flex-col gap-3 pt-6">
+              <span className="tg-dai-req-ico flex h-8">
+                {r.icon && <Image src={r.icon.url} alt="" width={32} height={32} unoptimized className="tg-cms-icon tg-cms-icon-accent" style={{ width: 32, height: 32 }} />}
+              </span>
+              <p className="text-24 font-semibold text-primary">{r.title}</p>
+              <p className="tg-body-s text-secondary">{r.text}</p>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

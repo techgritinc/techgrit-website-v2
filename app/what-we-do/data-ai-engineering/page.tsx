@@ -6,7 +6,6 @@ import HomeMotion from "@/components/ui/HomeMotion";
 import ServiceFaq from "@/components/ui/ServiceFaq";
 import ServiceCtaCard from "@/components/ui/ServiceCtaCard";
 import { withSource } from "@/lib/routes";
-import { CTA_SECONDARY, FAQ_LINK } from "./_data/fallbacks";
 import { DataAiEngineeringHero } from "./_components/data-ai-engineering-hero";
 import { DataAiEngineeringPrinciple } from "./_components/data-ai-engineering-principle";
 import { DataAiEngineeringCapabilities } from "./_components/data-ai-engineering-capabilities";
@@ -57,7 +56,7 @@ export default async function DataAiEngineeringPage() {
           case "outcome":
             return <DataAiEngineeringMatrix key={section.order} section={section} />;
           case "faq":
-            return <ServiceFaq key={section.order} section={section} fallbackLink={FAQ_LINK} variant="alt" />;
+            return <ServiceFaq key={section.order} section={section} variant="alt" />;
           case "finalCta":
             return (
               <ServiceCtaCard
@@ -70,7 +69,7 @@ export default async function DataAiEngineeringPage() {
                 secondary={
                   section.secondaryCtaLabel && section.secondaryCtaLink
                     ? { label: section.secondaryCtaLabel, href: section.secondaryCtaLink }
-                    : CTA_SECONDARY
+                    : undefined
                 }
               />
             );

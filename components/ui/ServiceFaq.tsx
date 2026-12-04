@@ -6,8 +6,10 @@ import { MinusIcon, PlusIcon } from "@/components/ui/icons";
 
 // v2 What We Do FAQ (promoted from AI-Modernization, now shared by AI-Modernization, Software Product Engineering and
 // Data & AI Engineering): heading + gradient link (left), single-open accordion (right). The panel height animates
-// 240ms ease-out; the first item starts open. The link comes from the CMS FAQ block (ctaLabel/ctaLink) and falls
-// back to the page's own `fallbackLink` while those fields are empty. `variant="alt"` is the Data & AI treatment:
+// 240ms ease-out; the first item starts open. The link comes from the CMS FAQ block (ctaLabel/ctaLink) and is omitted
+// when those fields are empty. `fallbackLink` is legacy: only the AI-Accelerated Modernization page still passes it
+// (its removal lives on that page's own branch); the Software Product Engineering and Data & AI pages do not.
+// `variant="alt"` is the Data & AI treatment:
 // section-alt background, hairlines top and bottom and a 72px (120px from lg) vertical padding.
 export type ServiceFaqSection = {
   eyebrow: string;
@@ -23,11 +25,11 @@ export default function ServiceFaq({
   variant = "default",
 }: {
   section: ServiceFaqSection;
-  fallbackLink: { label: string; href: string };
+  fallbackLink?: { label: string; href: string };
   variant?: "default" | "alt";
 }) {
   const base = useId();
-  const link = section.ctaLabel?.trim() && section.ctaLink?.trim() ? { label: section.ctaLabel, href: section.ctaLink } : fallbackLink;
+  const link = section.ctaLabel?.trim() && section.ctaLink?.trim() ? { label: section.ctaLabel, href: section.ctaLink } : (fallbackLink ?? null);
   const [open, setOpen] = useState<string | null>(section.items.find((i) => i.defaultOpen)?.id ?? null);
 
   return (
@@ -44,7 +46,7 @@ export default function ServiceFaq({
           <h2 data-tg="rise" style={tgDelay(80)} className="tg-h2">
             {section.title}
           </h2>
-          <HomeGradLink arrow="phosphor" href={link.href} label={link.label} sizeClass="w-fit text-[18px]" style={tgDelay(160)} />
+          {link && <HomeGradLink arrow="phosphor" href={link.href} label={link.label} sizeClass="w-fit text-[18px]" style={tgDelay(160)} />}
         </div>
 
         <div data-tg="rise" style={tgDelay(120)} className="min-w-0 flex-1 border-t border-border-14">

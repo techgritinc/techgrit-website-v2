@@ -3,13 +3,19 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import { tgDelay } from "@/components/ui/home-ui";
 import { CircleCheckIcon } from "@/components/ui/icons";
 import type { SectionImage, WhySection } from "../_data/types";
-import { BENTO_CHECKS, BENTO_FOUNDATION, BENTO_LEDE, BENTO_TITLE } from "../_data/fallbacks";
 
 // Why AI-first data engineering — bento (design: data-ai-engineering/_light/Bento.tsx). Tile 1 is the featured
 // "foundation" tile with the animated quality bars (an aria-hidden illustration with fixed values); tiles 2–5 are
-// numbered 02–05 with their CMS icons. Header: once the block's serviceLabel is filled the eyebrow/heading/lede are
-// serviceLabel/title/subtitle; until then the eyebrow is the block title and the heading/lede are the design's.
+// numbered 02–05 with their CMS icons. Header: eyebrow / heading / lede are the block's serviceLabel / title / subtitle.
 const pad = (n: number) => String(n).padStart(2, "0");
+
+// Decorative quality-bar illustration (aria-hidden, not editable content — no CMS field exists for it).
+const BENTO_CHECKS = [
+  { label: "Completeness", pct: 96 },
+  { label: "Validity", pct: 91 },
+  { label: "Freshness", pct: 88 },
+  { label: "Lineage coverage", pct: 100 },
+];
 
 // The icon slot is always laid out at its design size (empty until the CMS supplies the icon).
 function TileIcon({ icon, size = 24 }: { icon: SectionImage | null; size?: number }) {
@@ -23,9 +29,7 @@ function TileIcon({ icon, size = 24 }: { icon: SectionImage | null; size?: numbe
 export function DataAiEngineeringWhy({ section }: { section: WhySection }) {
   const [feat, ...rest] = section.tiles;
   if (!feat) return null;
-  const header = section.hasEyebrowField
-    ? { eyebrow: section.eyebrow, title: section.title, lede: section.lede }
-    : { eyebrow: section.title, title: BENTO_TITLE, lede: BENTO_LEDE };
+  const header = { eyebrow: section.eyebrow, title: section.title, lede: section.lede };
 
   return (
     <section className="px-(--container-padding) py-[32px] lg:py-[120px]">
@@ -34,7 +38,7 @@ export function DataAiEngineeringWhy({ section }: { section: WhySection }) {
       <div data-tg="fade" className="tg-dai-bento mt-8 grid gap-5 md:mt-12 xl:grid-cols-[minmax(0,520px)_minmax(0,1fr)]">
         <article className="tg-dai-feat flex flex-col gap-5 p-7 sm:p-9">
           <div className="relative z-[1] flex items-center justify-between">
-            <p className="tg-eyebrow tg-grad-text">{feat.stepLabel || BENTO_FOUNDATION}</p>
+            <p className="tg-eyebrow tg-grad-text">{feat.stepLabel}</p>
             <TileIcon icon={feat.icon} size={32} />
           </div>
           <div className="tg-dai-qual relative z-[1] flex flex-col gap-[10px] p-5" aria-hidden="true">

@@ -19,7 +19,8 @@ export default function ServiceCtaCard({
   title: string;
   description: string;
   primary: { label: string; href: string };
-  secondary: { label: string; href: string };
+  /** Secondary text link; omitted when the CMS supplies none. */
+  secondary?: { label: string; href: string };
   variant?: "spe" | "dai";
   /** Drops a first sentence that repeats the headline (SPE: the CMS lede opens with it). */
   dedupeLede?: boolean;
@@ -50,12 +51,14 @@ export default function ServiceCtaCard({
           )}
           <h2 className="tg-h2 max-w-[760px]">{title}</h2>
           {lede && <p className="tg-body max-w-[760px] text-secondary">{lede}</p>}
-          <a href={secondary.href} className="tg-btn-text mt-1 w-fit">
-            <span>
-              <CtaLabel text={secondary.label} />
-            </span>
-            <ArrowForwardIcon />
-          </a>
+          {secondary && (
+            <a href={secondary.href} className="tg-btn-text mt-1 w-fit">
+              <span>
+                <CtaLabel text={secondary.label} />
+              </span>
+              <ArrowForwardIcon />
+            </a>
+          )}
         </div>
 
         <div

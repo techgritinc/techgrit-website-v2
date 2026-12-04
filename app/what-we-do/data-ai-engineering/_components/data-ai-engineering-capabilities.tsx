@@ -5,13 +5,11 @@ import Image from "next/image";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { ArrowForwardIcon, ArrowUpRightIcon, ArrowsClockwiseIcon } from "@/components/ui/icons";
 import type { Capability, CapabilitiesSection, SectionImage } from "../_data/types";
-import { LAYERS_LEDE, LAYERS_LOOP, LAYERS_TITLE, LAYER_KICKERS } from "../_data/fallbacks";
 
 // Lifecycle layer stack (design: data-ai-engineering/_light/LayerStack.tsx). Layers = the first five CMS capability
 // cards: a vertical stepper (tablist, ↑/↓/Home/End) + detail panel from 1140px, stacked cards below. Kicker =
-// card.shortLabel, icon = card.image, loop pill = block.footnote — design copy while those planned fields are empty.
-// Header: once the block's badgeLabel is filled the eyebrow/heading/lede are badgeLabel/title/subtitle; until then the
-// eyebrow is the block title and the heading/lede are the design's.
+// card.shortLabel, icon = card.image, loop pill = block.footnote — all CMS-only, each omitted when its field is empty.
+// Header: eyebrow / heading / lede are the block's badgeLabel / title / subtitle.
 const pad = (n: number) => String(n).padStart(2, "0");
 const ledeOf = (c: Capability) => c.lede.replace(/\s*Capabilities\s*$/i, "").trim();
 
@@ -41,10 +39,8 @@ export function DataAiEngineeringCapabilities({ section }: { section: Capabiliti
   const [active, setActive] = useState(0);
   if (!layers[active]) return null;
 
-  const loop = section.footnote || LAYERS_LOOP;
-  const header = section.hasEyebrowField
-    ? { eyebrow: section.eyebrow, title: section.title, lede: section.description }
-    : { eyebrow: section.title, title: LAYERS_TITLE, lede: LAYERS_LEDE };
+  const loop = section.footnote;
+  const header = { eyebrow: section.eyebrow, title: section.title, lede: section.description };
 
   const select = (i: number, focusIn?: HTMLElement) => {
     const n = Math.max(0, Math.min(last, i));
@@ -69,7 +65,7 @@ export function DataAiEngineeringCapabilities({ section }: { section: Capabiliti
     select(active + next, list);
   };
 
-  const kicker = (c: Capability, i: number) => c.shortLabel || LAYER_KICKERS[i] || "";
+  const kicker = (c: Capability) => c.shortLabel ?? "";
 
   const renderPanel = (i: number) => {
     const cap = layers[i];
@@ -155,7 +151,7 @@ export function DataAiEngineeringCapabilities({ section }: { section: Capabiliti
                           <LayerIcon icon={l.icon} size={24} />
                         </span>
                         <span className="tg-dai-ctext">
-                          <span className="tg-dai-kick">{kicker(l, i)}</span>
+                          {kicker(l) && <span className="tg-dai-kick">{kicker(l)}</span>}
                           <span className="tg-dai-ctitle">{l.stepLabel}</span>
                         </span>
                         {on ? (
@@ -169,12 +165,14 @@ export function DataAiEngineeringCapabilities({ section }: { section: Capabiliti
                 );
               })}
             </div>
-            <div className="tg-dai-looprow">
-              <p className="tg-dai-loop">
-                <ArrowsClockwiseIcon fill="url(#tg-grad-deep-fill)" />
-                {loop}
-              </p>
-            </div>
+            {loop && (
+              <div className="tg-dai-looprow">
+                <p className="tg-dai-loop">
+                  <ArrowsClockwiseIcon fill="url(#tg-grad-deep-fill)" />
+                  {loop}
+                </p>
+              </div>
+            )}
           </div>
 
           {/* ≥1140 · detail panel */}
@@ -221,10 +219,12 @@ export function DataAiEngineeringCapabilities({ section }: { section: Capabiliti
                 </div>
               </article>
             ))}
-            <p className="tg-dai-loop">
-              <ArrowsClockwiseIcon fill="url(#tg-grad-deep-fill)" />
-              {loop}
-            </p>
+            {loop && (
+              <p className="tg-dai-loop">
+                <ArrowsClockwiseIcon fill="url(#tg-grad-deep-fill)" />
+                {loop}
+              </p>
+            )}
           </div>
         </div>
       </div>

@@ -25,7 +25,7 @@ export interface HeroSection {
   secondaryCtaLink?: string;
   image: SectionImage | null;
   visual?: HeroVisualSources | null; // Strapi: Hero → visual; null until uploaded
-  proofStats?: { value: string; label: string }[]; // Strapi: Hero → proofStats; empty → design fallback
+  proofStats?: { value: string; label: string }[]; // Strapi: Hero → proofStats; empty → the proof rail is omitted
 }
 
 export interface Blocker {
@@ -57,8 +57,8 @@ export interface Capability {
   note?: string;
   bullets: CapabilityBullet[];
   icon?: SectionImage | null; // Strapi: capabilityCard → image
-  shortLabel?: string; // Strapi: capabilityCard → shortLabel (planned)
-  frameworks?: string[]; // Strapi: capabilityCard → frameworks (planned)
+  shortLabel?: string; // Strapi: capabilityCard → shortLabel — the stepper label; empty → the label is omitted
+  frameworks?: string[]; // Strapi: capabilityCard → frameworks (features.title) — "Frameworks used"; empty → the card is omitted
 }
 
 export interface CapabilitiesSection {
