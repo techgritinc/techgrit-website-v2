@@ -4,13 +4,13 @@ import { useId, useState } from "react";
 import { HomeEyebrow, HomeGradLink, tgDelay } from "@/components/ui/home-ui";
 import { MinusIcon, PlusIcon } from "@/components/ui/icons";
 import type { FaqSection } from "../_data/types";
-import { FAQ_LINK } from "../_data/fallbacks";
 
 // FAQ: heading + "Talk to an architect" link (left), single-open accordion (right). The panel height animates
 // 240ms ease-out; the first item starts open.
 export function AiModernizationFaq({ section }: { section: FaqSection }) {
   const base = useId();
-  const link = section.ctaLabel && section.ctaLink ? { label: section.ctaLabel, href: section.ctaLink } : FAQ_LINK;
+  // The link under the heading comes only from the CMS (PD-FAQ → ctaLabel / ctaLink); omitted when empty.
+  const link = section.ctaLabel && section.ctaLink ? { label: section.ctaLabel, href: section.ctaLink } : null;
   const [open, setOpen] = useState<string | null>(section.items.find((i) => i.defaultOpen)?.id ?? null);
 
   return (
@@ -21,7 +21,7 @@ export function AiModernizationFaq({ section }: { section: FaqSection }) {
           <h2 data-tg="rise" style={tgDelay(80)} className="tg-h2">
             {section.title}
           </h2>
-          <HomeGradLink href={link.href} label={link.label} sizeClass="w-fit text-[18px]" style={tgDelay(160)} />
+          {link && <HomeGradLink href={link.href} label={link.label} sizeClass="w-fit text-[18px]" style={tgDelay(160)} />}
         </div>
 
         <div data-tg="rise" style={tgDelay(120)} className="min-w-0 flex-1 border-t border-border-14">

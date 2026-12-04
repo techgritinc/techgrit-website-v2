@@ -16,7 +16,7 @@ import { AiModernizationClosingCta } from "./_components/ai-modernization-closin
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getAiModernizationData();
-  if (!content) return {};
+  if (!content?.seo) return {};
 
   return {
     title: content.seo.metaTitle,
