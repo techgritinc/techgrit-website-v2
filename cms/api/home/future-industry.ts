@@ -17,6 +17,7 @@ export type StrapiFutureIndustrySection = {
   subtitle: string;
   exploreIndustryLabel: string;
   exploreIndustryLink: string;
+  exploreIndustryIcon?: StrapiMedia | null;
   industries: StrapiIndustry[];
   __component: "home.future-industry";
 };
@@ -29,6 +30,7 @@ export type FutureIndustryData = {
   subtitle: string;
   exploreLabel: string;
   exploreLink: string;
+  exploreIcon: HomeIcon | null;
   industries: IndustryCard[];
 };
 
@@ -52,6 +54,7 @@ export function toFutureIndustry(section: StrapiFutureIndustrySection): FutureIn
     subtitle: section.subtitle,
     exploreLabel: section.exploreIndustryLabel,
     exploreLink: section.exploreIndustryLink,
+    exploreIcon: toIcon(section.exploreIndustryIcon),
     industries,
   };
 }

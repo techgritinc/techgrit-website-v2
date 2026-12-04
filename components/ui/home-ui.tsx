@@ -1,4 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
+import Image from "next/image";
+import type { HomeIcon } from "@/cms/api/home/shared";
 import Button from "@/components/ui/Button";
 import CtaLabel from "@/components/ui/CtaLabel";
 import { ArrowForwardIcon, ArrowRightIcon } from "@/components/ui/icons";
@@ -51,6 +53,7 @@ export function HomeGradLink({
   sizeClass = "text-sm sm:text-base",
   style,
   arrow = "stroke",
+  icon,
 }: {
   href: string;
   label: string;
@@ -58,11 +61,16 @@ export function HomeGradLink({
   sizeClass?: string;
   style?: CSSProperties;
   arrow?: "stroke" | "phosphor";
+  /** CMS-supplied arrow. When the prop is passed (even as null) the icon comes only from the CMS — no
+   *  built-in arrow is drawn; omit the prop to keep the built-in `arrow`. */
+  icon?: HomeIcon | null;
 }) {
   return (
     <a href={href} data-tg="rise" style={style} className={`tg-grad-link inline-flex items-center gap-2 font-semibold leading-6 ${sizeClass}`}>
       <span className="tg-grad-text">{label}</span>
-      {arrow === "phosphor" ? (
+      {icon !== undefined ? (
+        icon && <Image className="tg-cms-icon tg-cms-icon-accent shrink-0" src={icon.url} alt={icon.alt} width={16} height={16} />
+      ) : arrow === "phosphor" ? (
         <ArrowForwardIcon fill="url(#tg-grad-deep-fill)" />
       ) : (
         <ArrowRightIcon width={16} height={16} strokeWidth={1.8} stroke="url(#tg-grad-deep)" />

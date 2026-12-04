@@ -28,8 +28,8 @@ export default function IndustriesSection({ data }: { data: FutureIndustryData }
             {data.subtitle}
           </p>
         )}
-        {/* Label/link come only from the CMS; with no link published the control is omitted. */}
-        {data.exploreLink && <HomeGradLink href={data.exploreLink} label={data.exploreLabel ?? ""} style={tgDelay(240)} />}
+        {/* Label, link and arrow icon come only from the CMS; with no link published the control is omitted. */}
+        {data.exploreLink && <HomeGradLink href={data.exploreLink} label={data.exploreLabel ?? ""} icon={data.exploreIcon} style={tgDelay(240)} />}
       </div>
 
       <div className="min-w-0 flex-1 border-t border-border-14" onMouseLeave={() => setActive(0)}>
