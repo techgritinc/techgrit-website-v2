@@ -10,7 +10,7 @@ import { HomeEyebrow, HomeGradLink, tgDelay } from "./home-ui";
 // hovering a row adds the orange wash, turns the title gradient and fills the arrow circle.
 export default function IndustriesSection({ data }: { data: FutureIndustryData }) {
   const [active, setActive] = useState(0);
-  const rows = data.industries.map((i) => ({ id: i.id, title: i.title, description: i.description, href: i.href || `/industries/${i.slug}`, icon: i.icon }));
+  const rows = data.industries.map((i) => ({ id: i.id, title: i.title, description: i.description, href: i.href, icon: i.icon }));
   if (!rows.length) return null;
 
   return (
@@ -28,8 +28,8 @@ export default function IndustriesSection({ data }: { data: FutureIndustryData }
             {data.subtitle}
           </p>
         )}
-        {/* Label/link from the CMS (empty in Strapi today, so only the arrow shows, as in the design). */}
-        <HomeGradLink href={data.exploreLink || "/industries"} label={data.exploreLabel ?? ""} style={tgDelay(240)} />
+        {/* Label/link come only from the CMS; with no link published the control is omitted. */}
+        {data.exploreLink && <HomeGradLink href={data.exploreLink} label={data.exploreLabel ?? ""} style={tgDelay(240)} />}
       </div>
 
       <div className="min-w-0 flex-1 border-t border-border-14" onMouseLeave={() => setActive(0)}>
@@ -38,7 +38,7 @@ export default function IndustriesSection({ data }: { data: FutureIndustryData }
           return (
             <a
               key={r.id}
-              href={r.href}
+              href={r.href ?? undefined}
               data-tg="rise"
               data-active={on}
               onMouseEnter={() => setActive(i)}

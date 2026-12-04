@@ -22,7 +22,7 @@ export default function CaseStudiesSection({ data }: { data: CaseStudiesData }) 
             {data.title}
           </h2>
         </div>
-        {data.viewAllLabel && <HomeGradLink href={data.viewAllLink || "/insights/case-studies/"} label={data.viewAllLabel} sizeClass="text-base" />}
+        {data.viewAllLabel && data.viewAllLink && <HomeGradLink href={data.viewAllLink} label={data.viewAllLabel} sizeClass="text-base" />}
       </div>
 
       <Link
