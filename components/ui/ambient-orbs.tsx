@@ -85,7 +85,13 @@ export function AmbientOrbs() {
   // second orb (matching that reference file exactly) instead of blue. Checked before the shared
   // /what-we-do/ branch so it matches first for this one route.
   // v2 AI-Accelerated Modernization is a flat light/dark surface with its own section glows — no orbs.
-  if (pathname?.startsWith("/what-we-do/ai-modernization")) return null;
+  // Software Product Engineering and Data & AI Engineering are v2 flat surfaces with their own section glows too.
+  if (
+    pathname?.startsWith("/what-we-do/ai-modernization") ||
+    pathname?.startsWith("/what-we-do/software-product-engineering") ||
+    pathname?.startsWith("/what-we-do/data-ai-engineering")
+  )
+    return null;
   // v2 Platform Engineering and Managed Services are flat surfaces with their own section glows — no orbs.
   if (pathname?.startsWith("/what-we-do/platform-engineering")) return null;
   if (pathname?.startsWith("/what-we-do/managed-services")) return null;

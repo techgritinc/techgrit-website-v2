@@ -1,47 +1,232 @@
-import { GlassCard, GlassCardTitle, GlassCardDescription } from "@/components/ui/GlassCard";
-import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
-import type { CapabilitiesSection } from "../_data/types";
+"use client";
+
+import { useState, type CSSProperties, type KeyboardEvent } from "react";
+import Image from "next/image";
+import SectionHeader from "@/components/ui/SectionHeader";
+import { ArrowForwardIcon, ArrowUpRightIcon, ArrowsClockwiseIcon } from "@/components/ui/icons";
+import type { Capability, CapabilitiesSection, SectionImage } from "../_data/types";
+
+// Lifecycle layer stack (design: data-ai-engineering/_light/LayerStack.tsx). Layers = the first five CMS capability
+// cards: a vertical stepper (tablist, ↑/↓/Home/End) + detail panel from 1140px, stacked cards below. Kicker =
+// card.shortLabel, icon = card.image, loop pill = block.footnote — all CMS-only, each omitted when its field is empty.
+// Header: eyebrow / heading / lede are the block's badgeLabel / title / subtitle.
+const pad = (n: number) => String(n).padStart(2, "0");
+const ledeOf = (c: Capability) => c.lede.replace(/\s*Capabilities\s*$/i, "").trim();
+
+// The icon slot is always laid out at its design size (empty until the CMS supplies the icon).
+// `shrink` (stacked cards): like the design's inline icon it may give up width to a long eyebrow before that wraps.
+function LayerIcon({ icon, size, className = "", shrink = false }: { icon?: SectionImage | null; size: number; className?: string; shrink?: boolean }) {
+  return (
+    <span className={shrink ? "flex min-w-0" : "flex shrink-0"} style={{ width: size, height: size }}>
+      {icon && (
+        <Image
+          src={icon.url}
+          alt=""
+          width={size}
+          height={size}
+          unoptimized
+          className={`tg-cms-icon tg-cms-icon-accent ${className}`}
+          style={shrink ? { width: size, height: size, maxWidth: "100%", objectFit: "contain" } : { width: size, height: size }}
+        />
+      )}
+    </span>
+  );
+}
 
 export function DataAiEngineeringCapabilities({ section }: { section: CapabilitiesSection }) {
-  return (
-    <section id="capabilities" className="relative scroll-mt-24">
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) py-[64px]">
-        <RevealOnScroll>
-          <div className="mb-11 text-center">
-            <div className="mb-3 text-[14px] font-extrabold uppercase tracking-[0.16em] text-orange">
-              {section.eyebrow}
-            </div>
-            <h2 className="text-[clamp(30px,3.6vw,42px)] leading-[1.06] font-bold tracking-[-0.03em] text-white">
-              {section.title}
-            </h2>
-            <p className="mx-auto mt-3.5 max-w-[640px] text-[16px] leading-[1.6] text-text-66">
-              {section.description}
-            </p>
+  const layers = section.capabilities.slice(0, 5);
+  const last = layers.length - 1;
+  const [active, setActive] = useState(0);
+  if (!layers[active]) return null;
+
+  const loop = section.footnote;
+  const header = { eyebrow: section.eyebrow, title: section.title, lede: section.description };
+
+  const select = (i: number, focusIn?: HTMLElement) => {
+    const n = Math.max(0, Math.min(last, i));
+    setActive(n);
+    focusIn?.querySelector<HTMLElement>(`[data-i="${n}"]`)?.focus();
+  };
+  const onKey = (e: KeyboardEvent) => {
+    const next = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+    const list = e.currentTarget as HTMLElement;
+    if (e.key === "Home") {
+      e.preventDefault();
+      select(0, list);
+      return;
+    }
+    if (e.key === "End") {
+      e.preventDefault();
+      select(last, list);
+      return;
+    }
+    if (!next) return;
+    e.preventDefault();
+    select(active + next, list);
+  };
+
+  const kicker = (c: Capability) => c.shortLabel ?? "";
+
+  const renderPanel = (i: number) => {
+    const cap = layers[i];
+    const nextLabel = i < last ? `Next layer: ${layers[i + 1].stepLabel}` : `Back to layer ${pad(1)}`;
+    return (
+      <div className={`${i === active ? "tg-dai-panel-in " : ""}relative z-[1] flex flex-col gap-5`}>
+        <p className="tg-eyebrow tg-grad-text w-fit">
+          Layer {pad(i + 1)} · {cap.stepLabel}
+        </p>
+        <h3 className="tg-h3 font-heading-calibri">{cap.title}</h3>
+        <p className="tg-body whitespace-pre-line text-secondary">{ledeOf(cap)}</p>
+        <p className="tg-eyebrow text-muted">Capabilities</p>
+        <ul className="m-0 flex list-none flex-wrap gap-[10px] p-0">
+          {cap.bullets.map((b) => (
+            <li key={b.id} className="tg-dai-chip tg-caption rounded-full border border-border-14 bg-glass px-[14px] py-2 text-primary">
+              {b.text}
+            </li>
+          ))}
+        </ul>
+        {cap.note && (
+          <div className="tg-dai-outcome flex flex-col gap-2 p-5">
+            <p className="tg-eyebrow tg-grad-text w-fit">Outcome</p>
+            <p className="text-[20px] font-semibold leading-[26px] text-primary">{cap.note}</p>
           </div>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {section.capabilities.map((capability) => (
-              <GlassCard key={capability.id} variant="serviceCapability">
-                <div className="mb-[8px] text-[14px] font-extrabold tracking-[0.14em] text-orange">
-                  {capability.stepLabel}
-                </div>
-                <GlassCardTitle variant="serviceCapability">{capability.title}</GlassCardTitle>
-                <GlassCardDescription variant="serviceCapability">{capability.lede}</GlassCardDescription>
-                <ul className="mt-3.5 flex flex-col gap-[8px]">
-                  {capability.bullets.map((bullet) => (
-                    <li key={bullet.id} className="relative pl-4 text-[14px] leading-[1.5] text-70">
-                      <span className="absolute top-2 left-0 h-1.5 w-1.5 rounded-full bg-orange" />
-                      {bullet.text}
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex-1" />
-                {capability.note && (
-                  <p className="mt-4 line-clamp-2 min-h-[40px] border-t border-border-8 pt-3 text-[14px] leading-[1.5] text-60 italic">{capability.note}</p>
-                )}
-              </GlassCard>
+        )}
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-[6px]" role="group" aria-label="Layer progress">
+            {layers.map((l, li) => (
+              <button
+                key={l.id}
+                type="button"
+                className="tg-dai-seg"
+                data-on={li === active}
+                data-past={li < active}
+                aria-label={`Layer ${pad(li + 1)}: ${l.stepLabel}`}
+                aria-current={li === active}
+                onClick={() => select(li)}
+              />
             ))}
           </div>
-        </RevealOnScroll>
+          <button type="button" className="tg-dai-next tg-body-s inline-flex items-center gap-2" onClick={() => select(i < last ? i + 1 : 0)}>
+            {nextLabel}
+            <ArrowForwardIcon fill="url(#tg-grad-deep-fill)" />
+          </button>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <section id="lifecycle" className="tg-alt-band px-(--container-padding) py-[32px] lg:py-[120px]">
+      <SectionHeader eyebrow={header.eyebrow} title={header.title} lede={header.lede} />
+
+      <div data-tg="fade" className="tg-dai-ex mt-8 lg:mt-14">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-14">
+          {/* ≥1140 · top-down stepper (role=tablist, ↑/↓) */}
+          <div className="tg-dai-steps hidden lg:flex">
+            <div role="tablist" aria-orientation="vertical" aria-label="Lifecycle layers" className="flex flex-col" onKeyDown={onKey}>
+              {layers.map((l, i) => {
+                const on = active === i;
+                const isLast = i === last;
+                return (
+                  <button
+                    key={l.id}
+                    data-i={i}
+                    type="button"
+                    role="tab"
+                    aria-selected={on}
+                    tabIndex={on ? 0 : -1}
+                    className="tg-dai-step tg-dai-step-in"
+                    data-last={isLast}
+                    style={{ "--d": `${200 + i * 110}ms` } as CSSProperties}
+                    onClick={() => select(i)}
+                  >
+                    <span className="tg-dai-rail" aria-hidden="true">
+                      <span className="tg-dai-rail-pad" />
+                      <span className="tg-dai-node">{pad(i + 1)}</span>
+                      {!isLast && <span className="tg-dai-conn" />}
+                    </span>
+                    <span className="tg-dai-cardwrap">
+                      <span className="tg-dai-card">
+                        <span className="tg-dai-chipico">
+                          <LayerIcon icon={l.icon} size={24} />
+                        </span>
+                        <span className="tg-dai-ctext">
+                          {kicker(l) && <span className="tg-dai-kick">{kicker(l)}</span>}
+                          <span className="tg-dai-ctitle">{l.stepLabel}</span>
+                        </span>
+                        {on ? (
+                          <ArrowForwardIcon className="tg-dai-go" width={20} height={20} />
+                        ) : (
+                          <ArrowUpRightIcon className="tg-dai-go" width={20} height={20} fill="url(#tg-grad-deep-fill)" />
+                        )}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            {loop && (
+              <div className="tg-dai-looprow">
+                <p className="tg-dai-loop">
+                  <ArrowsClockwiseIcon fill="url(#tg-grad-deep-fill)" />
+                  {loop}
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* ≥1140 · detail panel */}
+          <div className="tg-dai-panel-wrap hidden min-w-0 flex-1 lg:grid">
+            {/* every panel shares one grid cell so the box is as tall as the longest — no layout jump between layers */}
+            {layers.map((l, i) => (
+              <div
+                key={l.id}
+                className={`tg-dai-panel col-start-1 row-start-1 p-8 lg:min-h-[604px] lg:p-11 ${i === active ? "" : "invisible"}`}
+                role="tabpanel"
+                aria-hidden={i !== active}
+              >
+                {renderPanel(i)}
+              </div>
+            ))}
+          </div>
+
+          {/* <1140 · every layer as a stacked card (no selector, users just scroll) */}
+          <div className="flex flex-col gap-4 lg:hidden">
+            {layers.map((l, i) => (
+              <article key={l.id} className="tg-dai-panel flex flex-col gap-4 p-5 sm:p-8">
+                <div className="relative z-[1] flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <LayerIcon icon={l.icon} size={24} shrink />
+                    <p className="tg-eyebrow tg-grad-text">
+                      Layer {pad(i + 1)} · {l.stepLabel}
+                    </p>
+                  </div>
+                  <h3 className="tg-h3 font-heading-calibri">{l.title}</h3>
+                  <p className="tg-body line-clamp-5 whitespace-pre-line text-secondary">{ledeOf(l)}</p>
+                  <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                    {l.bullets.map((b) => (
+                      <li key={b.id} className="tg-caption rounded-full border border-border-14 bg-glass px-3 py-[7px] text-primary">
+                        {b.text}
+                      </li>
+                    ))}
+                  </ul>
+                  {l.note && (
+                    <div className="tg-dai-outcome flex flex-col gap-2 p-4">
+                      <p className="tg-eyebrow tg-grad-text w-fit">Outcome</p>
+                      <p className="text-17 font-semibold text-primary">{l.note}</p>
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+            {loop && (
+              <p className="tg-dai-loop">
+                <ArrowsClockwiseIcon fill="url(#tg-grad-deep-fill)" />
+                {loop}
+              </p>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );

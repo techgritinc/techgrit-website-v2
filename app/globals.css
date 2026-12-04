@@ -407,6 +407,7 @@
    * Tailwind's own 0.025/0.05/0.1em instead of our 0.06/0.10/0.16em.
    * Heading letter-spacing (--ls-tight/-snug/-normal) is intentionally
    * NOT mapped — same reasoning as heading font-size above. */
+  --tracking-tile: var(--ls-tile);
   --tracking-wide: var(--ls-wide);
   --tracking-wider: var(--ls-wider);
   --tracking-widest: var(--ls-widest);
@@ -590,6 +591,16 @@
   --shadow-play: var(--shadow-play);
   --shadow-play-hover: var(--shadow-play-hover);
   --shadow-input-focus: var(--shadow-input-focus);
+  --text-fluid-hero-spe: var(--text-fluid-hero-spe);
+  --text-fluid-hero-dai: var(--text-fluid-hero-dai);
+  --text-fluid-statement: var(--text-fluid-statement);
+  --text-fluid-score: var(--text-fluid-score);
+  --text-fluid-score--line-height: 1.2;
+  --text-24: var(--text-24);
+  --text-24--line-height: 30px;
+  --text-17: var(--text-17);
+  --text-17--line-height: 24px;
+  --background-image-span-bar: var(--gradient-span-bar);
   --text-fluid-display: var(--text-fluid-display);
   --text-fluid-display--line-height: var(--lh-fluid-display);
   --text-fluid-h2: var(--text-fluid-h2);
@@ -1851,6 +1862,263 @@
 }
 
 /* ----------------------------------------------------------
+ * v2 WHAT WE DO · SOFTWARE PRODUCT ENGINEERING + DATA & AI ENGINEERING
+ * app/what-we-do/{software-product-engineering,data-ai-engineering}/_components/*
+ * (specs/v2-revamp/software-product-engineering, data-ai-engineering). Ported from the design repo's
+ * app/what-we-do/{software-product-engineering/_light/spe.css, data-ai-engineering/_light/dai.css}: the design hl/spe/dai
+ * variables resolved onto production tokens, keyframes renamed tg*, dark overrides keyed off data-theme, the design's
+ * `.hl-js [data-hl]` pre-enter states keyed off `.tg-js [data-tg]`. Remaining literals are one-off decorative
+ * washes/glows (rgb(var(--tg-accent-tint-rgb)) is the design's rgba(255,123,0,…)) used by a single visual.
+ * ---------------------------------------------------------- */
+@layer components {
+
+  /* ---- Shared: alt band (section-alt + hairlines), closing CTA card ---- */
+  .tg-alt-band { background: var(--color-ink-mid); border-top: 1px solid var(--color-border-8); border-bottom: 1px solid var(--color-border-8); }
+  .tg-rule-top { border-top: 1px solid var(--color-border-8); }
+  .tg-svc-cta { position: relative; overflow: hidden; border-radius: 40px; border: 1px solid var(--color-border-orange-35); background: var(--color-raised); }
+  .tg-svc-cta::before { content: ""; position: absolute; left: -120px; top: 20px; width: 640px; height: 260px; pointer-events: none;
+    background: radial-gradient(closest-side, rgb(var(--tg-accent-tint-rgb) / 0.20), rgb(var(--tg-accent-tint-rgb) / 0)); }
+  [data-theme="dark"] .tg-svc-cta::before { background: radial-gradient(closest-side, rgb(var(--tg-accent-tint-rgb) / 0.32), rgb(var(--tg-accent-tint-rgb) / 0)); }
+  /* Data & AI variant draws its glow as a child (fades in) so ::before is unused there. */
+  .tg-svc-cta-dai::before { content: none; }
+  .tg-svc-cta-glow { position: absolute; left: -120px; top: 20px; width: 640px; height: 280px; pointer-events: none; transition: opacity 1000ms var(--ease-enter) 300ms;
+    background: radial-gradient(closest-side, rgb(var(--tg-accent-tint-rgb) / 0.18), rgb(var(--tg-accent-tint-rgb) / 0)); }
+  [data-theme="dark"] .tg-svc-cta-glow { background: radial-gradient(closest-side, rgb(var(--tg-accent-tint-rgb) / 0.30), rgb(var(--tg-accent-tint-rgb) / 0)); }
+  .tg-js .tg-svc-cta:not([data-in]) .tg-svc-cta-glow { opacity: 0; }
+  .tg-svc-cta-actions { transition: opacity 600ms var(--ease-enter) 500ms, transform 600ms var(--ease-enter) 500ms; }
+  .tg-js .tg-svc-cta:not([data-in]) .tg-svc-cta-actions { opacity: 0; transform: translateY(12px); }
+
+  /* ======================= SOFTWARE PRODUCT ENGINEERING ======================= */
+
+  /* ---- Lifecycle explorer ---- */
+  .tg-spe-steps { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); min-width: 860px; }
+  .tg-spe-track { position: absolute; top: 35px; left: calc(100% / 14); right: calc(100% / 14); height: 2px; background: var(--color-border-14); border-radius: 2px; }
+  .tg-spe-track-fill { position: absolute; inset: 0; background: var(--gradient-brand-70); border-radius: 2px; transform-origin: left center; transition: transform 500ms var(--ease-standard); }
+  .tg-spe-track-live { transition: transform 250ms linear; }
+  .tg-spe-tab { position: relative; display: flex; flex-direction: column; align-items: center; background: transparent; border: 0; padding: 4px 4px 0; cursor: pointer; color: var(--color-text-secondary); text-align: center; }
+  .tg-spe-node { display: flex; height: 64px; width: 64px; align-items: center; justify-content: center; border-radius: 50%; background: var(--color-ink-card); border: 1.5px solid var(--color-border-18); color: var(--color-text-secondary);
+    transition: transform 300ms var(--ease-standard), background 300ms var(--ease-standard), border-color 300ms var(--ease-standard), box-shadow 300ms var(--ease-standard), color 300ms; }
+  .tg-spe-tab:hover .tg-spe-node { border-color: var(--color-orange); transform: translateY(-2px); }
+  .tg-spe-tab[aria-selected="true"] .tg-spe-node { background: var(--gradient-brand-70); border-color: transparent; color: var(--color-badge-text); box-shadow: 0 0 36px rgb(var(--tg-accent-tint-rgb) / 0.35); transform: scale(1.04); }
+  .tg-spe-tab[data-done="true"] .tg-spe-node { border-color: var(--color-border-orange-50); color: var(--color-amber-light); }
+  .tg-spe-tab[aria-selected="true"][data-done="true"] .tg-spe-node { color: var(--color-badge-text); }
+  .tg-spe-num { margin-top: 14px; font: 500 14px/20px var(--font-body); letter-spacing: 0.5px; color: var(--color-text-muted); transition: color 300ms; }
+  .tg-spe-label { margin-top: 14px; font: 500 16px/24px var(--font-body); color: var(--color-text-secondary); transition: color 300ms; }
+  .tg-spe-tab:hover .tg-spe-label { color: var(--color-text-primary); }
+  .tg-spe-tab[aria-selected="true"] .tg-spe-num { color: var(--color-amber-light); }
+  .tg-spe-tab[aria-selected="true"] .tg-spe-label { color: var(--color-text-primary); }
+  .tg-spe-tab:focus-visible { outline: 2px solid var(--color-orange); outline-offset: 4px; border-radius: 16px; }
+  /* Stage icon from the CMS: theme text colour at rest, the accent once done, ink on the active gradient node. */
+  .tg-spe-tab[data-done="true"] .tg-spe-node .tg-cms-icon { filter: brightness(0) saturate(100%) invert(23%) sepia(93%) saturate(1419%) hue-rotate(13deg) brightness(100%) contrast(101%); opacity: 1; }
+  [data-theme="dark"] .tg-spe-tab[data-done="true"] .tg-spe-node .tg-cms-icon { filter: brightness(0) saturate(100%) invert(53%) sepia(90%) saturate(1070%) hue-rotate(360deg) brightness(101%) contrast(103%); }
+  .tg-spe-tab[aria-selected="true"] .tg-spe-node .tg-cms-icon { filter: brightness(0) saturate(100%); opacity: 1; }
+
+  .tg-spe-panel { position: relative; overflow: hidden; border-radius: 40px; border: 1px solid var(--color-border-14); background: var(--color-raised); }
+  .tg-spe-panel::before { content: ""; position: absolute; right: -80px; bottom: -120px; width: 620px; height: 420px; pointer-events: none;
+    background: radial-gradient(closest-side, rgb(var(--tg-accent-tint-rgb) / 0.14), rgb(var(--tg-accent-tint-rgb) / 0)); }
+  .tg-spe-panel-in > * { animation: tgspein 560ms var(--ease-enter) both; animation-delay: calc(var(--i, 0) * 70ms); }
+  @keyframes tgspein { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .tg-spe-chip { transition: border-color 200ms, background 200ms, transform 200ms; }
+  .tg-spe-chip:hover { border-color: var(--color-orange); transform: translateY(-1px); }
+  .tg-spe-outcome { border: 1px solid var(--color-border-orange-35); background: var(--color-overlay-orange-08); border-radius: 20px; }
+  .tg-spe-aside-card { border: 1px solid var(--color-border-12); background: var(--color-glass-4); border-radius: 20px; }
+  .tg-spe-dash { height: 4px; width: 10px; border-radius: 2px; background: var(--color-border-18); transition: width 300ms var(--ease-standard), background 300ms; border: 0; padding: 0; cursor: pointer; }
+  .tg-spe-dash[data-on="true"] { width: 24px; background: var(--gradient-brand-70); }
+  .tg-spe-dash[data-past="true"] { background: var(--color-border-orange-50); }
+  .tg-spe-next { background: transparent; border: 0; padding: 0; cursor: pointer; }
+  .tg-spe-next .tg-spe-next-arrow { transition: transform 150ms var(--ease-standard); }
+  .tg-spe-next:hover .tg-spe-next-arrow { transform: translateX(3px); }
+
+  /* ---- Frameworks span chart ---- */
+  .tg-spe-chart { border: 1px solid var(--color-border-14); border-radius: 32px; background: var(--color-raised); overflow: hidden; }
+  .tg-spe-chart-scroll { overflow-x: auto; }
+  .tg-spe-chart-grid { display: grid; grid-template-columns: minmax(220px, 300px) repeat(7, minmax(0, 1fr)); min-width: 920px; }
+  .tg-spe-chart-row { display: contents; }
+  .tg-spe-chart-row > * { border-bottom: 1px solid var(--color-border); transition: background 200ms; }
+  .tg-spe-chart-row:last-child > * { border-bottom: 0; }
+  .tg-spe-chart-head > * { background: var(--color-glass-hairline); }
+  .tg-spe-chart-cell { border-left: 1px solid var(--color-border-8); min-height: 100px; position: relative; display: flex; align-items: center; }
+  .tg-spe-chart-row:not(.tg-spe-chart-head):hover > * { background: var(--color-glass-4); }
+  .tg-spe-span { position: relative; z-index: 1; display: flex; height: 32px; align-items: center; padding: 0 14px; margin: 0 8px; border-radius: 999px; background: var(--gradient-span-bar); color: var(--color-badge-text);
+    font: 500 14px/20px var(--font-body); white-space: nowrap; transform-origin: left center; transition: transform 800ms var(--ease-enter) var(--d, 0ms), filter 200ms; }
+  .tg-spe-chart-row:hover .tg-spe-span { filter: brightness(1.08) saturate(1.1); }
+  .tg-spe-chart-row { transition: opacity 500ms var(--ease-enter) var(--d, 0ms); }
+  .tg-js .tg-spe-chart:not([data-in]) .tg-spe-span { transform: scaleX(0); }
+  .tg-js .tg-spe-chart:not([data-in]) .tg-spe-chart-row { opacity: 0; }
+
+  /* ---- Why list ---- */
+  .tg-spe-reason { display: flex; align-items: center; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--color-border-12); transition: border-color 200ms; }
+  .tg-spe-reason:hover { border-color: var(--color-orange); }
+  .tg-spe-reason-ico { transition: transform 250ms var(--ease-standard); }
+  .tg-spe-reason:hover .tg-spe-reason-ico { transform: scale(1.15) rotate(-4deg); }
+  .tg-spe-reason-title { transition: transform 250ms var(--ease-standard), color 250ms; }
+  .tg-spe-reason:hover .tg-spe-reason-title { transform: translateX(6px); }
+
+  /* ---- Hero visual (CMS asset): laptops 1280–1439 scale it to 80% like the AI-Modernization hero ---- */
+  @media (min-width: 1280px) and (max-width: 1439px) { .tg-spe-hero-visual, .tg-dai-hero-visual { zoom: 0.8; } }
+
+  /* ======================= DATA & AI ENGINEERING ======================= */
+
+  @keyframes tgdairise { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes tgdairisesm { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes tgdaisettle { from { opacity: 0; transform: scale(0.98); } }
+  @keyframes tgdaipop { from { opacity: 0; transform: scale(0.6); } }
+  @keyframes tgdaifade { from { opacity: 0; } }
+  @keyframes tgdaifill { from { transform: scaleX(0); } }
+  @keyframes tgdaispin { to { transform: rotate(360deg); } }
+  @keyframes tgdaidrawx { from { transform: scaleX(0); } }
+  @keyframes tgdaidrawy { from { transform: scaleY(0); } }
+
+  /* ---- Principle ---- */
+  .tg-dai-sweep { color: transparent; -webkit-background-clip: text; background-clip: text; background-repeat: no-repeat; background-position: left center;
+    background-image: var(--gradient-text-70), linear-gradient(var(--color-text-primary), var(--color-text-primary)); background-size: 100% 100%, 100% 100%;
+    transition: background-size 800ms var(--ease-enter) 450ms; }
+  .tg-js [data-tg]:not([data-in]) .tg-dai-sweep { background-size: 0% 100%, 100% 100%; }
+  .tg-dai-req { border-top: 1px solid var(--color-border-14); }
+  .tg-dai-req-ico { transition: opacity 500ms var(--ease-enter) calc(var(--tg-d, 0ms) + 100ms); }
+  .tg-js [data-tg]:not([data-in]) .tg-dai-req-ico { opacity: 0; }
+  .tg-display.tg-dai-statement { font-size: var(--text-fluid-statement); line-height: 1.0625; }
+
+  /* ---- Layer stack ---- */
+  .tg-dai-steps { width: min(560px, 46%); min-width: 420px; flex: none; flex-direction: column; }
+  .tg-dai-step { display: flex; align-items: stretch; gap: 20px; width: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; color: var(--color-text-primary); }
+  .tg-dai-rail { width: 40px; flex: none; display: flex; flex-direction: column; align-items: center; }
+  .tg-dai-rail-pad { height: 24px; width: 2px; flex: none; }
+  .tg-dai-step[data-last="true"] .tg-dai-rail-pad { height: 30px; }
+  .tg-dai-node { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 20px; border: 1.5px solid var(--color-orange); background: var(--color-raised); color: var(--color-amber-light);
+    font: 500 14px/20px var(--font-body); letter-spacing: 0.5px; transition: background 250ms var(--ease-standard), color 250ms var(--ease-standard), border-color 250ms var(--ease-standard); }
+  .tg-dai-conn { flex: 1 0 0; min-height: 1px; width: 2px; background: var(--color-border-18); }
+  .tg-dai-cardwrap { flex: 1 1 0; min-width: 0; height: 100px; padding-bottom: 12px; }
+  .tg-dai-step[data-last="true"] .tg-dai-cardwrap { padding-bottom: 0; }
+  .tg-dai-card { height: 100%; display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 18px; border: 1px solid var(--color-border); background: var(--color-raised);
+    transition: transform 150ms var(--ease-standard), border-color 150ms var(--ease-standard), box-shadow 150ms var(--ease-standard), background 250ms var(--ease-standard); }
+  .tg-dai-chipico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--color-overlay-orange-10); transition: background 250ms var(--ease-standard); }
+  .tg-dai-ctext { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-family: var(--font-body); font-weight: 600; }
+  .tg-dai-kick { font-size: 14px; line-height: 20px; letter-spacing: 2px; text-transform: uppercase; color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tg-dai-ctitle { font-size: 20px; line-height: 26px; color: var(--color-text-primary); }
+  .tg-dai-go { flex: none; transition: transform 150ms var(--ease-standard); }
+  .tg-dai-step:hover .tg-dai-card { transform: translateY(-2px); border-color: var(--color-orange); box-shadow: 0 10px 28px rgb(var(--tg-accent-tint-rgb) / 0.14); }
+  .tg-dai-step:hover .tg-dai-go { transform: translate(2px, -2px); }
+  .tg-dai-step[aria-selected="true"] .tg-dai-card { background-image: var(--gradient-brand-70); border-color: transparent; box-shadow: 0 8px 28px rgb(var(--tg-accent-tint-rgb) / 0.20); transform: none; }
+  .tg-dai-step[aria-selected="true"] .tg-dai-chipico { background: rgb(var(--tg-pure-white-rgb) / 0.10); }
+  .tg-dai-step[aria-selected="true"] .tg-dai-kick, .tg-dai-step[aria-selected="true"] .tg-dai-ctitle { color: var(--color-badge-text); }
+  .tg-dai-step[aria-selected="true"] .tg-dai-go { transform: none; }
+  .tg-dai-step[aria-selected="true"] .tg-dai-node { background: var(--gradient-brand-70); border-color: transparent; color: var(--color-badge-text); }
+  .tg-dai-step:focus-visible { outline: none; }
+  .tg-dai-step:focus-visible .tg-dai-card { outline: 2px solid var(--color-orange); outline-offset: 2px; }
+  /* CMS layer icon: theme text colour at rest, ink on the selected (gradient) card. */
+  .tg-dai-step[aria-selected="true"] .tg-cms-icon.tg-cms-icon-accent { filter: brightness(0) saturate(100%); opacity: 1; }
+  .tg-dai-step[aria-selected="true"] .tg-dai-go { color: var(--color-badge-text); }
+  .tg-dai-ex[data-in] .tg-dai-step-in { animation: tgdairise 600ms var(--ease-enter) var(--d, 0ms) backwards; }
+  .tg-js .tg-dai-ex:not([data-in]) .tg-dai-step-in, .tg-js .tg-dai-ex:not([data-in]) .tg-dai-loop, .tg-js .tg-dai-ex:not([data-in]) .tg-dai-panel-wrap { opacity: 0; }
+  .tg-dai-ex[data-in] .tg-dai-loop { animation: tgdaifade 600ms var(--ease-enter) 900ms backwards; }
+  .tg-dai-ex[data-in] .tg-dai-loop svg { animation: tgdaispin 900ms var(--ease-enter) 1100ms both; }
+  .tg-dai-ex[data-in] .tg-dai-panel-wrap { animation: tgdaisettle 600ms var(--ease-enter) 900ms backwards; }
+  .tg-dai-looprow { padding: 16px 0 0 60px; }
+  .tg-dai-loop { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 16px 12px 14px; border-radius: 14px; border: 1px dashed var(--color-orange); background: var(--color-overlay-orange-06);
+    font: 400 14px/20px var(--font-body); color: var(--color-text-primary); }
+  .tg-dai-loop svg { flex: none; }
+  .tg-dai-panel { position: relative; overflow: hidden; border-radius: 28px; border: 1px solid var(--color-border); background: var(--color-raised); }
+  .tg-dai-panel::before { content: ""; position: absolute; right: -60px; bottom: -80px; width: 460px; height: 340px; pointer-events: none;
+    background: radial-gradient(closest-side, rgb(var(--tg-accent-tint-rgb) / 0.12), rgb(var(--tg-accent-tint-rgb) / 0)); }
+  .tg-dai-panel-in { animation: tgdaifade 250ms var(--ease-standard) both, tgdairisesm 250ms var(--ease-standard) both; }
+  .tg-dai-chip { transition: border-color 150ms, transform 150ms; }
+  .tg-dai-chip:hover { border-color: var(--color-orange); transform: translateY(-1px); }
+  .tg-dai-outcome { border: 1px solid var(--color-border-orange-35); background: var(--color-overlay-orange-08); border-radius: 16px; }
+  .tg-dai-seg { height: 4px; width: 10px; border-radius: 2px; border: 0; padding: 0; cursor: pointer; background: var(--color-border-18); transition: width 250ms var(--ease-standard), background 250ms var(--ease-standard); }
+  .tg-dai-seg[data-on="true"] { width: 24px; background: var(--gradient-text-70); }
+  .tg-dai-seg[data-past="true"] { background: var(--color-border-orange-50); }
+  .tg-dai-next { background: transparent; border: 0; padding: 0; cursor: pointer; color: var(--color-text-primary); }
+  .tg-dai-next svg { transition: transform 150ms var(--ease-standard); }
+  .tg-dai-next:hover svg { transform: translateX(4px); }
+
+  /* ---- Bento ---- */
+  .tg-dai-tile { position: relative; overflow: hidden; border: 1px solid var(--color-border); background: var(--color-ink-card); border-radius: 24px;
+    transition: transform 150ms var(--ease-standard), border-color 150ms var(--ease-standard), box-shadow 150ms var(--ease-standard); }
+  .tg-dai-bchip { background: var(--color-overlay-orange-10); border-radius: 14px; padding: 10px; display: flex; transition: background 150ms var(--ease-standard); }
+  .tg-dai-feat { position: relative; overflow: hidden; border: 1px solid var(--color-border-orange-40); border-radius: 28px; background: var(--color-ink-card); }
+  .tg-dai-feat::before { content: ""; position: absolute; left: 50%; top: 50%; width: 520px; height: 360px; transform: translate(-50%, -50%); pointer-events: none;
+    background: radial-gradient(closest-side, rgb(var(--tg-accent-tint-rgb) / 0.13), rgb(var(--tg-accent-tint-rgb) / 0)); }
+  .tg-dai-qual { position: relative; border: 1px solid var(--color-border); background: var(--color-glass-4); border-radius: 18px; }
+  .tg-dai-track { height: 8px; flex: 1; border-radius: 4px; background: var(--color-border-8); overflow: hidden; }
+  .tg-dai-bar { height: 8px; border-radius: 4px; background: var(--gradient-text-70); transform-origin: left center; }
+  .tg-dai-bento[data-in] .tg-dai-bar { animation: tgdaifill 900ms var(--ease-enter) var(--bd, 0ms) backwards; }
+  .tg-js .tg-dai-bento:not([data-in]) .tg-dai-bar { transform: scaleX(0); }
+  .tg-dai-bento[data-in] .tg-dai-tick { animation: tgdaipop 400ms var(--ease-enter) calc(var(--bd, 0ms) + 700ms) backwards; }
+  .tg-js .tg-dai-bento:not([data-in]) .tg-dai-tick { opacity: 0; }
+  .tg-js .tg-dai-bento:not([data-in]) .tg-dai-feat, .tg-js .tg-dai-bento:not([data-in]) .tg-dai-tile { opacity: 0; }
+  .tg-dai-bento[data-in] .tg-dai-feat { animation: tgdaisettle 600ms var(--ease-enter) backwards; }
+  .tg-dai-bento[data-in] .tg-dai-tile { animation: tgdairise 600ms var(--ease-enter) var(--d, 0ms) backwards; }
+
+  /* ---- Frameworks grid ---- */
+  .tg-dai-fgrid { position: relative; display: grid; grid-auto-rows: 1fr; border: 1px solid var(--color-border); border-radius: 28px; overflow: hidden; background: var(--color-ink); }
+  .tg-dai-fgrid .tg-dai-hair-h, .tg-dai-fgrid .tg-dai-hair-v { position: absolute; background: var(--color-border); pointer-events: none; z-index: 1; }
+  .tg-dai-hair-h { left: 0; right: 0; top: 50%; height: 1px; transform-origin: left center; }
+  .tg-dai-hair-v { top: 0; bottom: 0; left: 50%; width: 1px; transform-origin: center top; }
+  .tg-dai-fgrid[data-in] .tg-dai-hair-h { animation: tgdaidrawx 500ms var(--ease-enter) backwards; }
+  .tg-dai-fgrid[data-in] .tg-dai-hair-v { animation: tgdaidrawy 500ms var(--ease-enter) backwards; }
+  .tg-js .tg-dai-fgrid:not([data-in]) .tg-dai-hair-h, .tg-js .tg-dai-fgrid:not([data-in]) .tg-dai-hair-v, .tg-js .tg-dai-fgrid:not([data-in]) .tg-dai-fcell { opacity: 0; }
+  .tg-dai-fcell { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 36px; text-decoration: none; background: transparent; transition: background 250ms var(--ease-standard); }
+  .tg-dai-fcell:hover { background-image: linear-gradient(180deg, rgb(var(--tg-accent-tint-rgb) / 0.12), rgb(var(--tg-accent-tint-rgb) / 0)); }
+  .tg-dai-fgrid[data-in] .tg-dai-fcell { animation: tgdairisesm 600ms var(--ease-enter) calc(300ms + var(--i, 0) * 80ms) backwards; }
+  .tg-dai-ftitle { font: 600 var(--text-fluid-h3)/1.2 var(--font-display); letter-spacing: -0.5px; color: var(--color-text-primary); margin: 0; width: fit-content; }
+  .tg-dai-fcell:hover .tg-dai-ftitle { background-image: var(--gradient-text-70); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tg-dai-farrow { color: var(--color-text-muted); transition: transform 150ms var(--ease-standard), color 150ms var(--ease-standard); }
+  .tg-dai-fcell:hover .tg-dai-farrow { color: var(--color-orange); transform: translate(3px, -3px); }
+  @media (max-width: 639px) { .tg-dai-fcell + .tg-dai-fcell { border-top: 1px solid var(--color-border); } }
+
+  /* ---- Coverage matrix ---- */
+  .tg-dai-matrix { border: 1px solid var(--color-border); border-radius: 28px; background: var(--color-ink-card); overflow: hidden; }
+  .tg-dai-mscroll { overflow-x: auto; }
+  .tg-dai-mgrid { display: grid; grid-template-columns: 260px repeat(6, minmax(110px, 1fr)); min-width: 920px; }
+  .tg-dai-mgrid > * { border-bottom: 1px solid var(--color-border); }
+  .tg-dai-mgrid > [data-last] { border-bottom: 0; }
+  .tg-dai-mlab { position: sticky; left: 0; z-index: 2; background: var(--color-ink-card); }
+  .tg-dai-mh { background-color: var(--color-glass-hairline); }
+  .tg-dai-mh.tg-dai-mlab { background: color-mix(in srgb, var(--color-glass-hairline), var(--color-ink-card)); }
+  .tg-dai-mcell { position: relative; display: flex; align-items: center; justify-content: center; border-left: 1px solid var(--color-border-8); transition: background 150ms var(--ease-standard); }
+  .tg-dai-mcell[data-hot="true"] { background: var(--color-glass-4); }
+  .tg-dai-mhdr { flex-direction: column; gap: 8px; padding: 20px 8px; text-align: center; outline-offset: -2px; }
+  .tg-dai-tip { position: absolute; left: 50%; top: calc(100% - 6px); transform: translateX(-50%); z-index: 5; width: 200px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--color-border-14); background: var(--color-raised);
+    box-shadow: 0 12px 28px rgb(var(--tg-contrast-rgb) / 0.14); color: var(--color-text-secondary); font: 400 14px/20px var(--font-body); text-align: left; pointer-events: none; animation: tgdairisesm 150ms var(--ease-standard) both; }
+  [data-theme="dark"] .tg-dai-tip { box-shadow: 0 12px 28px rgb(var(--tg-pure-black-rgb) / 0.55); }
+  .tg-dai-covered { display: flex; height: 32px; width: 32px; align-items: center; justify-content: center; border-radius: 50%; background: var(--gradient-brand-70); color: var(--color-badge-text); }
+  .tg-dai-tg { background-image: linear-gradient(90deg, rgb(var(--tg-accent-tint-rgb) / 0.11), rgb(var(--tg-accent-tint-rgb) / 0.03)); }
+  .tg-dai-tg[data-hot="true"] { background-color: var(--color-glass-4); }
+  .tg-dai-matrix-wrap[data-in] .tg-dai-matrix { animation: tgdaisettle 600ms var(--ease-enter) 100ms backwards; }
+  .tg-js .tg-dai-matrix-wrap:not([data-in]) .tg-dai-matrix, .tg-js .tg-dai-matrix-wrap:not([data-in]) .tg-dai-mhdr > *, .tg-js .tg-dai-matrix-wrap:not([data-in]) .tg-dai-m1,
+  .tg-js .tg-dai-matrix-wrap:not([data-in]) .tg-dai-dash, .tg-js .tg-dai-matrix-wrap:not([data-in]) .tg-dai-covered, .tg-js .tg-dai-matrix-wrap:not([data-in]) .tg-dai-mlink { opacity: 0; }
+  .tg-dai-matrix-wrap[data-in] .tg-dai-mhdr > * { animation: tgdaifade 500ms var(--ease-enter) calc(500ms + var(--i, 0) * 60ms) backwards; }
+  .tg-dai-matrix-wrap[data-in] .tg-dai-m1 { animation: tgdaifade 400ms var(--ease-enter) 900ms backwards; }
+  .tg-dai-matrix-wrap[data-in] .tg-dai-dash { animation: tgdaifade 500ms linear 1200ms backwards; }
+  .tg-dai-matrix-wrap[data-in] .tg-dai-covered { animation: tgdaipop 450ms var(--ease-enter) calc(1300ms + var(--i, 0) * 80ms) backwards; }
+  .tg-dai-matrix-wrap[data-in] .tg-dai-mlink { animation: tgdaifade 500ms var(--ease-enter) 2000ms backwards; }
+  .tg-dai-mcard { border: 1px solid var(--color-border); border-radius: 24px; background: var(--color-ink-card); padding: 24px; }
+  .tg-dai-mcard-tg { border-color: var(--color-border-orange-40); background-image: linear-gradient(90deg, rgb(var(--tg-accent-tint-rgb) / 0.11), rgb(var(--tg-accent-tint-rgb) / 0.03)); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tg-spe-track-fill, .tg-spe-node, .tg-spe-span, .tg-spe-chart-row, .tg-dai-sweep, .tg-dai-req-ico, .tg-svc-cta-glow, .tg-svc-cta-actions { transition: none; }
+    .tg-spe-panel-in > *, .tg-dai-panel-in, .tg-dai-tip { animation: none; }
+    .tg-js .tg-spe-chart:not([data-in]) .tg-spe-span { transform: none; }
+    .tg-js .tg-spe-chart:not([data-in]) .tg-spe-chart-row { opacity: 1; }
+    .tg-js [data-tg]:not([data-in]) .tg-dai-sweep { background-size: 100% 100%, 100% 100%; }
+    .tg-js [data-tg]:not([data-in]) .tg-dai-req-ico { opacity: 1; }
+    .tg-dai-ex[data-in] .tg-dai-step-in, .tg-dai-ex[data-in] .tg-dai-loop, .tg-dai-ex[data-in] .tg-dai-loop svg, .tg-dai-ex[data-in] .tg-dai-panel-wrap,
+    .tg-dai-bento[data-in] .tg-dai-bar, .tg-dai-bento[data-in] .tg-dai-tick, .tg-dai-bento[data-in] .tg-dai-feat, .tg-dai-bento[data-in] .tg-dai-tile,
+    .tg-dai-fgrid[data-in] .tg-dai-hair-h, .tg-dai-fgrid[data-in] .tg-dai-hair-v, .tg-dai-fgrid[data-in] .tg-dai-fcell,
+    .tg-dai-matrix-wrap[data-in] .tg-dai-matrix, .tg-dai-matrix-wrap[data-in] .tg-dai-mhdr > *, .tg-dai-matrix-wrap[data-in] .tg-dai-m1, .tg-dai-matrix-wrap[data-in] .tg-dai-dash,
+    .tg-dai-matrix-wrap[data-in] .tg-dai-covered, .tg-dai-matrix-wrap[data-in] .tg-dai-mlink { animation: none; }
+    .tg-js .tg-dai-ex:not([data-in]) .tg-dai-step-in, .tg-js .tg-dai-ex:not([data-in]) .tg-dai-loop, .tg-js .tg-dai-ex:not([data-in]) .tg-dai-panel-wrap,
+    .tg-js .tg-dai-bento:not([data-in]) .tg-dai-feat, .tg-js .tg-dai-bento:not([data-in]) .tg-dai-tile, .tg-js .tg-dai-bento:not([data-in]) .tg-dai-tick,
+    .tg-js .tg-dai-fgrid:not([data-in]) .tg-dai-hair-h, .tg-js .tg-dai-fgrid:not([data-in]) .tg-dai-hair-v, .tg-js .tg-dai-fgrid:not([data-in]) .tg-dai-fcell,
+    .tg-js .tg-dai-matrix-wrap:not([data-in]) .tg-dai-matrix, .tg-js .tg-dai-matrix-wrap:not([data-in]) .tg-dai-mhdr > *, .tg-js .tg-dai-matrix-wrap:not([data-in]) .tg-dai-m1,
+    .tg-js .tg-dai-matrix-wrap:not([data-in]) .tg-dai-dash, .tg-js .tg-dai-matrix-wrap:not([data-in]) .tg-dai-covered, .tg-js .tg-dai-matrix-wrap:not([data-in]) .tg-dai-mlink,
+    .tg-js .tg-svc-cta:not([data-in]) .tg-svc-cta-glow, .tg-js .tg-svc-cta:not([data-in]) .tg-svc-cta-actions { opacity: 1; transform: none; }
+    .tg-js .tg-dai-bento:not([data-in]) .tg-dai-bar { transform: none; }
+  }
+}
+
+/* ----------------------------------------------------------
  * v2 HOME — app/page.tsx + app/_home-components/* (specs/v2-revamp/home)
  * Ported from the design repo's app/_home-light/home-light.css. The design's --hl-* variables are
  * resolved onto production tokens; keyframes are renamed tg*. Remaining literals are one-off
@@ -1868,7 +2136,10 @@
   .tg-body-s { font-weight: 400; font-size: var(--text-sm); line-height: 24px; }
   .tg-caption { font-weight: 400; font-size: var(--text-xs); line-height: 20px; }
   .tg-eyebrow { font-weight: 600; font-size: var(--text-xs); line-height: 20px; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; }
-  .tg-stat { font-family: var(--font-display); font-weight: 700; font-size: var(--text-stat-40); line-height: 44px; letter-spacing: -1px; }
+  /* `.tg-home-stat` is the homepage metric (case-study cards, testimonial stats). Do NOT use `.tg-stat` for it: that is the About
+     Stats band cell, whose `background`/`padding` (below, ~line 2102) wipe out `.tg-grad-text`'s gradient and leave the text invisible.
+     `.tg-stat` stays in this list only so the About band keeps the type it already renders with. */
+  .tg-home-stat, .tg-stat { font-family: var(--font-display); font-weight: 700; font-size: var(--text-stat-40); line-height: 44px; letter-spacing: -1px; }
   .tg-home :is(h1, h2, h3, h4, h5, h6, p, blockquote, figure, ol, hr) { margin: 0; }
   /* The design's .hl-h4/.hl-h5 set no tracking, so on an h3/h4 they inherit its base heading tracking (-0.02em). */
   :is(h3, h4).tg-h4, :is(h3, h4).tg-h5 { letter-spacing: var(--ls-fluid-tight); }

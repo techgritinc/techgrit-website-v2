@@ -9,7 +9,18 @@ import { Fragment, useLayoutEffect, useRef } from "react";
 // (--text-hero-fluid, design HeroTitle `fluid`, e.g. Platform Engineering / Managed Services); `breakBefore` starts a part on its own line.
 type Part = { text: string; highlight?: boolean; breakBefore?: boolean };
 
-export default function HomeHeroTitle({ parts, hero = false, fluid = false }: { parts: Part[]; hero?: boolean; fluid?: boolean }) {
+// `sizeClass` swaps the headline size for a page-specific fluid token (e.g. "text-fluid-hero-spe").
+export default function HomeHeroTitle({
+  parts,
+  hero = false,
+  fluid = false,
+  sizeClass = "",
+}: {
+  parts: Part[];
+  hero?: boolean;
+  fluid?: boolean;
+  sizeClass?: string;
+}) {
   const ref = useRef<HTMLHeadingElement>(null);
 
   useLayoutEffect(() => {
@@ -34,8 +45,10 @@ export default function HomeHeroTitle({ parts, hero = false, fluid = false }: { 
     return () => window.removeEventListener("resize", apply);
   }, []);
 
+  const base = fluid ? "tg-display text-hero-fluid leading-[1.0625]" : hero ? "tg-display leading-[1.0625]" : "tg-display";
+
   return (
-    <h1 ref={ref} className={fluid ? "tg-display text-hero-fluid leading-[1.0625]" : hero ? "tg-display leading-[1.0625]" : "tg-display"}>
+    <h1 ref={ref} className={`${base} ${sizeClass}`.trim()}>
       {parts.map((part, pi) => (
         <Fragment key={pi}>
           {part.breakBefore && <br />}

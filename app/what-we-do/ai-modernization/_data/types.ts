@@ -25,7 +25,7 @@ export interface HeroSection {
   secondaryCtaLink?: string;
   image: SectionImage | null; // legacy hero-card image — still read by the Insights pages; the v2 AI-Modernization hero ignores it
   visual?: HeroVisualSources | null; // animated "Before → After" asset (Strapi: Hero → Hero Visual); null until uploaded
-  proofStats?: { value: string; label: string }[]; // Strapi: Hero → proofStats; absent/empty → hardcoded fallback
+  proofStats?: { value: string; label: string }[]; // Strapi: Hero → proofStats; absent/empty → the proof rail is omitted
 }
 
 export interface Blocker {
@@ -37,7 +37,7 @@ export interface IntroSection {
   type: "intro";
   order: number;
   eyebrow: string;
-  hasEyebrowField: boolean; // true once the CMS `eyebrow` is filled → this block's `title` is the comparison column title
+  columnTitle: string; // this block's CMS `title`, shown as its comparison column title
   title: string;
   description: string;
   blockersLabel: string;
@@ -105,7 +105,7 @@ export interface WhySection {
   order: number;
   eyebrow: string;
   title: string;
-  image?: SectionImage | null; // single-file fallback for the scan visual (CMS section image) when `visual` is empty
+  image?: SectionImage | null; // single-file alternative for the scan visual (CMS section image), used only when `visual` is empty
   visual?: HeroVisualSources | null; // codebase-scan visual, light/dark × mobile/tablet/desktop (Strapi: ServiceDetail → visual)
   tiles: ValuePropositionTile[];
 }
@@ -135,7 +135,7 @@ export interface OutcomeSection {
   eyebrow?: string;
   heading: string;
   description: string;
-  // Set by the `PD-whyTechGrit` variant (CMS fields); absent → chips are parsed from `description` / defaults.
+  // Set by the `PD-whyTechGrit` variant (CMS fields); absent → the closing CTA's chips block is omitted.
   chipsLabel?: string;
   chips?: string[];
   note?: string;
@@ -153,7 +153,7 @@ export interface FaqSection {
   order: number;
   eyebrow: string;
   title: string;
-  ctaLabel?: string; // Strapi: PD-FAQ → ctaLabel / ctaLink; absent → hardcoded fallback
+  ctaLabel?: string; // Strapi: PD-FAQ → ctaLabel / ctaLink; absent → the link is omitted
   ctaLink?: string;
   items: FaqItem[];
 }
@@ -183,6 +183,6 @@ export type AiModernizationSection =
   | FinalCtaSection;
 
 export interface AiModernizationPageContent {
-  seo: PageSeo;
+  seo: PageSeo | null;
   sections: AiModernizationSection[];
 }

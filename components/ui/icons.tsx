@@ -1529,6 +1529,16 @@ export function ArrowUpRightIcon({ width = 16, height = 16, fill = "currentColor
   );
 }
 
+/** Phosphor "arrows-clockwise" (regular) — Data & AI Engineering "continuous intelligence" loop pill (default 20px) and the
+ * Managed Services lifecycle caption (which passes an explicit 16px). */
+export function ArrowsClockwiseIcon({ width = 20, height = 20, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z" />
+    </svg>
+  );
+}
+
 /** Carousel "previous" arrow (homepage testimonials). Mirror of ArrowRightIcon. */
 export function ArrowLeftIcon(props: IconProps) {
   return (
@@ -1634,15 +1644,6 @@ export function UsersThreeIcon({ width = 24, height = 24, fill = "currentColor",
   return (
     <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
       <path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z" />
-    </svg>
-  );
-}
-
-/** Cycle arrows (lifecycle loop core / mobile caption). */
-export function ArrowsClockwiseIcon({ width = 16, height = 16, fill = "currentColor", ...props }: IconProps) {
-  return (
-    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
-      <path d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z" />
     </svg>
   );
 }

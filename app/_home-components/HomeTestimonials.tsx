@@ -51,7 +51,7 @@ export default function HomeTestimonials({ data }: { data: ReviewsData }) {
             const n = Number(s.value);
             return (
               <div key={s.id} data-tg="rise-sm" style={tgDelay(i * 100)} className="flex flex-col gap-1 whitespace-nowrap">
-                <p className="tg-stat tg-grad-text" {...(Number.isFinite(n) ? { "data-count": n, "data-count-suffix": s.suffix ?? "" } : {})}>
+                <p className="tg-home-stat tg-grad-text" {...(Number.isFinite(n) ? { "data-count": n, "data-count-suffix": s.suffix ?? "" } : {})}>
                   {s.value}
                   {s.suffix}
                 </p>

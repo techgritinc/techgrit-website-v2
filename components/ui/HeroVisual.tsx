@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import type { HeroVisualSources } from "@/cms/shared/hero-visual";
 
 // Hero right-hand visual: the designer-supplied animated engagement tracker, delivered as transparent
@@ -44,6 +44,7 @@ export default function HeroVisual({
   boxClassName,
   fluid = false,
   reserveAspect = "16 / 9",
+  splitAt,
 }: {
   sources: HeroVisualSources;
   band?: Band;
@@ -52,13 +53,31 @@ export default function HeroVisual({
   // it loads) — for inline visuals whose dimensions come from the asset, not a fixed card.
   fluid?: boolean;
   reserveAspect?: string;
+  // `splitAt`: one pixel edge that picks the desktop file (>= edge) or the mobile file (< edge), ignoring the home bands —
+  // for visuals that ship a cropped mobile composition (Data & AI Engineering: 768).
+  splitAt?: number;
 }) {
   // Server render (and the first client pass) have no band/theme, so the video mounts after hydration;
   // the box reserves the video's aspect ratio per band so nothing shifts.
   const mounted = useSyncExternalStore(noop, () => true, () => false);
   const theme = useSyncExternalStore(subscribeTheme, getTheme, () => "light" as const);
   const liveBand = useSyncExternalStore(subscribeBand, getBand, () => "desktop" as Band);
-  const band = pinnedBand ?? liveBand;
+  const splitQuery = splitAt ? `(min-width: ${splitAt}px)` : null;
+  const subscribeSplit = useCallback(
+    (onChange: () => void) => {
+      if (!splitQuery) return () => {};
+      const mq = window.matchMedia(splitQuery);
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    },
+    [splitQuery],
+  );
+  const splitBand = useSyncExternalStore(
+    subscribeSplit,
+    () => (splitQuery && !window.matchMedia(splitQuery).matches ? "mobile" : "desktop") as Band,
+    () => "desktop" as Band,
+  );
+  const band = pinnedBand ?? (splitQuery ? splitBand : liveBand);
   const [reduced, setReduced] = useState(false);
   // The CSS aspect per band reserves space before load; once a file loads its own ratio wins, so a
   // fallback or a re-exported asset never leaves empty space under the card.
