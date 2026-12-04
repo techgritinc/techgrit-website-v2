@@ -728,6 +728,47 @@
   --blur-130: 130px;
   --blur-140: 140px;
   --blur-150: 150px;
+
+  /* ----------------------------------------------------------
+   * 17. v2 HOME (specs/v2-revamp/home) — values the design's app/_home-light uses that
+   * no existing token matched exactly. Dark values here; light overrides in §16.
+   * ---------------------------------------------------------- */
+  --color-border-12:      rgb(var(--tg-contrast-rgb) / 0.12);  /* stat dividers, tracker pips (design: ink 12%) */
+  --color-overlay-orange-35: rgb(var(--tg-accent-tint-rgb) / 0.35); /* Sprint-to-Scale card + active week border, form success border */
+  --color-overlay-orange-40: rgb(var(--tg-accent-tint-rgb) / 0.40); /* featured case-study border, last orbit node */
+  --color-error-input:    #D92D20;                             /* newsletter field error text/border (design literal) */
+  --color-on-grad:        #0F0F0F;                             /* glyph on a brand-gradient circle (ink on dark, white on light) */
+  --color-grad-deep-a:    #FFAA00;                             /* SVG gradient stroke start (design #hl-grad-deep) */
+  --color-grad-deep-b:    #FF7B00;                             /* SVG gradient stroke end */
+  --gradient-brand-83:    linear-gradient(83deg, #FFAA00, #FF7B00); /* orbit core/badges, row arrows, play button */
+  --gradient-brand-90:    linear-gradient(90deg, #FFAA00, #FF7B00); /* progress fills, pips */
+  --gradient-brand-58:    linear-gradient(58deg, #FFAA00, #FF7B00); /* Re-Imagine highlighted comparison bar */
+  --gradient-bar-muted:   linear-gradient(90deg, rgb(var(--tg-contrast-rgb) / 0.18), rgb(var(--tg-contrast-rgb) / 0.05)); /* Re-Imagine baseline bar */
+  --shadow-card-lift:     0 16px 40px rgba(0, 0, 0, 0.5);       /* case-study card hover (dark) */
+  --shadow-photo-lift:    0 16px 40px rgba(0, 0, 0, 0.5);       /* gallery tile hover (dark) */
+  --shadow-floating-ink:  0 24px 60px rgba(15, 15, 15, 0.10);   /* hero visual panel, same in both themes */
+  --shadow-play:          0 0 30px rgb(var(--tg-accent-tint-rgb) / 0.27); /* testimonial play button */
+  --shadow-play-hover:    0 0 56px rgb(var(--tg-accent-tint-rgb) / 0.40);
+  --shadow-input-focus:   0 0 0 4px rgb(var(--tg-accent-tint-rgb) / 0.12);   /* newsletter field focus ring */
+  /* Fluid type scale (design .home-light --t-*): phone min -> Figma size at 1440 -> soft cap */
+  --text-fluid-display:   clamp(28px, 3.2vw + 14px, 64px);
+  --text-fluid-h2:        clamp(24px, 2.2vw + 16px, 52px);
+  --text-fluid-h3:        clamp(20px, 1.4vw + 12px, 36px);
+  --text-fluid-h4:        clamp(18px, 0.7vw + 14px, 26px);
+  --text-fluid-h5:        clamp(16px, 0.4vw + 14.2px, 21px);
+  --text-fluid-body-l:    clamp(16px, 0.55vw + 12px, 22px);
+  --text-fluid-body:      clamp(15px, 0.35vw + 13px, 19px);
+  --text-fluid-stat:      clamp(20px, 1.6vw + 14px, 32px);      /* hero stats rail */
+  --text-stat-40:         40px;                                 /* TG/Stat 40/44 */
+  --lh-fluid-display:     1.06;
+  --lh-fluid-h2:          1.17;
+  --lh-fluid-h3:          1.2;
+  --lh-fluid-h4:          1.25;
+  --lh-fluid-h5:          1.3;
+  --lh-fluid-body-l:      1.5;
+  --lh-fluid-body:        1.55;
+  --ls-fluid-tight:       -0.02em;  /* display + H2 */
+  --ls-eyebrow:           2px;      /* TG eyebrow 14/20 +2px uppercase */
 }
 
 /* ----------------------------------------------------------
@@ -916,4 +957,11 @@
   --shadow-header-scrolled: 0 8px 32px rgba(15, 15, 15, 0.08);  /* TG/Shadow/Bar (inverted) */
   --shadow-image-lift:      0 24px 60px rgba(15, 15, 15, 0.10); /* TG/Shadow/Floating */
   --shadow-dialog-apply:    0 24px 60px rgba(15, 15, 15, 0.18); /* TG/Shadow/Dialog */
+
+  /* §17 v2 home — light values */
+  --color-on-grad:          #FFFFFF;
+  --color-grad-deep-a:      #A84B00;
+  --color-grad-deep-b:      #8F3F00;
+  --shadow-card-lift:       0 16px 40px rgba(15, 15, 15, 0.08);
+  --shadow-photo-lift:      0 16px 40px rgba(15, 15, 15, 0.10);
 }

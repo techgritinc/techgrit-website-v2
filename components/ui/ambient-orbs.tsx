@@ -47,11 +47,12 @@ export function AmbientOrbs() {
     );
   }
 
-  // The homepage renders its own reference-exact 4-orb, all-warm-toned variant
-  // below instead of the default 3-orb set (which includes a blue orb the
-  // homepage reference explicitly avoids) — see TechGrit Homepage.dc.html
-  // lines 148-158 and plan.md's "Homepage ambient orbs" item.
-  if (pathname === "/" || pathname?.startsWith("/insights/blog")) {
+  // The v2 homepage has no ambient orbs (its design page surface is opaque, specs/v2-revamp/home).
+  if (pathname === "/") return null;
+
+  // Blog keeps the 4-orb, all-warm-toned set the old homepage reference introduced
+  // (TechGrit Homepage.dc.html lines 148-158).
+  if (pathname?.startsWith("/insights/blog")) {
     return (
       <div key="home" aria-hidden="true" className="bg-ambient-orbs fixed inset-0 z-0 pointer-events-none">
         <span className="absolute -top-45 -right-35 h-155 w-155 rounded-full bg-overlay-orange-18 blur-[130px] animate-[tgorb_16s_ease-in-out_infinite]" />

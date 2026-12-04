@@ -569,6 +569,45 @@
   --text-industry-title: var(--text-industry-title);
   --text-testimonial-stat: var(--text-testimonial-stat);
   --tracking-title-tight: var(--ls-title-tight);
+
+  /* v2 home (tokens.css §17) */
+  --color-border-12: var(--color-border-12);
+  --color-overlay-orange-35: var(--color-overlay-orange-35);
+  --color-overlay-orange-40: var(--color-overlay-orange-40);
+  --color-error-input: var(--color-error-input);
+  --color-on-grad: var(--color-on-grad);
+  --color-grad-deep-a: var(--color-grad-deep-a);
+  --color-grad-deep-b: var(--color-grad-deep-b);
+  --background-image-ghost: var(--gradient-ghost);
+  --background-image-brand-83: var(--gradient-brand-83);
+  --background-image-brand-90: var(--gradient-brand-90);
+  --background-image-brand-58: var(--gradient-brand-58);
+  --background-image-bar-muted: var(--gradient-bar-muted);
+  --background-image-text-70: var(--gradient-text-70);
+  --shadow-card-lift: var(--shadow-card-lift);
+  --shadow-photo-lift: var(--shadow-photo-lift);
+  --shadow-floating-ink: var(--shadow-floating-ink);
+  --shadow-play: var(--shadow-play);
+  --shadow-play-hover: var(--shadow-play-hover);
+  --shadow-input-focus: var(--shadow-input-focus);
+  --text-fluid-display: var(--text-fluid-display);
+  --text-fluid-display--line-height: var(--lh-fluid-display);
+  --text-fluid-h2: var(--text-fluid-h2);
+  --text-fluid-h2--line-height: var(--lh-fluid-h2);
+  --text-fluid-h3: var(--text-fluid-h3);
+  --text-fluid-h3--line-height: var(--lh-fluid-h3);
+  --text-fluid-h4: var(--text-fluid-h4);
+  --text-fluid-h4--line-height: var(--lh-fluid-h4);
+  --text-fluid-h5: var(--text-fluid-h5);
+  --text-fluid-h5--line-height: var(--lh-fluid-h5);
+  --text-fluid-body-l: var(--text-fluid-body-l);
+  --text-fluid-body-l--line-height: var(--lh-fluid-body-l);
+  --text-fluid-body: var(--text-fluid-body);
+  --text-fluid-body--line-height: var(--lh-fluid-body);
+  --text-fluid-stat: var(--text-fluid-stat);
+  --text-stat-40: var(--text-stat-40);
+  --tracking-fluid-tight: var(--ls-fluid-tight);
+  --tracking-eyebrow: var(--ls-eyebrow);
 }
 @layer base {
   /* ----------------------------------------------------------
@@ -1793,6 +1832,189 @@
   .tg-cta-link:hover svg { transform: translateX(4px); }
   @media (prefers-reduced-motion: reduce) {
     .tg-cta-link > span, .tg-cta-link svg { transition: none; }
+  }
+}
+
+/* ----------------------------------------------------------
+ * v2 HOME — app/page.tsx + app/_home-components/* (specs/v2-revamp/home)
+ * Ported from the design repo's app/_home-light/home-light.css. The design's --hl-* variables are
+ * resolved onto production tokens; keyframes are renamed tg*. Remaining literals are one-off
+ * decorative washes/glows used by a single visual (flagged in the spec).
+ * ---------------------------------------------------------- */
+@layer components {
+  /* ---- Type scale (design TG/* + fluid --t-*) ---- */
+  .tg-display { font-family: var(--font-display); font-weight: 700; font-size: max(34px, var(--text-fluid-display)); line-height: var(--lh-fluid-display); letter-spacing: var(--ls-fluid-tight); color: var(--color-text-primary); }
+  .tg-h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--text-fluid-h2); line-height: var(--lh-fluid-h2); letter-spacing: var(--ls-fluid-tight); color: var(--color-text-primary); }
+  .tg-h3 { font-family: var(--font-display); font-weight: 600; font-size: var(--text-fluid-h3); line-height: var(--lh-fluid-h3); letter-spacing: -0.5px; color: var(--color-text-primary); }
+  .tg-h4 { font-family: var(--font-display); font-weight: 600; font-size: var(--text-fluid-h4); line-height: var(--lh-fluid-h4); letter-spacing: normal; color: var(--color-text-primary); }
+  .tg-h5 { font-family: var(--font-display); font-weight: 600; font-size: var(--text-fluid-h5); line-height: var(--lh-fluid-h5); letter-spacing: normal; color: var(--color-text-primary); }
+  .tg-body-l { font-weight: 400; font-size: var(--text-fluid-body-l); line-height: var(--lh-fluid-body-l); }
+  .tg-body { font-weight: 400; font-size: var(--text-fluid-body); line-height: var(--lh-fluid-body); }
+  .tg-body-s { font-weight: 400; font-size: var(--text-sm); line-height: 24px; }
+  .tg-caption { font-weight: 400; font-size: var(--text-xs); line-height: 20px; }
+  .tg-eyebrow { font-weight: 600; font-size: var(--text-xs); line-height: 20px; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; }
+  /* `.tg-home-stat` is the homepage metric (case-study cards, testimonial stats). Do NOT use `.tg-stat` for it: that is the About
+     Stats band cell, whose `background`/`padding` (below, ~line 2102) wipe out `.tg-grad-text`'s gradient and leave the text invisible.
+     `.tg-stat` stays in this list only so the About band keeps the type it already renders with. */
+  .tg-home-stat, .tg-stat { font-family: var(--font-display); font-weight: 700; font-size: var(--text-stat-40); line-height: 44px; letter-spacing: -1px; }
+  .tg-home :is(h1, h2, h3, h4, h5, h6, p, blockquote, figure, ol, hr) { margin: 0; }
+  /* The design's .hl-h4/.hl-h5 set no tracking, so on an h3/h4 they inherit its base heading tracking (-0.02em). */
+  :is(h3, h4).tg-h4, :is(h3, h4).tg-h5 { letter-spacing: var(--ls-fluid-tight); }
+
+  /* Deep-gradient text (Linear Deep on light, Linear Primary on dark — keeps >= 4.5:1). */
+  .tg-grad-text {
+    background-image: var(--gradient-text-70);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ---- Motion system (design HomeMotion + [data-hl]) ----
+     Hidden pre-enter states exist only while .tg-js is on the home root (added by an inline script,
+     confirmed by HomeMotion; a failsafe removes it), so content is never stuck invisible. */
+  [data-tg] {
+    transition:
+      opacity 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--tg-d, 0ms),
+      transform 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--tg-d, 0ms);
+  }
+  .tg-js [data-tg]:not([data-in]) { opacity: 0; }
+  .tg-js [data-tg="rise"]:not([data-in]) { transform: translateY(24px); }
+  .tg-js [data-tg="rise-sm"]:not([data-in]) { transform: translateY(12px); }
+  .tg-js [data-tg="settle"]:not([data-in]) { transform: scale(0.98); }
+  .tg-js [data-tg="settle-96"]:not([data-in]) { transform: scale(0.96); }
+  .tg-js [data-tg="fade"]:not([data-in]) { transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    [data-tg] { transition: opacity 150ms linear !important; transition-delay: 0ms !important; }
+    .tg-js [data-tg]:not([data-in]) { transform: none !important; }
+  }
+
+  /* Hover lift for pillar / quote cards. */
+  .tg-lift-card { transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+  .tg-lift-card:hover { transform: translateY(-4px); }
+
+  /* Gradient text link ("View all", "Explore"): label underlines in the accent, arrow nudges. */
+  .tg-grad-link:hover > span { text-decoration-line: underline; text-decoration-color: var(--color-orange); text-underline-offset: 4px; }
+  .tg-grad-link svg, .tg-arrow { transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+  .tg-grad-link:hover svg { transform: translateX(4px); }
+
+  /* ---- CMS content icons (image files; cross-origin, so no CSS mask). Recoloured with filters solved to the
+     design's exact tones: text colour at rest, the accent when the row is active/hovered (design: ink -> deep
+     gradient on light, white -> primary gradient on dark; the accent is the gradient's midpoint). ---- */
+  .tg-cms-icon { filter: brightness(0) saturate(100%); opacity: 0.94; transition: filter 200ms cubic-bezier(0.4, 0, 0.2, 1); }
+  [data-theme="dark"] .tg-cms-icon { filter: brightness(0) saturate(100%) invert(100%) sepia(4%) saturate(4448%) hue-rotate(355deg) brightness(111%) contrast(94%); opacity: 1; }
+  [data-active="true"] .tg-cms-icon, .tg-cms-icon.tg-cms-icon-accent { filter: brightness(0) saturate(100%) invert(23%) sepia(93%) saturate(1419%) hue-rotate(13deg) brightness(100%) contrast(101%); opacity: 1; }
+  [data-theme="dark"] [data-active="true"] .tg-cms-icon, [data-theme="dark"] .tg-cms-icon.tg-cms-icon-accent { filter: brightness(0) saturate(100%) invert(53%) sepia(90%) saturate(1070%) hue-rotate(360deg) brightness(101%) contrast(103%); }
+
+  /* ---- S1 Hero — one-off decorative glows (literal warm orange) ---- */
+  .tg-hero-glow { background: radial-gradient(50% 50% at 50% 50%, rgba(255, 150, 40, 0.24) 0%, rgba(255, 150, 40, 0.1) 45%, rgba(255, 150, 40, 0) 100%); }
+  .tg-hero-visual-glow { background: radial-gradient(closest-side, rgba(255, 150, 40, 0.3) 0%, rgba(255, 150, 40, 0) 100%); transform: scale(1.7); }
+
+  /* ---- S2 Client logos marquee ---- */
+  .tg-marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); }
+  .tg-marquee-track { display: flex; width: max-content; gap: 24px; animation: tghomemarquee 60s linear infinite; }
+  .tg-marquee:hover .tg-marquee-track { animation-play-state: paused; }
+  .tg-marquee-track > * { flex: none; }
+  @keyframes tghomemarquee { to { transform: translateX(calc(-50% - 12px)); } }
+  .tg-client-logo { opacity: 0.55; filter: grayscale(1) contrast(1.15); transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1), filter 200ms cubic-bezier(0.4, 0, 0.2, 1); }
+  .tg-client-logo:hover { opacity: 1; filter: none; }
+  /* Dark: CMS logos have opaque white backgrounds (no transparent PNGs), so the design's white-silhouette filter
+     would turn each whole image into a grey block. Invert instead (white background -> black, dark logo -> light)
+     and screen-blend the strip so black drops out against the page. The section carries the page colour as its
+     own background because an ancestor layer is transparent and would otherwise isolate the blend. */
+  [data-theme="dark"] .tg-client-logo { filter: grayscale(1) invert(1) contrast(1.15); opacity: 0.6; }
+  [data-theme="dark"] .tg-marquee { mix-blend-mode: screen; }
+  [data-theme="dark"] .tg-client-logo:hover { opacity: 1; }
+
+  /* ---- S3 OrbitAI (animation is a CMS asset; rows only) ---- */
+  /* Theme-specific stills (OrbitAI fallback): show the one matching the active theme. */
+  .tg-theme-dark-only { display: none; }
+  [data-theme="dark"] .tg-theme-dark-only { display: block; }
+  [data-theme="dark"] .tg-theme-light-only { display: none; }
+  .tg-fw { position: relative; transition: background 250ms cubic-bezier(0.4, 0, 0.2, 1), padding 250ms cubic-bezier(0.4, 0, 0.2, 1); }
+  .tg-fw[data-active="true"] { background: linear-gradient(90deg, rgb(var(--tg-accent-tint-rgb) / 0.08), rgb(var(--tg-accent-tint-rgb) / 0)); padding-left: 20px; padding-right: 20px; }
+
+  /* ---- S4 Sprint-to-Scale card wash (one-off) ---- */
+  .tg-phase-card { background-image: radial-gradient(ellipse 360px 120px at 50% 80%, rgba(255, 123, 0, 0.12), rgba(255, 123, 0, 0)); }
+
+  /* ---- S5 Re-Imagine bars grow from 0 on reveal ---- */
+  .tg-track-bar { transform-origin: left center; transition: transform 1000ms cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--tg-d, 0ms); }
+  .tg-js .tg-track-bar { transform: scaleX(0); }
+  .tg-js [data-in] .tg-track-bar { transform: scaleX(1); }
+
+  /* ---- S6 Industries rows (hover wash only: never change padding, or the copy re-wraps) ---- */
+  .tg-ind-row { position: relative; transition: background 250ms cubic-bezier(0.4, 0, 0.2, 1); }
+  .tg-ind-row:hover, .tg-ind-row:focus-visible, .tg-ind-row[data-active="true"] { background: linear-gradient(90deg, rgb(var(--tg-accent-tint-rgb) / 0.08), rgb(var(--tg-accent-tint-rgb) / 0)); }
+  .tg-ind-row-arrow { color: var(--color-text-primary); transition: background 200ms ease, border-color 200ms ease; }
+  .tg-ind-row:hover .tg-ind-row-arrow, .tg-ind-row:focus-visible .tg-ind-row-arrow, .tg-ind-row[data-active="true"] .tg-ind-row-arrow { background: var(--gradient-brand-83); border-color: transparent; color: var(--color-on-grad); }
+
+  /* ---- S7 Testimonials carousel ---- */
+  .tg-scroller { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; cursor: grab; -webkit-overflow-scrolling: touch; }
+  .tg-scroller::-webkit-scrollbar { display: none; }
+  .tg-scroller[data-drag="true"] { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+  .tg-scroller > * { scroll-snap-align: start; flex: none; }
+  .tg-video-card { background-image: linear-gradient(142deg, rgba(255, 123, 0, 0.225) 0%, rgba(255, 123, 0, 0) 71%), linear-gradient(90deg, #fbe9d9, #f4f1ed); }
+  .tg-video-scrim { background-image: linear-gradient(to bottom, transparent 35%, rgba(0, 0, 0, 0.78)); }
+  .tg-video-byline { color: #e8ecef; }
+  .tg-play { box-shadow: var(--shadow-play); transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms; }
+  .tg-video-card:hover .tg-play { transform: scale(1.08); box-shadow: var(--shadow-play-hover); }
+  .tg-icon-btn { transition: background 200ms ease, border-color 200ms ease, transform 200ms ease; }
+  .tg-icon-btn:hover { transform: translateY(-1px); } /* fill + border on hover: utilities in the component */
+  .tg-modal-in { animation: tgpanelin 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes tgpanelin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ---- S8 Case studies ---- */
+  .tg-case { transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1), border-color 250ms; }
+  .tg-case:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-lift); } /* border warms via hover:border-overlay-orange-40 */
+  .tg-case:hover .tg-arrow { transform: translateX(4px); }
+  .tg-case-cover { background-image: linear-gradient(146deg, rgba(255, 123, 0, 0.225) 0%, rgba(255, 123, 0, 0) 71%); }
+  .tg-case-cover > * { transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1); transform-origin: left center; }
+  .tg-case:hover .tg-case-cover > * { transform: scale(1.04); }
+
+  /* ---- S9 Webinars card + form ---- */
+  .tg-news-card { background-image: radial-gradient(ellipse 280px 190px at 50% 64%, rgba(255, 123, 0, 0.12), rgba(255, 123, 0, 0)); }
+  .tg-input { height: 52px; width: 100%; border-radius: 12px; padding: 0 16px; font-size: var(--text-sm); line-height: 24px; color: var(--color-text-primary);
+    background: var(--color-glass); border: 1px solid var(--color-border-ghost); outline: none; transition: border-color 200ms, background 200ms, box-shadow 200ms; }
+  .tg-input::placeholder { color: var(--color-text-muted); }
+  .tg-input:hover { border-color: rgb(var(--tg-contrast-rgb) / 0.3); }
+  .tg-input:focus { background: var(--color-glass-hover); border: 1.5px solid var(--tg-accent-tint); padding: 0 15.5px; box-shadow: var(--shadow-input-focus); }
+  .tg-input[aria-invalid="true"] { border-color: var(--color-error-input); }
+
+  /* ---- S10 Blog ---- */
+  .tg-post-media { overflow: hidden; border-radius: 24px; }
+  .tg-post-media > * { transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1); }
+  .tg-post:hover .tg-post-media > * { transform: scale(1.03); }
+  .tg-post:hover .tg-post-title { background: var(--gradient-text-70); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tg-post:hover .tg-arrow { transform: translateX(4px); }
+  .tg-post-fallback { background-image: linear-gradient(148deg, rgba(255, 123, 0, 0.35) 0%, #121212 71%); }
+
+  /* ---- S11 Life at TechGrit: carousel < 560, grid 560–1279, absolute collage >= 1280 ---- */
+  .tg-photo { position: absolute; overflow: hidden; border-radius: 24px; border: 1px solid var(--color-border);
+    background-image: linear-gradient(135deg, rgba(255, 123, 0, 0.165) 0%, rgba(255, 123, 0, 0) 71%);
+    transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1); }
+  .tg-photo:hover { transform: translateY(-4px); box-shadow: var(--shadow-photo-lift); }
+  .tg-photo-media { position: absolute; inset: 0; transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1); }
+  .tg-photo:hover .tg-photo-media { transform: scale(1.04); }
+  .tg-photo.tg-slot { position: relative; flex: none; width: min(300px, 78vw); height: 360px; scroll-snap-align: start; }
+  @media (min-width: 560px) { .tg-photo.tg-slot { position: absolute; left: var(--l); top: var(--t); width: var(--w); height: var(--h); scroll-snap-align: none; } }
+  /* 560–1279px the container is a 2-column grid (utilities in LifeCollage); tiles flow in it. */
+  @media (min-width: 560px) and (max-width: 1279px) {
+    .tg-gallery .tg-photo { position: relative; left: auto !important; top: auto !important; width: auto !important; height: 180px !important; }
+    .tg-gallery .tg-photo:first-child { grid-column: 1 / -1; height: 240px !important; }
+  }
+  .tg-photo-cap { position: absolute; left: 15px; bottom: 15px; border-radius: 999px; background: rgb(var(--tg-pure-white-rgb) / 0.8); padding: 6px 10px;
+    font-size: var(--text-xs); line-height: 20px; color: var(--tg-text-on-brand); backdrop-filter: blur(6px); }
+  @media (max-width: 639px) {
+    .tg-photo-cap { font-size: 12px; line-height: 16px; padding: 4px 8px; left: 10px; bottom: 10px; }
+  }
+
+  /* ---- S12 Final CTA (home variant of ClosingCta) glow — one-off ---- */
+  .tg-cta-home-glow { background-image: radial-gradient(ellipse 480px 100px at 0% 40%, rgba(255, 123, 0, 0.24), rgba(255, 123, 0, 0)); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tg-marquee-track { animation: none; }
+    .tg-track-bar { transform: none !important; transition: none; }
+    .tg-modal-in { animation: none; }
   }
 }
 

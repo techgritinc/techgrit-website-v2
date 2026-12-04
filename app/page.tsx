@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import { getHomeData } from "@/cms/api/home";
+import { ClosingCta } from "@/components/ui/closing-cta";
 import BlogSection from "@/app/_home-components/BlogSection";
 import CaseStudiesSection from "@/app/_home-components/CaseStudiesSection";
-import FinalCta from "@/app/_home-components/FinalCta";
+import GradientDefs from "@/app/_home-components/GradientDefs";
 import Hero from "@/app/_home-components/Hero";
+import HomeMotion from "@/app/_home-components/HomeMotion";
+import HomeTestimonials from "@/app/_home-components/HomeTestimonials";
 import IndustriesSection from "@/app/_home-components/IndustriesSection";
+import LifeCollage from "@/app/_home-components/LifeCollage";
 import PlatformSection from "@/app/_home-components/PlatformSection";
+import ReImagineSection from "@/app/_home-components/ReImagineSection";
+import SprintToScale from "@/app/_home-components/SprintToScale";
+import SubscribeBand from "@/app/_home-components/SubscribeBand";
 import TrustedClients from "@/app/_home-components/TrustedClients";
-
-const MethodologySection = dynamic(() => import("@/app/_home-components/MethodologySection"));
-const ReImagineSection = dynamic(() => import("@/app/_home-components/ReImagineSection"));
-const TestimonialsSection = dynamic(() => import("@/app/_home-components/TestimonialsSection"));
-const SubscribeBand = dynamic(() => import("@/app/_home-components/SubscribeBand"));
-const LifeGallery = dynamic(() => import("@/app/_home-components/LifeGallery"));
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getHomeData();
@@ -26,36 +26,47 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+// Adds `tg-js` (hides [data-tg] until revealed) only when JS runs; HomeMotion sets __tgReady. If hydration
+// never completes, the failsafe removes the class so content is never stuck invisible.
+const PRE_ENTER = `document.querySelector('.tg-home')?.classList.add('tg-js');setTimeout(function(){if(!window.__tgReady){document.querySelector('.tg-home')?.classList.remove('tg-js')}},4000);`;
+
+// v2 homepage (specs/v2-revamp/home; design: D:\project\design\app\page.tsx). Section order follows the design.
 export default async function Home() {
   const data = await getHomeData();
   if (!data) notFound();
 
+  const cta = data.ctaBanner;
+
   return (
-    <main>
+    // The header bar is fixed on every route; the home page reserves its height here (other routes get a spacer from the header).
+    <main className="tg-home relative overflow-x-clip pt-nav-bar" suppressHydrationWarning>
+      <script dangerouslySetInnerHTML={{ __html: PRE_ENTER }} />
+      <GradientDefs />
+      <HomeMotion />
       {data.hero && <Hero data={data.hero} />}
-      {data.trustedClients && <TrustedClients data={data.trustedClients} />}
+      <TrustedClients data={data.trustedClients} />
       {data.deliveryEngine && <PlatformSection data={data.deliveryEngine} />}
-      {data.frameworkPhases && <MethodologySection data={data.frameworkPhases} />}
+      {data.frameworkPhases && <SprintToScale data={data.frameworkPhases} />}
       {data.valueProposition && <ReImagineSection data={data.valueProposition} />}
       {data.futureIndustry && <IndustriesSection data={data.futureIndustry} />}
-      {data.reviews && <TestimonialsSection data={data.reviews} />}
-      {data.newsletter && <SubscribeBand data={data.newsletter} />}
+      {data.reviews && <HomeTestimonials data={data.reviews} />}
       {data.caseStudies && <CaseStudiesSection data={data.caseStudies} />}
+      {data.newsletter && <SubscribeBand data={data.newsletter} />}
       {data.blogSection && <BlogSection data={data.blogSection} />}
-      {data.cultureGallery && (
-        <LifeGallery
-          showActions
-          videoOnly
-          heading={data.cultureGallery.title}
-          description={data.cultureGallery.subtitle}
-          images={data.cultureGallery.images}
-          primaryBtnLabel={data.cultureGallery.primaryBtn.label}
-          primaryBtnLink={data.cultureGallery.primaryBtn.href}
-          secondaryBtnLabel={data.cultureGallery.secondaryBtn.label}
-          secondaryBtnLink={data.cultureGallery.secondaryBtn.href}
+      {data.cultureGallery && <LifeCollage data={data.cultureGallery} />}
+      {cta && (
+        <ClosingCta
+          variant="home"
+          section={{
+            eyebrow: cta.badgeLabel,
+            title: cta.title,
+            description: cta.subtitle,
+            ctaLabel: cta.primaryCta.label,
+            ctaLink: cta.primaryCta.href,
+            secondaryCta: cta.secondaryCta.label ? { label: cta.secondaryCta.label, link: cta.secondaryCta.href } : undefined,
+          }}
         />
       )}
-      {data.ctaBanner && <FinalCta data={data.ctaBanner} />}
     </main>
   );
 }

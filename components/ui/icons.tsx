@@ -1528,3 +1528,45 @@ export function ArrowUpRightIcon({ width = 16, height = 16, fill = "currentColor
     </svg>
   );
 }
+
+/** Carousel "previous" arrow (homepage testimonials). Mirror of ArrowRightIcon. */
+export function ArrowLeftIcon(props: IconProps) {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.4}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <line x1="19" y1="12" x2="5" y2="12" />
+      <polyline points="12 19 5 12 12 5" />
+    </svg>
+  );
+}
+
+/** Outbound row arrow (homepage industries rows, resting state). Stroke-drawn to pair with ArrowRightIcon on hover; ArrowUpRightIcon is the filled Phosphor glyph used by Contact. */
+export function ArrowUpRightStrokeIcon(props: IconProps) {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.4}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <line x1="7" y1="17" x2="17" y2="7" />
+      <polyline points="7 7 17 7 17 17" />
+    </svg>
+  );
+}

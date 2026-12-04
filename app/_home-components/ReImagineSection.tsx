@@ -1,111 +1,82 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { PlayIcon, ReimagineSparkleIcon, TechGritMarkIcon } from "@/components/ui/icons";
-import { GlassCard, GlassCardDescription, GlassCardIcon, GlassCardTitle } from "@/components/ui/GlassCard";
-import MediaSlot from "@/components/ui/MediaSlot";
-import { splitHighlight } from "@/cms/utils/text";
 import type { ValuePropositionData } from "@/cms/api/home/value-proposition";
+import { tgDelay } from "./home-ui";
 
-const CARD_GLOW = ["hover:shadow-reimagine-glow", "hover:shadow-reimagine-glow-soft", "hover:shadow-reimagine-glow-soft"];
-
+// S5 · Re-Imagine (design: app/_home-light/ReImagine.tsx). Centered heading, the CMS comparison card
+// (bars grow from 0 on reveal), then the three CMS pillars (icon, title, text); pillars lift on hover.
 export default function ReImagineSection({ data }: { data: ValuePropositionData }) {
-  const { title, highlightTitle, subtitle, differentiators, comparisonBanner } = data;
-  const { before, after } = splitHighlight(title, highlightTitle);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const [revealed, setRevealed] = useState(false);
+  const { comparisonBanner: banner, differentiators } = data;
+  const metrics = banner.metrics;
 
-  useEffect(() => {
-    const el = panelRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setRevealed(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  // The CMS title may already end with the highlight ("Don't Migrate. Re-Imagine." + "Re-Imagine.").
+  const hl = data.highlightTitle?.trim();
+  const at = hl ? data.title.lastIndexOf(hl) : -1;
 
   return (
-    <section>
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) pt-20 pb-20 max-tg-sm:py-10">
-        <div className="text-center">
-          <h2 className="inline-flex flex-wrap items-center justify-center gap-5 text-[48px] max-tg-sm:text-[32px] leading-[1.06]">
-            <span className="text-primary max-tg-sm:basis-full">{before}</span>
-            <PlayIcon width={46} height={46} className="text-orange drop-shadow-[0_0_14px_rgb(var(--tg-accent-tint-rgb)/0.6)]" />
-            <span className="bg-[image:var(--gradient-brand-text)] bg-clip-text text-transparent">{highlightTitle}</span>
-            {after}
-          </h2>
-          <p className="mx-auto mt-4.5 max-w-[680px] text-[16px] leading-[27.2px] text-muted">{subtitle}</p>
-        </div>
+    <section className="flex flex-col gap-7 px-(--container-padding) py-10 sm:py-12 lg:gap-14 lg:py-[120px]">
+      <div className="flex flex-col items-center gap-6 text-center">
+        <h2 data-tg="rise" className="tg-h2">
+          {hl && at >= 0 ? (
+            <>
+              {data.title.slice(0, at)}
+              <span className="tg-grad-text">{hl}</span>
+              {data.title.slice(at + hl.length)}
+            </>
+          ) : (
+            <>
+              {data.title} {hl && <span className="tg-grad-text">{hl}</span>}
+            </>
+          )}
+        </h2>
+        {data.subtitle && (
+          <p data-tg="rise" style={tgDelay(100)} className="tg-body-l w-full max-w-[760px] text-secondary">
+            {data.subtitle}
+          </p>
+        )}
+      </div>
 
-        <div className="mt-tg-19 grid grid-cols-3 gap-tg-9 max-tg-md:grid-cols-1">
-          {differentiators.map((item, index) => (
-            <GlassCard
-              key={item.id}
-              variant="reimagineDiff"
-              hoverBorderColor=""
-              className={CARD_GLOW[index % CARD_GLOW.length]}
-            >
-              <GlassCardIcon variant="reimagineDiff">
-                {item.icon ? (
-                  <Image className="tg-icon" src={item.icon.url} alt={item.icon.alt} width={26} height={26} />
-                ) : (
-                  <ReimagineSparkleIcon width={26} height={26} className="text-orange" />
-                )}
-              </GlassCardIcon>
-              <GlassCardTitle variant="reimagineDiff">{item.title}</GlassCardTitle>
-              <GlassCardDescription variant="reimagineDiff">{item.description}</GlassCardDescription>
-              <div className="mt-auto pt-5">
-                <div className="relative h-[180px] overflow-hidden rounded-[14px] border border-[var(--color-glass-strong)] bg-[var(--color-glass-strong)]">
-                  <MediaSlot src={item.image?.url ?? null} alt={item.title} fill sizes="(min-width: 960px) 33vw, 100vw" />
-                </div>
-              </div>
-            </GlassCard>
-          ))}
-        </div>
-
-        <GlassCard
-          ref={panelRef}
-          variant="reimagineWhy"
-          hoverBorderColor=""
-          className="mt-6 grid grid-cols-[0.8fr_1.2fr] items-center gap-12 max-tg-md:grid-cols-1"
-        >
-          <div className="flex items-start gap-4.5 max-tg-md:flex-col">
-            <GlassCardIcon variant="reimagineWhy">
-              <TechGritMarkIcon className="text-orange" width={30} height={30} />
-            </GlassCardIcon>
-            <div>
-              <GlassCardTitle variant="reimagineWhy">{comparisonBanner.title}</GlassCardTitle>
-              <GlassCardDescription variant="reimagineWhy">{comparisonBanner.subtitle}</GlassCardDescription>
-            </div>
+      {metrics.length > 0 && (
+        <div data-tg="rise" className="flex flex-col gap-5 rounded-[24px] border border-border bg-raised px-5 py-6 sm:rounded-28 sm:px-10 sm:py-9">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+            <p className="tg-h5">{banner.title}</p>
+            <p className="tg-caption text-muted">{banner.subtitle}</p>
           </div>
-          <div>
-            {comparisonBanner.metrics.map((metric, index) => (
-              <div key={metric.label} className={index > 0 ? "" : "mb-6"}>
-                <div
-                  className={`mb-[8px] flex justify-between text-xs leading-[normal] font-bold ${index === 0 ? "text-text-55" : "text-orange"}`}
-                >
-                  <span>{metric.label}</span>
-                  <span>{metric.displayValue}</span>
-                </div>
-                <div className="h-3.5 rounded-full bg-glass-10">
+          {metrics.map((m, i) => {
+            const highlighted = i > 0;
+            return (
+              <div key={m.label} className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:flex-nowrap sm:gap-6">
+                <p className={`w-full text-sm leading-6 sm:w-[240px] sm:shrink-0 sm:text-base sm:leading-7 ${highlighted ? "text-primary" : "text-secondary"}`}>
+                  {m.label}
+                </p>
+                <div className="h-8 min-w-0 flex-1 overflow-hidden rounded-xl bg-glass sm:h-10">
                   <div
-                    className={`h-full rounded-full transition-[width] duration-[1100ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] ${index === 0 ? "bg-border-22" : "bg-[linear-gradient(90deg,var(--color-amber),var(--color-orange))] shadow-[0_0_18px_rgb(var(--tg-accent-tint-rgb)/0.6)]"}`}
-                    style={{ width: revealed ? `${metric.barPercent}%` : "0%" }}
+                    className={`tg-track-bar h-full rounded-xl ${highlighted ? "bg-brand-58" : "bg-bar-muted"}`}
+                    style={{ width: `${m.barPercent}%`, ...tgDelay(i * 200) }}
                   />
                 </div>
+                <p className={`tg-h5 w-[84px] shrink-0 text-right sm:w-[120px] ${highlighted ? "tg-grad-text" : "text-secondary"}`}>{m.displayValue}</p>
               </div>
-            ))}
-          </div>
-        </GlassCard>
-      </div>
+            );
+          })}
+        </div>
+      )}
+
+      {differentiators.length > 0 && (
+        <div className="flex flex-col gap-6 md:flex-row md:gap-10">
+          {differentiators.map((p, i) => (
+            <div
+              key={p.id}
+              data-tg="rise"
+              style={tgDelay(i * 100)}
+              className="tg-lift-card flex flex-1 flex-col items-start gap-[14px] border-t border-border-14 pt-7"
+            >
+              {p.icon && <Image className="tg-cms-icon tg-cms-icon-accent" src={p.icon.url} alt={p.icon.alt} width={32} height={32} />}
+              <h3 className="tg-h4">{p.title}</h3>
+              <p className="tg-body-s text-secondary">{p.description}</p>
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
