@@ -13,12 +13,16 @@ import type { HeroSection } from "../_data/types";
 function splitHeadline(title: string, highlight: string) {
   const h = highlight.trim().replace(/[.\s]+$/, "");
   const i = h ? title.toLowerCase().indexOf(h.toLowerCase()) : -1;
-  if (i === -1) return { before: title, highlight: "" };
-  return { before: title.slice(0, i), highlight: title.slice(i, i + h.length) };
+  if (i === -1) return { before: title, highlight: "", after: "" };
+  // The match ignores a trailing "." in the CMS value, so the title's own closing punctuation sits just past it:
+  // pull it into the highlight (the design colours the full stop with its sentence, and it stays in the same
+  // word as the last letter, so it can never wrap onto a line of its own). `after` keeps anything further on.
+  const end = i + h.length + (title.slice(i + h.length).match(/^[.!?…]+/)?.[0].length ?? 0);
+  return { before: title.slice(0, i), highlight: title.slice(i, end), after: title.slice(end) };
 }
 
 export function DataAiEngineeringHero({ data }: { data: HeroSection }) {
-  const { before, highlight } = splitHeadline(data.title.trim(), data.titleHighlight);
+  const { before, highlight, after } = splitHeadline(data.title.trim(), data.titleHighlight);
   const secondary =
     data.secondaryCtaLabel?.trim() && data.secondaryCtaLink?.trim() ? { label: data.secondaryCtaLabel, href: data.secondaryCtaLink } : null;
   const chips = data.chips ?? [];
@@ -46,7 +50,7 @@ export function DataAiEngineeringHero({ data }: { data: HeroSection }) {
         <HeroTitle
           hero
           sizeClass="text-fluid-hero-dai"
-          parts={[{ text: before }, ...(highlight ? [{ text: highlight, highlight: true }] : [])]}
+          parts={[{ text: before }, ...(highlight ? [{ text: highlight, highlight: true }] : []), ...(after ? [{ text: after }] : [])]}
         />
 
         <p data-tg="rise" data-load="" style={tgDelay(300)} className="tg-body-l max-w-[620px] text-secondary">
@@ -76,9 +80,11 @@ export function DataAiEngineeringHero({ data }: { data: HeroSection }) {
       </div>
 
       {data.visual && (
-        <div className="tg-dai-hero-visual relative z-[1] h-[520px] w-[588px] shrink-0 [@media(max-width:767px)]:h-[458px] [@media(max-width:767px)]:w-[329px]" aria-hidden="true">
+        // The box is the design's drawing area (588×520; on phones a 329×458 window that crops, like the design's
+        // `overflow: hidden`). The files are exported at the design's own scale, so they play at natural size.
+        <div className="tg-dai-hero-visual relative z-[1] h-[520px] w-[588px] shrink-0 [@media(max-width:767px)]:h-[458px] [@media(max-width:767px)]:w-[329px] [@media(max-width:767px)]:overflow-hidden" aria-hidden="true">
           <div data-tg="fade" data-load="" className="relative size-full">
-            <HeroVisual sources={data.visual} splitAt={768} boxClassName="relative size-full" />
+            <HeroVisual sources={data.visual} splitAt={768} boxClassName="relative size-full" natural={{ x: -5, y: -2 }} />
           </div>
         </div>
       )}

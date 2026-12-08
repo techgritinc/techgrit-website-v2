@@ -134,45 +134,20 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
 
           <nav aria-label="Primary" className="hidden items-center gap-1 tg-lg:flex">
             {megaGroups.map((group) => {
-              // About has no page of its own — its group is a non-navigating button; only the hover/click panel opens.
-              const isAboutGroup = group.label === "About";
               // None of the mega-menu groups has a landing page of their own, so a group is "active"
               // when the current page is one of its own items.
               const active = group.items.some((item) => isCurrentPath(item.href, pathname));
               const isOpen = openDropdown === group.label;
-              const triggerClassName = [NAV_LINK, active && "bg-nav-active"].filter(Boolean).join(" ");
+              const triggerClassName = [NAV_LINK, "cursor-pointer", active && "bg-nav-active"].filter(Boolean).join(" ");
               const toggleGroup = () => setOpenDropdown((current) => (current === group.label ? null : group.label));
               return (
                 <div key={group.label} onMouseEnter={() => openDropdownNow(group.label)} onMouseLeave={() => scheduleDropdownClose(group.label)}>
-                  {isAboutGroup ? (
-                    <button type="button" className={triggerClassName} aria-haspopup="menu" aria-expanded={isOpen} onClick={toggleGroup}>
-                      {group.label}
-                      <ChevronIcon className={`transition-transform duration-200 ease-in-out ${isOpen ? "rotate-180" : ""}`} />
-                    </button>
-                  ) : (
-                    <Link
-                      href={group.href ?? "#"}
-                      className={triggerClassName}
-                      aria-haspopup="menu"
-                      aria-expanded={isOpen}
-                      onClick={(e) => {
-                        // A mega-menu trigger only opens/closes its dropdown — it never navigates.
-                        e.preventDefault();
-                        toggleGroup();
-                      }}
-                      onKeyDown={(e) => {
-                        // Native <a> elements don't fire a click on Space (only Enter), so handle it explicitly.
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          toggleGroup();
-                        }
-                      }}
-                      suppressHydrationWarning
-                    >
-                      {group.label}
-                      <ChevronIcon className={`transition-transform duration-200 ease-in-out ${isOpen ? "rotate-180" : ""}`} />
-                    </Link>
-                  )}
+                  {/* Every group is a non-navigating button (a real <button> has no link target, so there is no
+                      "open in new tab"); hover or click only opens its panel. Enter/Space come with the element. */}
+                  <button type="button" className={triggerClassName} aria-haspopup="menu" aria-expanded={isOpen} onClick={toggleGroup}>
+                    {group.label}
+                    <ChevronIcon className={`transition-transform duration-200 ease-in-out ${isOpen ? "rotate-180" : ""}`} />
+                  </button>
                   <div
                     role="menu"
                     className={`absolute top-[calc(100%+12px)] left-1/2 z-(--z-dropdown) grid -translate-x-1/2 gap-x-10 gap-y-6 rounded-12 border border-border-subtle bg-raised px-8 py-7 shadow-mega-panel transition-[opacity,transform,visibility] duration-250 ease-[cubic-bezier(0.4,0,0.2,1)] ${
