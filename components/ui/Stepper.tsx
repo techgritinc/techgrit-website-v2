@@ -120,7 +120,7 @@ export default function Stepper({
   const icon = (step: StepItem) =>
     step.icon ? (
       <span className="tg-chipico">
-        <Image src={step.icon.url} alt={step.icon.alt} width={24} height={24} className="tg-icon h-6 w-6 object-contain" unoptimized />
+        <Image src={step.icon.url} alt={step.icon.alt} width={24} height={24} className="tg-cms-icon tg-cms-icon-accent h-6 w-6 object-contain" unoptimized />
       </span>
     ) : null;
 

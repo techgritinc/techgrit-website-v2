@@ -45,7 +45,7 @@ export function TileGrid({
             ) : tile.icon && (
               <div className="flex items-center justify-between">
                 <span className="tg-chipico">
-                  <Image className="tg-icon h-6 w-6" src={tile.icon.url} alt={tile.icon.alternativeText} width={24} height={24} />
+                  <Image className="tg-cms-icon tg-cms-icon-accent h-6 w-6" src={tile.icon.url} alt={tile.icon.alternativeText} width={24} height={24} />
                 </span>
               </div>
             )}

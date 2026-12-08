@@ -87,7 +87,7 @@ export default function ContactHeroForm({
       hideLabel={false}
       labelClassName={LABEL}
       errorClassName={ERROR}
-      inputBaseClassName="tg-input"
+      inputBaseClassName="tg-ins-input"
       containerClassName="flex min-w-0 flex-col"
       type={f.multiline ? undefined : /mail/i.test(f.label) ? "email" : "text"}
       multiline={f.multiline}
@@ -111,7 +111,7 @@ export default function ContactHeroForm({
           const inner = (
             <>
               <span className="tg-chipico">
-                {d.icon && <Image className="tg-icon" src={d.icon.url} alt={d.icon.alt} width={24} height={24} />}
+                {d.icon && <Image className="tg-cms-icon tg-cms-icon-accent" src={d.icon.url} alt={d.icon.alt} width={24} height={24} />}
               </span>
               <span className="flex min-w-0 flex-col">
                 <span className="tg-caption text-muted">{d.label}</span>
@@ -135,7 +135,7 @@ export default function ContactHeroForm({
       {bookCall && (
         <div className="tg-feat flex flex-col gap-2 p-5">
           <p className="tg-eyebrow tg-grad-text relative z-[1] m-0 inline-flex items-center gap-2">
-            {bookCall.icon && <Image className="tg-icon" src={bookCall.icon.url} alt={bookCall.icon.alt} width={18} height={18} />}
+            {bookCall.icon && <Image className="tg-cms-icon tg-cms-icon-accent" src={bookCall.icon.url} alt={bookCall.icon.alt} width={18} height={18} />}
             {bookCall.title}
           </p>
           <p className="relative z-[1] m-0 text-body-fluid leading-[1.55] text-primary">{bookCall.subtitle}</p>

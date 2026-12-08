@@ -34,7 +34,8 @@ export type StrapiHeroSection = {
   /** Optional YouTube links; a valid one replaces an uploaded video in `backgroundImage`. */
   videoLinks?: { id: number; url: string | null; label?: string | null; thumbnail?: { url: string } | null }[] | null;
   /** Industries heroes (v2): optional chip row + illustrative workflow panel. Absent until the CMS schema ships them. */
-  chips?: { label: string | null }[] | null;
+  /** Hero "Chips": a `features` component, so the chip text is `title`. */
+  chips?: { title: string | null }[] | null;
   panelTitle?: string | null;
   panelRows?: { label: string | null; status: string | null; tone: "ok" | "warn" | "mute" | "ink" | null }[] | null;
   panelFootnote?: string | null;
@@ -113,7 +114,7 @@ export interface HeroPanelContent {
 export type HeroExtras = { chips: string[]; panel: HeroPanelContent | null };
 
 export function mapHeroExtras(cms: StrapiHeroSection): HeroExtras {
-  const chips = (cms.chips ?? []).map((c) => c.label?.trim() ?? "").filter(Boolean);
+  const chips = (cms.chips ?? []).map((c) => c.title?.trim() ?? "").filter(Boolean);
   const rows = (cms.panelRows ?? [])
     .filter((r) => r.label?.trim())
     .map((r) => ({ label: r.label as string, status: r.status ?? "", tone: r.tone ?? undefined }));

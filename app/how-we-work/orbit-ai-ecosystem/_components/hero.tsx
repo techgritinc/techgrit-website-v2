@@ -1,6 +1,7 @@
 import PageHero from "@/components/ui/PageHero";
 import { HeroActions } from "@/components/ui/HeroActions";
 import MediaSlot from "@/components/ui/MediaSlot";
+import HeroVisual from "@/components/ui/HeroVisual";
 import { withSource } from "@/lib/routes";
 import type { HeroSection, IntegratedPathSection } from "@/cms/types/orbit-ai-ecosystem-types";
 
@@ -24,7 +25,16 @@ export function OrbitAiHero({ data, path }: { data: HeroSection; path?: Integrat
       highlight={data.titleHighlight}
       lede={data.subtitle}
       aside={
-        data.image ? (
+        data.visual ? (
+          // CMS Hero Visual: a file per device size and theme (decorative). The file follows this page's layout: mobile < 768, tablet 768-1279,
+          // desktop from 1280 (the side-by-side edge). It fills the design's square diagram box (max 460) and is contained, never cropped or scaled up.
+          // Zoomed 15% (scale-[1.15]) so the artwork reads larger than its letterboxed fit; clipped below xl so it never widens the page.
+          <div className="relative aspect-square w-full max-xl:overflow-hidden" aria-hidden="true">
+            <div className="size-full origin-center scale-[1.15]">
+              <HeroVisual sources={data.visual} boxClassName="relative size-full" />
+            </div>
+          </div>
+        ) : data.image ? (
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-4xl border border-border-14">
             <MediaSlot src={data.image.url} alt={data.image.alternativeText} priority fill sizes="(max-width: 1280px) 100vw, 480px" className="object-cover" />
           </div>
