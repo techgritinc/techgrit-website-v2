@@ -89,6 +89,7 @@ function toIntroSection(section: StrapiManagedServicesChallengesSection, order: 
   const columns: SplitColumn[] = (section.columns ?? []).map((c) => ({
     id: String(c.id),
     name: c.name,
+    icon: toIconImage(c.icon ?? null),
     items: toBlockers(c.features),
   }));
   // Reactive-vs-proactive timelines. A card needs a title and at least one step to be drawn; `tone` falls back to the

@@ -43,6 +43,7 @@ export interface Blocker {
 export interface SplitColumn {
   id: string;
   name: string;
+  icon: SectionImage | null; // the heading icon (Strapi: columns → icon); the circle stays empty until it is uploaded
   items: Blocker[];
 }
 

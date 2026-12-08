@@ -1,14 +1,17 @@
+import Image from "next/image";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { tgDelay } from "@/components/ui/home-ui";
-import { CircleCheckIcon, RobotIcon, UsersThreeIcon } from "@/components/ui/icons";
+import { CircleCheckIcon } from "@/components/ui/icons";
 import type { IntroSection } from "../_data/types";
 
 // AI handles / engineers own (second challenge block). Eyebrow, the H2 (block `title`), the header lede (CMS headline
-// sentence), the two lists (block → columns), the "Together" label and its chips all come from the CMS, each omitted
-// when empty. The two heading glyphs (robot / people) are fixed UI framing for "AI" vs "Engineers", not content icons.
+// sentence), the two lists (block → columns: heading, heading icon, lines), the "Together" label and its chips all come
+// from the CMS, each omitted when empty. The heading icon is the column's CMS `icon`: the circle is always laid out at its
+// design size and stays empty until an icon is uploaded. The first column gets the soft orange circle with an orange glyph,
+// the second the solid orange circle with a dark glyph (design rule, by position).
 export function ManagedServicesAiSplit({ section }: { section: IntroSection }) {
   const together = section.chipsLabel.trim();
-  const columns = section.columns.slice(0, 2).map((c) => ({ id: c.id, name: c.name, items: c.items.map((i) => i.label) }));
+  const columns = section.columns.slice(0, 2).map((c) => ({ id: c.id, name: c.name, icon: c.icon, items: c.items.map((i) => i.label) }));
 
   return (
     <section className="tg-band px-(--container-padding) py-10 sm:py-12 lg:py-[120px]">
@@ -21,8 +24,17 @@ export function ManagedServicesAiSplit({ section }: { section: IntroSection }) {
             return (
               <div key={col.id} className={`tg-ms-side${own ? " tg-ms-side-own" : ""}`}>
                 <div className="flex items-center gap-[14px]">
-                  <span className={`tg-ms-ico ${own ? "bg-brand-70 text-badge-text" : "bg-overlay-orange-12"}`}>
-                    {own ? <UsersThreeIcon width={24} height={24} fill="currentColor" /> : <RobotIcon width={24} height={24} fill="url(#tg-grad-deep-fill)" />}
+                  <span className={`tg-ms-ico ${own ? "bg-brand-70" : "bg-overlay-orange-12"}`}>
+                    {col.icon && (
+                      <Image
+                        src={col.icon.url}
+                        alt=""
+                        width={24}
+                        height={24}
+                        className={own ? "tg-ms-ico-ink" : "tg-cms-icon tg-cms-icon-accent"}
+                        style={{ width: 24, height: 24 }}
+                      />
+                    )}
                   </span>
                   <h3 className="m-0 text-[26px] font-semibold leading-[32px] tracking-[-0.5px] text-primary sm:text-[32px] sm:leading-[38px]">{col.name}</h3>
                 </div>

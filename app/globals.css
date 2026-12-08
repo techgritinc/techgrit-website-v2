@@ -3074,6 +3074,8 @@
   .tg-ms-side-own:hover { background-color: var(--color-overlay-orange-08); }
   .tg-ms-row { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--color-border); font-weight: 400; font-size: 18px; line-height: 28px; color: var(--color-text-primary); }
   .tg-ms-ico { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; flex: none; border-radius: 50%; }
+  /* CMS heading icon on the solid orange circle: always the dark badge ink (#0F0F0F ~ black at 6% inverted), in both themes. */
+  .tg-ms-ico-ink { filter: brightness(0) saturate(100%) invert(6%); }
   .tg-ms-split[data-in] .tg-ms-row { animation: tgmsrise 450ms var(--ease-enter) calc(400ms + var(--i, 0) * 60ms) backwards; }
   .tg-ms-split[data-in] .tg-ms-row-own { animation-delay: calc(400ms + 4 * 60ms + var(--i, 0) * 60ms); }
   .tg-js .tg-ms-split:not([data-in]) .tg-ms-row { opacity: 0; }

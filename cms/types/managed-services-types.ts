@@ -58,8 +58,8 @@ export type StrapiManagedServicesChallengesSection = {
     name: string;
     features: StrapiFeature[];
   } | null;
-  /** "AI handles / Engineers own" lists (Strapi: challenge block → columns, `blockers.blockers`) — absent until added. */
-  columns?: { id: number; name: string; features: StrapiFeature[] }[] | null;
+  /** "AI handles / Engineers own" lists (Strapi: challenge block → columns, `blockers.blockers`; `icon` = the heading icon) — absent until added. */
+  columns?: { id: number; name: string; icon?: StrapiMedia | null; features: StrapiFeature[] }[] | null;
   /** Reactive-vs-proactive timelines (Strapi: challenge block → timelines, `page-reusable-sections.support-timeline`) — absent until added. */
   timelines?: StrapiSupportTimeline[] | null;
   __component: "page-reusable-sections.modernization-challenges";
