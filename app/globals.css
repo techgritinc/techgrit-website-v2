@@ -127,6 +127,7 @@
   --ease-enter: var(--ease-enter);
   --ease-standard: var(--ease-standard);
   --color-live-pill: var(--color-live-pill);
+  --color-live-pill-12: var(--color-live-pill-12);
   --color-border-16: var(--color-border-16);
   --background-image-cta-eyebrow: var(--gradient-text-70);
   --background-image-cookie-save: var(--gradient-cookie-save);
@@ -3018,11 +3019,45 @@
   @keyframes tgmssettle { from { opacity: 0; transform: scale(0.96); } }
   @keyframes tgmsrise { from { opacity: 0; transform: translateY(12px); } }
   @keyframes tgmsring { from { stroke-dashoffset: 1194; } to { stroke-dashoffset: 0; } }
+  @keyframes tgmsgrowx { from { transform: scaleX(0); } }
+  @keyframes tgmsgrowy { from { transform: scaleY(0); } }
 
   .tg-js .tg-ms-seq:not([data-in]) .tg-ms-s { opacity: 0; }
   .tg-ms-seq[data-in] .tg-ms-k-fade { animation: tgmsfade 500ms var(--ease-enter) var(--ms-d, 0ms) backwards; }
   .tg-ms-seq[data-in] .tg-ms-k-pop { animation: tgmspop 450ms var(--ease-enter) var(--ms-d, 0ms) backwards; }
   .tg-ms-seq[data-in] .tg-ms-k-settle { animation: tgmssettle 400ms var(--ease-enter) var(--ms-d, 0ms) backwards; }
+
+  /* ---------- Reactive vs proactive timelines (design ms.css S2; content from Strapi: challenge block -> timelines) ----------
+     --n = number of steps (default 5): the lane has n equal columns, the line runs from the first to the last node centre
+     and the dashed "impact" band (muted card only) covers 90% of that run. Below 1140px the lane turns vertical. */
+  .tg-ms-track { display: flex; flex-direction: column; gap: 16px; padding: 28px 32px; border-radius: 24px; border: 1px solid var(--color-border); background: var(--tg-bg-surface); }
+  .tg-ms-track-own { border-color: var(--color-hover-orange-border-40); background-image: linear-gradient(90deg, rgb(var(--tg-accent-tint-rgb) / 0.09), rgb(var(--tg-accent-tint-rgb) / 0.015)); }
+  .tg-ms-track-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .tg-ms-pill { display: inline-flex; padding: 4px 10px; border-radius: 999px; background: var(--color-glass-hover); font-weight: 400; font-size: 14px; line-height: 20px; color: var(--color-text-secondary); white-space: nowrap; }
+  .tg-ms-pill-ok { background: var(--color-live-pill-12); color: var(--color-text-primary); }
+  .tg-ms-lane { position: relative; display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); height: 72px; }
+  .tg-ms-line { position: absolute; left: calc(50% / var(--n, 5)); width: calc(100% - 100% / var(--n, 5)); top: 19px; height: 2px; background: var(--color-border-25); transform-origin: left; }
+  .tg-ms-track-own .tg-ms-line { background: var(--gradient-text-70); }
+  .tg-ms-band { position: absolute; left: calc(50% / var(--n, 5)); width: calc((100% - 100% / var(--n, 5)) * 0.9); top: 0; height: 40px; border-radius: 12px; border: 1px dashed var(--color-border-ghost); background: var(--color-glass-hover); transform-origin: left; }
+  .tg-ms-stepn { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .tg-ms-node { width: 14px; height: 14px; margin-top: 13px; border-radius: 50%; background: var(--color-text-muted); box-shadow: 0 0 0 4px var(--tg-bg-surface); position: relative; z-index: 1; }
+  .tg-ms-track-own .tg-ms-node { background: var(--color-orange); }
+  .tg-ms-stepn span.tg-ms-lbl { font-weight: 400; font-size: 14px; line-height: 20px; color: var(--color-text-secondary); text-align: center; padding: 0 4px; }
+  .tg-ms-track-own .tg-ms-lbl { color: var(--color-text-primary); }
+  .tg-js .tg-ms-seq:not([data-in]) .tg-ms-line, .tg-js .tg-ms-seq:not([data-in]) .tg-ms-band { transform: scaleX(0); }
+  .tg-ms-seq[data-in] .tg-ms-line { animation: tgmsgrowx var(--ms-ld, 600ms) var(--ease-standard) var(--ms-d, 0ms) backwards; }
+  .tg-ms-seq[data-in] .tg-ms-band { animation: tgmsgrowx 900ms var(--ease-standard) 800ms backwards; }
+  @media (max-width: 1139px) {
+    .tg-ms-track { padding: 22px 20px; }
+    .tg-ms-lane { display: flex; flex-direction: column; height: auto; padding-left: 44px; }
+    .tg-ms-line { left: 19px; top: 18px; width: 2px; height: calc(100% - 36px); transform-origin: top; }
+    .tg-ms-band { left: 0; top: 18px; width: 12px; height: calc(100% - 36px - 36px); border-right: 0; border-radius: 8px 0 0 8px; transform-origin: top; }
+    .tg-ms-stepn { flex-direction: row; align-items: center; height: 36px; gap: 14px; }
+    .tg-ms-node { position: absolute; left: -31px; top: 11px; margin: 0; }
+    .tg-ms-stepn span.tg-ms-lbl { text-align: left; padding: 0; }
+    .tg-js .tg-ms-seq:not([data-in]) .tg-ms-line, .tg-js .tg-ms-seq:not([data-in]) .tg-ms-band { transform: scaleY(0); }
+    .tg-ms-seq[data-in] .tg-ms-line, .tg-ms-seq[data-in] .tg-ms-band { animation-name: tgmsgrowy; }
+  }
 
   /* ---------- Hero promise rail ---------- */
   .tg-ms-promise { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 0; padding: 28px 0 0; list-style: none; border-top: 1px solid var(--color-border-14); width: 100%; }
@@ -3102,6 +3137,8 @@
   @media (prefers-reduced-motion: reduce) {
     .tg-js .tg-ms-seq:not([data-in]) .tg-ms-s { opacity: 1; }
     .tg-js .tg-ms-seq:not([data-in]) .tg-ms-ring-mask { stroke-dashoffset: 0; }
+    .tg-js .tg-ms-seq:not([data-in]) .tg-ms-line, .tg-js .tg-ms-seq:not([data-in]) .tg-ms-band { transform: none; }
+    .tg-ms-seq[data-in] .tg-ms-line, .tg-ms-seq[data-in] .tg-ms-band { animation: none; }
     .tg-ms-seq[data-in] .tg-ms-s, .tg-ms-seq[data-in] .tg-ms-ring-mask, .tg-ms-split[data-in] .tg-ms-row, .tg-ms-cards[data-in] .tg-ms-acc { animation: none; }
     .tg-js .tg-ms-split:not([data-in]) .tg-ms-row, .tg-js .tg-ms-cards:not([data-in]) .tg-ms-acc { opacity: 1; }
     .tg-ms-panel, .tg-ms-body, .tg-ms-dot, .tg-ms-stage { transition: none; }

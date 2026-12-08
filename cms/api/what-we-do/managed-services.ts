@@ -27,6 +27,7 @@ import type {
   ManagedServicesPageContent,
   ManagedServicesSection,
   SectionImage,
+  SupportTimeline,
   ValuePropositionTile,
   WhySection,
 } from "@/app/what-we-do/managed-services/_data/types";
@@ -90,6 +91,17 @@ function toIntroSection(section: StrapiManagedServicesChallengesSection, order: 
     name: c.name,
     items: toBlockers(c.features),
   }));
+  // Reactive-vs-proactive timelines. A card needs a title and at least one step to be drawn; `tone` falls back to the
+  // card's position (first = muted / traditional, second onwards = accent / TechGrit) when it is left empty in Strapi.
+  const timelines: SupportTimeline[] = (section.timelines ?? [])
+    .map((t, index): SupportTimeline => ({
+      id: String(t.id),
+      title: t.title?.trim() ?? "",
+      impactLabel: t.impactLabel?.trim() ?? "",
+      tone: t.tone ?? (index === 0 ? "muted" : "accent"),
+      steps: (t.steps ?? []).map((s) => ({ id: String(s.id), label: s.label?.trim() ?? "" })).filter((s) => s.label),
+    }))
+    .filter((t) => t.title && t.steps.length > 0);
   return {
     type: "intro",
     order,
@@ -100,7 +112,7 @@ function toIntroSection(section: StrapiManagedServicesChallengesSection, order: 
     chipsLabel: section.blockers?.name ?? "",
     chips: section.blockers ? toBlockers(section.blockers.features) : [],
     columns,
-    visual: toHeroVisual(section.visual),
+    timelines,
   };
 }
 
