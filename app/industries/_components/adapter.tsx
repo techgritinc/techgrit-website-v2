@@ -21,7 +21,7 @@ export function Adapter({ eyebrow, title, lede, feature, tiles, foot, alt }: { e
             <article key={`${t.title}-${i}`} className="tg-tile tg-tile-lift tg-rv flex min-h-[180px] flex-col gap-3 p-6" style={rv(i + 5, 80)}>
               {t.icon && (
                 <span className="tg-chipico">
-                  <Image className="tg-icon h-6 w-6" src={t.icon.url} alt={t.icon.alt} width={24} height={24} />
+                  <Image className="tg-cms-icon tg-cms-icon-accent h-6 w-6" src={t.icon.url} alt={t.icon.alt} width={24} height={24} />
                 </span>
               )}
               <h3 className={`${H3} text-[20px] leading-[26px]`}>{t.title}</h3>

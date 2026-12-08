@@ -22,7 +22,7 @@ export function ReqColumns({ items, cols = 3, ordered, start = 300, step = 70 }:
       {items.map((it, i) => (
         <li key={it.id} data-tg="rise" style={{ ["--tg-d" as string]: `${start + i * step}ms` }} className="tg-req flex flex-col gap-3 pt-6">
           {it.number && <span className="tg-mono-label text-muted">{it.number}</span>}
-          {it.icon && <Image src={it.icon.url} alt={it.icon.alt} width={32} height={32} className="tg-icon h-8 w-8" unoptimized />}
+          {it.icon && <Image src={it.icon.url} alt={it.icon.alt} width={32} height={32} className="tg-cms-icon tg-cms-icon-accent h-8 w-8" unoptimized />}
           <p className="m-0 text-[24px] leading-[30px] font-semibold text-primary">{it.title}</p>
           {it.description && <p className="m-0 text-sm leading-6 text-secondary">{it.description}</p>}
         </li>

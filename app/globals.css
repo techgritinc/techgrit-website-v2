@@ -1790,8 +1790,8 @@
   .tg-band { background: var(--tg-bg-section-alt); border-top: 1px solid var(--color-border-subtle); border-bottom: 1px solid var(--color-border-subtle); }
   .tg-req { border-top: 1px solid var(--color-border-14); }
 
-  /* Form controls */
-  .tg-input {
+  /* Form controls — Insights + Contact (design .ins-input). The homepage newsletter field (design .hl-input) is `.tg-input` further down. */
+  .tg-ins-input {
     width: 100%;
     min-width: 0;
     padding: 15px 18px;
@@ -1802,9 +1802,9 @@
     color: var(--color-text-primary);
     transition: border-color 150ms var(--ease-standard), box-shadow 150ms var(--ease-standard);
   }
-  .tg-input::placeholder { color: var(--color-text-placeholder); }
-  .tg-input:focus { outline: none; border-color: var(--color-orange); box-shadow: 0 0 0 3px var(--color-overlay-orange-18); }
-  .tg-input[aria-invalid="true"] { border-color: var(--color-error-warm); }
+  .tg-ins-input::placeholder { color: var(--color-text-placeholder); }
+  .tg-ins-input:focus { outline: none; border-color: var(--color-orange); box-shadow: 0 0 0 3px var(--color-overlay-orange-18); }
+  .tg-ins-input[aria-invalid="true"] { border-color: var(--color-error-warm); }
   .tg-chip {
     cursor: pointer;
     display: inline-flex;
@@ -2143,10 +2143,10 @@
   .tg-body-s { font-weight: 400; font-size: var(--text-sm); line-height: 24px; }
   .tg-caption { font-weight: 400; font-size: var(--text-xs); line-height: 20px; }
   .tg-eyebrow { font-weight: 600; font-size: var(--text-xs); line-height: 20px; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; }
-  /* `.tg-home-stat` is the homepage metric (case-study cards, testimonial stats). Do NOT use `.tg-stat` for it: that is the About
-     Stats band cell, whose `background`/`padding` (below, ~line 2102) wipe out `.tg-grad-text`'s gradient and leave the text invisible.
-     `.tg-stat` stays in this list only so the About band keeps the type it already renders with. */
-  .tg-home-stat, .tg-stat { font-family: var(--font-display); font-weight: 700; font-size: var(--text-stat-40); line-height: 44px; letter-spacing: -1px; }
+  /* `.tg-home-stat` is the homepage metric (case-study cards, testimonial stats). Do NOT use `.tg-stat` for it: that is the stats band cell
+     (StatsBand), whose `background`/`padding` wipe out `.tg-grad-text`'s gradient and leave the text invisible. `.tg-stat` is NOT in this
+     type rule: the cell also holds the label, which would inherit the 700 weight and -1px tracking (the value sets its own type via `.tg-metric`). */
+  .tg-home-stat { font-family: var(--font-display); font-weight: 700; font-size: var(--text-stat-40); line-height: 44px; letter-spacing: -1px; }
   .tg-home :is(h1, h2, h3, h4, h5, h6, p, blockquote, figure, ol, hr) { margin: 0; }
   /* The design's .hl-h4/.hl-h5 set no tracking, so on an h3/h4 they inherit its base heading tracking (-0.02em). */
   :is(h3, h4).tg-h4, :is(h3, h4).tg-h5 { letter-spacing: var(--ls-fluid-tight); }
@@ -2329,8 +2329,10 @@
   }
   /* Icon chip inside a tile (design: .dai-chipico): fades to the brand gradient on hover, tint kept underneath; icon is 22px. */
   .tg-tile .tg-chipico { align-items: center; transition: background 150ms var(--ease-standard); }
-  .tg-tile .tg-chipico .tg-icon { width: 22px; height: 22px; }
+  .tg-tile .tg-chipico :is(.tg-icon, .tg-cms-icon) { width: 22px; height: 22px; }
   .tg-tile-lift:hover .tg-chipico { background-image: var(--gradient-brand-70); }
+  /* Accent icon sits on the brand gradient while the tile is hovered: ink in both themes (design: icon goes dark on the gradient chip). */
+  .tg-tile-lift:hover .tg-chipico .tg-cms-icon-accent { filter: brightness(0) saturate(100%); opacity: 1; }
 
   /* Hairline rows (design: .ind-rows / .ind-row). */
   .tg-rows > li { border-bottom: 1px solid var(--color-border); }
@@ -2636,6 +2638,8 @@
   .tg-step[aria-selected="true"] .tg-step-kick { color: var(--color-badge-text); }
   /* Selected tab: icon chip turns into a faint white disc (design: accent card keeps the glyph readable). One-off decorative literal. */
   .tg-step[aria-selected="true"] .tg-chipico { background: rgb(255 255 255 / 0.1); }
+  /* CMS layer icon: accent at rest, ink on the selected gradient card in both themes. */
+  .tg-step[aria-selected="true"] .tg-cms-icon.tg-cms-icon-accent { filter: brightness(0) saturate(100%); opacity: 1; }
 
   /* Bento entrance (design: .dai-bento): feature tile settles in, tiles rise via .tg-rv. */
   [data-tg][data-in] .tg-bento-feat { animation: tgsettlein 600ms var(--ease-enter) backwards; }

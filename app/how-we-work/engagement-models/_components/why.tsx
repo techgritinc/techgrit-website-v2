@@ -45,7 +45,7 @@ export function EngagementModelsWhy({ section }: { section: WhySection }) {
               <div className="flex items-center justify-between">
                 {c.icon ? (
                   <span className="tg-chipico">
-                    <Image src={c.icon.url} alt={c.icon.alternativeText} width={22} height={22} className="tg-icon" unoptimized />
+                    <Image src={c.icon.url} alt={c.icon.alternativeText} width={22} height={22} className="tg-cms-icon tg-cms-icon-accent" unoptimized />
                   </span>
                 ) : (
                   <span />

@@ -28,7 +28,7 @@ export function OrbitAiPath({ section }: { section: IntegratedPathSection }) {
           {section.features.map((f, i) => (
             <div key={f.id} className="tg-hcell tg-rv" style={rv(300 + i * 80)}>
               <span className="flex items-center justify-between">
-                {f.icon ? <Image src={f.icon.url} alt={f.icon.alternativeText} width={32} height={32} className="tg-icon h-8 w-8" unoptimized /> : <span />}
+                {f.icon ? <Image src={f.icon.url} alt={f.icon.alternativeText} width={32} height={32} className="tg-cms-icon tg-cms-icon-accent h-8 w-8" unoptimized /> : <span />}
                 <span className="tg-mono-label text-muted">{num(i)}</span>
               </span>
               <h3 className="tg-htitle m-0 w-fit text-h3-fluid leading-[1.2] font-semibold tracking-[-0.5px] text-primary">{f.title}</h3>

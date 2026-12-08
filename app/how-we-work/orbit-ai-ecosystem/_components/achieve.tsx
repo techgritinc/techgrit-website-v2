@@ -19,7 +19,7 @@ export function OrbitAiAchieve({ section }: { section: ServiceDetailSection }) {
             <div className="flex items-center justify-between">
               {s.icon ? (
                 <span className="tg-chipico">
-                  <Image src={s.icon.url} alt={s.icon.alternativeText} width={22} height={22} className="tg-icon" unoptimized />
+                  <Image src={s.icon.url} alt={s.icon.alternativeText} width={22} height={22} className="tg-cms-icon tg-cms-icon-accent" unoptimized />
                 </span>
               ) : (
                 <span />

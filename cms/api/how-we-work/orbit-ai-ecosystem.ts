@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { fetchCms } from "../fetcher";
+import { toHeroVisual } from "../../shared/hero-visual";
 import { resolveMediaUrl } from "../../utils/media";
 import type { StrapiMedia } from "../../types/header-types";
 import type {
@@ -60,6 +61,7 @@ function toHeroSection(section: StrapiOrbitAiHeroSection, order: number): HeroSe
     secondaryCtaLabel: section.secondaryBtnLabel ?? undefined,
     secondaryCtaLink: section.secondaryBtnLink ?? undefined,
     image: toImage(section.backgroundImage),
+    visual: toHeroVisual(section.visual),
   };
 }
 

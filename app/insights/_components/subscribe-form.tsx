@@ -60,7 +60,7 @@ export function SubscribeForm({ category, cta, placeholder, success, namePlaceho
               <label htmlFor={`${category}-name`} className="sr-only">
                 Name
               </label>
-              <input id={`${category}-name`} name="name" type="text" autoComplete="name" className="tg-input" placeholder={namePlaceholder} aria-invalid={!!err.name} onChange={() => setErr({})} />
+              <input id={`${category}-name`} name="name" type="text" autoComplete="name" className="tg-ins-input" placeholder={namePlaceholder} aria-invalid={!!err.name} onChange={() => setErr({})} />
               {err.name && (
                 <p role="alert" className="tg-caption m-0 text-error-warm">
                   {err.name}
@@ -72,7 +72,7 @@ export function SubscribeForm({ category, cta, placeholder, success, namePlaceho
             <label htmlFor={`${category}-email`} className="sr-only">
               Email
             </label>
-            <input id={`${category}-email`} name="email" type="email" autoComplete="email" className="tg-input" placeholder={placeholder} aria-invalid={!!err.email} onChange={() => setErr({})} />
+            <input id={`${category}-email`} name="email" type="email" autoComplete="email" className="tg-ins-input" placeholder={placeholder} aria-invalid={!!err.email} onChange={() => setErr({})} />
             {err.email && (
               <p role="alert" className="tg-caption m-0 text-error-warm">
                 {err.email}

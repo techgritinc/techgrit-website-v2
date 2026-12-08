@@ -1,4 +1,5 @@
 import type { StrapiMedia } from "./header-types";
+import type { HeroVisualSources, StrapiHeroVisualField } from "../shared/hero-visual";
 
 export type StrapiOrbitAiHeroSection = {
   title: string;
@@ -10,6 +11,8 @@ export type StrapiOrbitAiHeroSection = {
   secondaryBtnLink: string | null;
   badgeLabel: string;
   backgroundImage: StrapiMedia[];
+  /** Hero Visual group: one file per device size and theme (mobile/tablet/desktop x light/dark). */
+  visual?: StrapiHeroVisualField;
   __component: "page-reusable-sections.hero";
 };
 
@@ -136,6 +139,8 @@ export interface HeroSection {
   secondaryCtaLabel?: string;
   secondaryCtaLink?: string;
   image: SectionImage | null;
+  /** CMS Hero Visual (six files). Null when none are uploaded; the hero then shows `image`. */
+  visual: HeroVisualSources | null;
 }
 
 export interface ChallengeChip {
