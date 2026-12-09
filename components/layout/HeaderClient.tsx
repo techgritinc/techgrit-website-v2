@@ -276,20 +276,17 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
                 </div>
               );
             })}
-            {plainLinks.map((link, index) => {
-              const isFinalRow = index === plainLinks.length - 1;
-              return (
-                <Link
-                  key={link.label}
-                  href={link.href ?? "#"}
-                  aria-current={isCurrentPath(link.href, pathname) ? "page" : undefined}
-                  onClick={closeMenus}
-                  className={`block border-t border-border px-(--container-padding) text-[16px] leading-[normal] font-semibold ${isFinalRow ? "py-4 text-menu-highlight" : "py-3.5 text-primary"}`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
+            {plainLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href ?? "#"}
+                aria-current={isCurrentPath(link.href, pathname) ? "page" : undefined}
+                onClick={closeMenus}
+                className="block border-t border-border px-(--container-padding) py-3.5 text-[16px] leading-[normal] font-semibold text-primary"
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
           <div className="shrink-0 border-t border-border bg-raised px-(--container-padding) pt-4 pb-[max(16px,env(safe-area-inset-bottom))]">
             <Link
