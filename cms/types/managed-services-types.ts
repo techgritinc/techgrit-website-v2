@@ -58,11 +58,20 @@ export type StrapiManagedServicesChallengesSection = {
     name: string;
     features: StrapiFeature[];
   } | null;
-  /** "AI handles / Engineers own" lists (Strapi: challenge block → columns, `blockers.blockers`) — absent until added. */
-  columns?: { id: number; name: string; features: StrapiFeature[] }[] | null;
-  /** Reactive-vs-proactive timelines asset (Strapi: challenge block → visual) — absent until added. */
-  visual?: StrapiHeroVisualField;
+  /** "AI handles / Engineers own" lists (Strapi: challenge block → columns, `blockers.blockers`; `icon` = the heading icon) — absent until added. */
+  columns?: { id: number; name: string; icon?: StrapiMedia | null; features: StrapiFeature[] }[] | null;
+  /** Reactive-vs-proactive timelines (Strapi: challenge block → timelines, `page-reusable-sections.support-timeline`) — absent until added. */
+  timelines?: StrapiSupportTimeline[] | null;
   __component: "page-reusable-sections.modernization-challenges";
+};
+
+/** One timeline card: title, impact pill and its steps. `tone` is optional (the first card is "muted", the second "accent"). */
+export type StrapiSupportTimeline = {
+  id: number;
+  title: string | null;
+  impactLabel: string | null;
+  tone: "muted" | "accent" | null;
+  steps: { id: number; label: string | null }[] | null;
 };
 
 export type StrapiStructureInfo = {

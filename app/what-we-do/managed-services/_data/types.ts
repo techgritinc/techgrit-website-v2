@@ -43,7 +43,17 @@ export interface Blocker {
 export interface SplitColumn {
   id: string;
   name: string;
+  icon: SectionImage | null; // the heading icon (Strapi: columns → icon); the circle stays empty until it is uploaded
   items: Blocker[];
+}
+
+/** One timeline card of the "Reactive vs proactive" comparison (Strapi: challenge block → timelines). */
+export interface SupportTimeline {
+  id: string;
+  title: string;
+  impactLabel: string; // the pill ("User impact: until fixed"); "" when empty
+  tone: "muted" | "accent"; // muted = the traditional card, accent = the TechGrit card
+  steps: { id: string; label: string }[];
 }
 
 export interface IntroSection {
@@ -56,7 +66,7 @@ export interface IntroSection {
   chipsLabel: string; // CMS `blockers.name` — only trusted once `heading` is filled (see the components)
   chips: Blocker[];
   columns: SplitColumn[]; // Strapi: challenge block → columns; empty until added
-  visual: HeroVisualSources | null; // reactive-vs-proactive timelines (Strapi: challenge block → visual)
+  timelines: SupportTimeline[]; // reactive-vs-proactive timelines (Strapi: challenge block → timelines); empty until added
 }
 
 export interface CapabilityBullet {

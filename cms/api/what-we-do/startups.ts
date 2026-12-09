@@ -1,5 +1,6 @@
 import { fetchCms } from "../fetcher";
 import { resolveMediaUrl } from "../../utils/media";
+import { toHeroVisual } from "../../shared/hero-visual";
 import type {
   StrapiStartupsCtaBannerSection,
   StrapiStartupsFaqSection,
@@ -100,6 +101,7 @@ function toHeroSection(section: StrapiStartupsHeroSection, order: number): HeroS
     secondaryCtaLabel: section.secondaryBtnLabel?.trim() || undefined,
     secondaryCtaLink: section.secondaryBtnLink?.trim() || undefined,
     steps: toHeroSteps(section.chips),
+    visual: toHeroVisual(section.visual),
     visualCaption: section.visualCaption?.trim() || undefined,
     capabilityAnchors: [], // filled once every section is mapped (see getStartupsData)
   };

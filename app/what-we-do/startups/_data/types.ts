@@ -1,3 +1,5 @@
+import type { HeroVisualSources } from "@/cms/shared/hero-visual";
+
 export interface PageSeo {
   metaTitle: string;
   metaDescription: string;
@@ -33,6 +35,7 @@ export interface HeroSection {
   secondaryCtaLabel?: string;
   secondaryCtaLink?: string;
   steps: HeroStep[];
+  visual: HeroVisualSources | null; // Strapi: Hero → visual (animation); null until uploaded → the staircase shows instead
   visualCaption?: string; // Strapi: Hero → visualCaption; empty → the caption chip is omitted
   /** Anchors (`cap-<verb>`) of the capability rows that exist, so a staircase step never links to a missing row. */
   capabilityAnchors: string[];

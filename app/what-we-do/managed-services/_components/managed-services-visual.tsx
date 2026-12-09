@@ -4,9 +4,9 @@ import { useSyncExternalStore } from "react";
 import HeroVisual from "@/components/ui/HeroVisual";
 import type { HeroVisualSources } from "@/cms/shared/hero-visual";
 
-// CMS-asset slots on this page pick their file by the design's own breakpoints (not HeroVisual's card-width bands):
-//   hero health visual : phone < 768px · desktop file from 768px (fixed 568×520 box)
-//   reactive timelines : mobile < 768px · tablet 768–1139px · desktop >= 1140px (width follows the section)
+// The hero health visual picks its file by the design's own breakpoint (not HeroVisual's card-width bands):
+//   phone < 768px · desktop file from 768px (fixed 568×520 box)
+// (The reactive-vs-proactive timelines are CMS text now, drawn by managed-services-reactive.tsx.)
 type Band = "mobile" | "tablet" | "desktop";
 
 const subscribe = (cb: () => void) => {
@@ -34,11 +34,4 @@ export function ManagedServicesHeroVisual({ sources }: { sources: HeroVisualSour
       )}
     </div>
   );
-}
-
-/** Reactive-vs-proactive timelines asset: fluid width, height follows the file. */
-export function ManagedServicesTimelinesVisual({ sources }: { sources: HeroVisualSources }) {
-  const band = useBand();
-  const reserve = band === "desktop" ? "1185 / 367" : band === "tablet" ? "735 / 559" : "318 / 631";
-  return <HeroVisual sources={sources} band={band} fluid reserveAspect={reserve} />;
 }

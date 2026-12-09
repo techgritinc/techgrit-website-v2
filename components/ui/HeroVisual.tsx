@@ -45,6 +45,7 @@ export default function HeroVisual({
   fluid = false,
   reserveAspect = "16 / 9",
   splitAt,
+  natural,
 }: {
   sources: HeroVisualSources;
   band?: Band;
@@ -56,6 +57,10 @@ export default function HeroVisual({
   // `splitAt`: one pixel edge that picks the desktop file (>= edge) or the mobile file (< edge), ignoring the home bands —
   // for visuals that ship a cropped mobile composition (Data & AI Engineering: 768).
   splitAt?: number;
+  // `natural`: draw the file at its own pixel size, pinned to the box's top-left and shifted by (x, y) px, instead of
+  // scaling it to fit the box. For visuals the designer exported at 1:1 with the design's own drawing (Data & AI
+  // Engineering): fitting them into the design's box would shrink the artwork and leave blank bands above/below.
+  natural?: { x: number; y: number };
 }) {
   // Server render (and the first client pass) have no band/theme, so the video mounts after hydration;
   // the box reserves the video's aspect ratio per band so nothing shifts.
@@ -115,7 +120,8 @@ export default function HeroVisual({
             const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
             if (w && h) setRatio(`${w} / ${h}`);
           }}
-          className="absolute inset-0 size-full object-contain"
+          className={natural ? "absolute max-w-none" : "absolute inset-0 size-full object-contain"}
+          style={natural ? { left: natural.x, top: natural.y } : undefined}
         />
       )}
       {mounted && !IMAGE_SRC.test(src) && (
@@ -132,7 +138,8 @@ export default function HeroVisual({
             if (v.videoWidth && v.videoHeight) setRatio(`${v.videoWidth} / ${v.videoHeight}`);
             if (reduced) v.currentTime = Math.max(v.duration - 0.05, 0);
           }}
-          className="absolute inset-0 size-full"
+          className={natural ? "absolute max-w-none" : "absolute inset-0 size-full"}
+          style={natural ? { left: natural.x, top: natural.y } : undefined}
         />
       )}
     </div>

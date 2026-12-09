@@ -13,7 +13,7 @@ export function DataAiEngineeringPrinciple({ section }: { section: IntroSection 
     .filter(Boolean);
   const statement = (paras[0] ?? section.title).trim();
   const lede = paras.length > 1 ? paras[paras.length - 1] : "";
-  const highlight = (section.highlight ?? "").trim().replace(/[.s]+$/, "").toLowerCase();
+  const highlight = (section.highlight ?? "").trim().replace(/[.\s]+$/, "").toLowerCase();
   const i = highlight ? statement.toLowerCase().indexOf(highlight) : -1;
   const reqs = section.requirements ?? [];
 

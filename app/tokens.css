@@ -211,6 +211,7 @@
   --color-nav-hover-06:   rgb(var(--tg-contrast-rgb) / 0.06);  /* v2 nav-link hover fill (design: ink 6%) */
   --color-border-25:      rgb(var(--tg-contrast-rgb) / 0.25);  /* v2 footer copyright divider (design: ink 25%) */
   --color-live-pill:      #1E7B34;                             /* v2 announcement-strip pill — same green in both themes */
+  --color-live-pill-12:   rgb(30 123 52 / 0.12);               /* v2 Managed Services "User impact: none" pill fill — the live-pill green at 12%, same in both themes (design: success 12%) */
   --color-border-orange-80: rgb(var(--tg-accent-solid-rgb) / 0.80); /* v2 How We Work journey node border (design: accent solid 80%) */
   --color-border-orange-40: rgb(var(--tg-accent-solid-rgb) / 0.40); /* v2 hero badge + feature-card border (design: accent solid 40%; --color-border-orange is 38%) */
   --color-border-orange-50: rgb(var(--tg-accent-solid-rgb) / 0.50); /* v2 stepper completed-step segment (design: accent solid 50%) */

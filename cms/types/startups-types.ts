@@ -1,3 +1,5 @@
+import type { StrapiHeroVisualField } from "../shared/hero-visual";
+
 export type StrapiImageFormat = {
   url: string;
   width: number;
@@ -32,6 +34,8 @@ export type StrapiStartupsHeroSection = {
   chips?: StrapiHeroChip[] | null;
   /** Caption chip under the staircase — planned field (spec A2); absent until the schema change ships. */
   visualCaption?: string | null;
+  /** Hero animation (Strapi: Hero → visual, `page-reusable-sections.hero-visuals`): one file per device size × theme. When any file is uploaded it replaces the staircase. */
+  visual?: StrapiHeroVisualField;
   __component: "page-reusable-sections.hero";
 };
 
