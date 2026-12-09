@@ -15,8 +15,9 @@ const NAV_LINK =
   "inline-flex items-center gap-1 whitespace-nowrap rounded-10 px-2 min-[1240px]:px-3 py-2 text-sm font-medium text-primary leading-6 transition-colors duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] hover:bg-nav-hover-06 aria-expanded:bg-nav-hover-06";
 
 // Mega panel geometry from the design: up to 3 columns of 232px, 40px column gap, 32px side padding.
+// Four items form a 2 x 2 grid (not 3 + 1, which leaves the second row mostly empty).
 function getMegaLayout(itemCount: number): { gridTemplateColumns: string; width: string } {
-  const cols = Math.max(1, Math.min(3, itemCount));
+  const cols = itemCount === 4 ? 2 : Math.max(1, Math.min(3, itemCount));
   return {
     gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
     width: `min(${64 + cols * 232 + (cols - 1) * 40}px, calc(100vw - 40px))`,
