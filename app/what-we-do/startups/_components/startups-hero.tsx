@@ -5,6 +5,7 @@ import { HomeButton, tgDelay } from "@/components/ui/home-ui";
 import { CircleCheckIcon, SparkleIcon } from "@/components/ui/icons";
 import { withSource } from "@/lib/routes";
 import type { HeroSection } from "../_data/types";
+import { StartupsHeroVisual } from "./startups-hero-visual";
 
 function splitTitle(title: string, highlight: string) {
   const t = title.trim();
@@ -70,9 +71,27 @@ export function StartupsHero({ data }: { data: HeroSection }) {
           </div>
         </div>
 
-        {(steps.length > 0 || caption) && (
+        {(data.visual || steps.length > 0 || caption) && (
           <div data-tg="fade" data-load="" className="tg-st-stairs-wrap">
-            {steps.length > 0 && (
+            {/* The CMS animation (Hero → visual) replaces the coded staircase when any file is uploaded. It is decorative,
+                so the steps stay available to screen readers as a plain list of the same links. */}
+            {data.visual && (
+              <>
+                <div aria-hidden="true">
+                  <StartupsHeroVisual sources={data.visual} />
+                </div>
+                {steps.length > 0 && (
+                  <ol className="sr-only">
+                    {steps.map((s) => (
+                      <li key={s.key}>
+                        <Link href={s.href}>{[s.name, s.sub].filter(Boolean).join(": ")}</Link>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </>
+            )}
+            {!data.visual && steps.length > 0 && (
               <div className="tg-st-scroll">
                 <ol className="tg-st-stairs">
                   {steps.map((s, i) => {
@@ -100,7 +119,8 @@ export function StartupsHero({ data }: { data: HeroSection }) {
                 </ol>
               </div>
             )}
-            {caption && (
+            {/* The animation already contains the caption chip, so the CMS caption belongs to the coded staircase only. */}
+            {caption && !data.visual && (
               <span className="tg-st-chip">
                 <CircleCheckIcon width={18} height={18} fill="url(#tg-grad-deep-fill)" />
                 {caption}
