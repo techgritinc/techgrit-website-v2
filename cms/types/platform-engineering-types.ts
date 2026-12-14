@@ -1,3 +1,5 @@
+import type { StrapiHeroVisualField } from "../shared/hero-visual";
+
 export type StrapiImageFormat = {
   url: string;
   width: number;
@@ -28,6 +30,10 @@ export type StrapiPlatformEngineeringHeroSection = {
   badgeLabel: string;
   highlightTitle: string;
   backgroundImage: StrapiMedia[];
+  // Planned (v2 revamp): chip row (schema change; item text is `label` on the HeroChip component, `title` on a
+  // features entry — both accepted until the component is settled) and the portal-card asset (Hero Visual group).
+  chips?: { id: number; label?: string | null; title?: string | null }[] | null;
+  visual?: StrapiHeroVisualField;
   __component: "page-reusable-sections.hero";
 };
 
@@ -64,6 +70,7 @@ export type StrapiCapabilityCard = {
   title: string;
   subtitle: string;
   structureInfo: StrapiStructureInfo | null;
+  image?: StrapiMedia[] | null;
   features: StrapiFeature[];
 };
 
@@ -84,6 +91,7 @@ export type StrapiApproachStep = {
   subtitle: string | null;
   stepLabel: string | null;
   icon: StrapiMedia | null;
+  link?: string | null;
 };
 
 // Repeats five times in this page's dynamic zone (lifecycle, strategies/frameworks, why,
@@ -95,6 +103,9 @@ export type StrapiServiceDetailSection = {
   subtitle: string | null;
   serviceLabel: string | null;
   variant: string;
+  extraTitle?: string | null;
+  ctaLabel?: string | null;
+  ctaLink?: string | null;
   approachSteps: StrapiApproachStep[];
   __component: "page-reusable-sections.service-detail";
 };
@@ -109,6 +120,8 @@ export type StrapiFaqQuestion = {
 export type StrapiPlatformEngineeringFaqSection = {
   title: string;
   subtitle: string | null;
+  ctaLabel?: string | null;
+  ctaLink?: string | null;
   questions: StrapiFaqQuestion[];
   __component: "page-reusable-sections.pd-faq";
 };

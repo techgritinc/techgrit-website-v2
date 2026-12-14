@@ -101,6 +101,8 @@ export type StrapiServiceDetailSection = {
   image?: StrapiMedia[] | null;
   visual?: StrapiHeroVisualField; // light/dark × mobile/tablet/desktop animated visual (Why AI-assisted scan GIF)
   approachSteps: StrapiApproachStep[];
+  /** "Why AI-assisted" scan-visual legend (Mapped / Dependency hotspot / Modernization priority), one `label` per entry, in that order. */
+  comparisonRows?: { id: number; kicker: string | null; label: string | null }[] | null;
   __component: "page-reusable-sections.service-detail";
 };
 

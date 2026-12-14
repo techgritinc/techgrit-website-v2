@@ -1,26 +1,55 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore, type CSSProperties } from "react";
 import Image from "next/image";
-import type { DeliveryEngineData } from "@/cms/api/home/delivery-engine";
+import type { DeliveryEngineData, OrbitVisual } from "@/cms/api/home/delivery-engine";
 import { HomeEyebrow, tgDelay } from "@/components/ui/home-ui";
 
 // S3 · Meet OrbitAI (design: app/_home-light/OrbitAI.tsx). Left: copy + the OrbitAI animation, which ships as
-// CMS assets (DeliveryEngine -> Orbit Video Light / Dark: GIF/image or video) in the design's 448px square slot.
-// Right: the CMS framework rows; hovering a row tints it.
+// CMS assets (DeliveryEngine -> Visual: one GIF/image or video per device size and theme) in the design's
+// 448px square slot. Right: the CMS framework rows; hovering a row tints it.
+
+// The file is chosen by the site's own breakpoints: < 560px mobile · 560-1139px tablet · >= 1140px desktop.
+type Band = keyof OrbitVisual;
+const BANDS: [string, Band][] = [
+  ["(min-width: 1140px)", "desktop"],
+  ["(min-width: 560px)", "tablet"],
+];
+
+function subscribeBand(onChange: () => void) {
+  const queries = BANDS.map(([q]) => window.matchMedia(q));
+  queries.forEach((q) => q.addEventListener("change", onChange));
+  return () => queries.forEach((q) => q.removeEventListener("change", onChange));
+}
+const getBand = (): Band => BANDS.find(([q]) => window.matchMedia(q).matches)?.[1] ?? "mobile";
+
+const DESIGN_RING = 416 / 448;
+const RING: Record<Band, { d: number; cx: number; cy: number }> = {
+  mobile: { d: 603 / 950, cx: 390.5 / 950, cy: 473.5 / 950 },
+  tablet: { d: 831 / 1274, cx: 635.5 / 1274, cy: 635.5 / 1274 },
+  desktop: { d: 831 / 1274, cx: 635.5 / 1274, cy: 635.5 / 1274 },
+};
+function ringFit(band: Band): CSSProperties {
+  const { d, cx, cy } = RING[band];
+  const size = (DESIGN_RING / d) * 100; // % of the slot
+  return { width: `${size}%`, height: `${size}%`, left: `${50 - cx * size}%`, top: `${50 - cy * size}%` };
+}
 
 /** One theme's animation, shown only while that theme is active. */
-function OrbitMedia({ src, isVideo, themeClass }: { src: string; isVideo: boolean; themeClass: string }) {
+function OrbitMedia({ src, isVideo, themeClass, fit }: { src: string; isVideo: boolean; themeClass: string; fit: CSSProperties }) {
   return isVideo ? (
-    <video src={src} autoPlay muted loop playsInline className={`${themeClass} absolute inset-0 size-full object-contain`} />
+    <video src={src} autoPlay muted loop playsInline style={fit} className={`${themeClass} pointer-events-none absolute max-w-none object-contain`} />
   ) : (
-    <Image src={src} alt="" fill sizes="448px" className={`${themeClass} object-contain`} />
+    <Image src={src} alt="" width={448} height={448} unoptimized style={fit} className={`${themeClass} pointer-events-none absolute max-w-none object-contain`} />
   );
 }
 
 export default function PlatformSection({ data }: { data: DeliveryEngineData }) {
   const [active, setActive] = useState(0);
-  const { visual } = data;
+  // Server render and the first client pass use the desktop file; the real band applies after hydration.
+  const band = useSyncExternalStore(subscribeBand, getBand, () => "desktop" as Band);
+  const source = data.visual?.[band];
+  const fit = ringFit(band);
 
   const rows = data.capabilities.map((c, i) => ({
     n: String(i + 1).padStart(2, "0"),
@@ -42,12 +71,12 @@ export default function PlatformSection({ data }: { data: DeliveryEngineData }) 
         </p>
 
         {/* Same slot as the design's orbit drawing: 448px square, scaled down to the column width on narrow screens.
-            Rendered only when the CMS supplies the animation files. */}
-        {visual && (
+            The media is fitted to it by its outer ring (see RING above). Rendered only when the CMS supplies files. */}
+        {source && (
           <div data-tg="settle" className="mt-2 flex w-full justify-center lg:justify-start" aria-hidden="true">
             <div className="relative aspect-square w-full max-w-[448px]">
-              <OrbitMedia src={visual.light.url} isVideo={visual.light.isVideo} themeClass="tg-theme-light-only" />
-              <OrbitMedia src={visual.dark.url} isVideo={visual.dark.isVideo} themeClass="tg-theme-dark-only" />
+              <OrbitMedia key={`light-${source.light.url}`} src={source.light.url} isVideo={source.light.isVideo} themeClass="tg-theme-light-only" fit={fit} />
+              <OrbitMedia key={`dark-${source.dark.url}`} src={source.dark.url} isVideo={source.dark.isVideo} themeClass="tg-theme-dark-only" fit={fit} />
             </div>
           </div>
         )}

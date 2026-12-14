@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { fetchCms } from "../fetcher";
-import { mapCtaBanner, mapHeroFields } from "../../shared/reusable-sections";
+import { mapCtaBanner, mapHeroExtras, mapHeroFields } from "../../shared/reusable-sections";
 import type { StrapiCtaBannerSection, StrapiHeroSection } from "../../shared/reusable-sections";
 import {
   mapConnectedSystems,
@@ -27,7 +27,7 @@ import type {
 const HEALTHCARE_ENDPOINT =
   "/api/pages/by-slug/healthcare" +
   "?populate[seo][populate]=*" +
-  "&populate[sections][on][page-reusable-sections.hero][populate]=backgroundImage" +
+  "&populate[sections][on][page-reusable-sections.hero][populate]=*" +
   "&populate[sections][on][page-reusable-sections.service-detail][populate]=approachSteps.icon" +
   "&populate[sections][on][page-reusable-sections.modernization-challenges][populate][blockers][populate]=features" +
   "&populate[sections][on][industries-construction.proven-impact][populate]=caseStudyCards" +
@@ -62,6 +62,9 @@ function mapHero(cms: StrapiHeroSection, order: number): HeroSection {
     subtitle: fields.subtitle,
     primaryCtaLabel: fields.primaryCtaLabel,
     primaryCtaLink: fields.primaryCtaLink,
+    secondaryCtaLabel: fields.secondaryCtaLabel,
+    secondaryCtaLink: fields.secondaryCtaLink,
+    ...mapHeroExtras(cms),
     image: fields.image,
   };
 }

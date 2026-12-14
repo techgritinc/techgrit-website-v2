@@ -1,3 +1,5 @@
+import type { HeroVisualSources } from "@/cms/shared/hero-visual";
+
 export interface PageSeo {
   metaTitle: string;
   metaDescription: string;
@@ -10,10 +12,21 @@ export interface SectionImage {
   height: number;
 }
 
+/** One growth-staircase step (Strapi: Hero → chips). Empty `chips` → the staircase is omitted. */
+export interface HeroStep {
+  id: string;
+  name: string;
+  sub: string;
+  stage: string;
+  /** CMS `ctaLink`, "" when empty (the component then links to the capabilities section). */
+  href: string;
+  icon: SectionImage | null;
+}
+
 export interface HeroSection {
   type: "hero";
   order: number;
-  eyebrow: string;
+  eyebrow: string; // Hero → badgeLabel (the pill); empty → the pill is omitted
   title: string;
   titleHighlight: string;
   subtitle: string;
@@ -21,7 +34,11 @@ export interface HeroSection {
   primaryCtaLink: string;
   secondaryCtaLabel?: string;
   secondaryCtaLink?: string;
-  image: SectionImage | null;
+  steps: HeroStep[];
+  visual: HeroVisualSources | null; // Strapi: Hero → visual (animation); null until uploaded → the staircase shows instead
+  visualCaption?: string; // Strapi: Hero → visualCaption; empty → the caption chip is omitted
+  /** Anchors (`cap-<verb>`) of the capability rows that exist, so a staircase step never links to a missing row. */
+  capabilityAnchors: string[];
 }
 
 export interface Challenge {
@@ -32,11 +49,14 @@ export interface Challenge {
 export interface IntroSection {
   type: "intro";
   order: number;
+  /** Block `eyebrow`, else block `title` (design mapper rule). */
   eyebrow: string;
-  title: string;
-  description: string;
+  title: string; // intro `extraTitle` — the checklist H2; empty → omitted
+  description: string; // block `subtitle` — the lede; only used once `title` (extraTitle) is filled
   chipsLabel: string;
   chips: Challenge[];
+  ctaLabel?: string; // Strapi: challenge block → ctaLabel; empty → the button is omitted
+  ctaLink?: string; // Strapi: challenge block → ctaLink
 }
 
 export interface GrowthStageBullet {
@@ -51,7 +71,7 @@ export interface GrowthStage {
   title: string;
   lede: string;
   bullets: GrowthStageBullet[];
-  highlighted?: boolean;
+  icon: SectionImage | null;
 }
 
 export interface GrowthJourneySection {
@@ -59,6 +79,7 @@ export interface GrowthJourneySection {
   order: number;
   eyebrow: string;
   title: string;
+  lede: string; // block `subtitle` — the section lede
   stages: GrowthStage[];
 }
 
@@ -73,7 +94,6 @@ export interface Capability {
   stepLabel: string;
   title: string;
   lede: string;
-  note?: string;
   bullets: CapabilityBullet[];
 }
 
@@ -130,6 +150,8 @@ export interface FaqSection {
   order: number;
   eyebrow: string;
   title: string;
+  ctaLabel?: string; // PD-FAQ → ctaLabel
+  ctaLink?: string; // PD-FAQ → ctaLink
   items: FaqItem[];
 }
 

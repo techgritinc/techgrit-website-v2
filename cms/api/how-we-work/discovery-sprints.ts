@@ -64,6 +64,8 @@ function toHeroSection(section: StrapiDiscoverySprintsHeroSection, order: number
     primaryCtaLink: section.primaryBtnLink,
     secondaryCtaLabel: section.secondaryBtnLabel ?? undefined,
     secondaryCtaLink: section.secondaryBtnLink ?? undefined,
+    panelTitle: section.panelTitle?.trim() || undefined,
+    panelFootnote: section.panelFootnote?.trim() || undefined,
     image: toImage(section.backgroundImage),
   };
 }
@@ -73,9 +75,12 @@ function classifyChallenges(
   section: StrapiDiscoverySprintsChallengesSection
 ): "intro" | "phaseZero" | "deliverables" | "idealFor" {
   const features = section.blockers?.features ?? [];
-  if (features.length === 1) return "phaseZero";
   if (section.eyebrow === null && section.subtitle === null) return "idealFor";
   if (section.eyebrow?.toLowerCase().includes("artifact")) return "deliverables";
+  // Phase Zero: one card, optionally followed by up to four tiles. Identified by its single card, or (once tiles are added) by a missing
+  // intro label (`blockers.name`) together with an eyebrow that repeats the title. The "why start" block always has a label and six questions.
+  const sameAsTitle = (section.eyebrow ?? "").trim().toLowerCase() === section.title.trim().toLowerCase();
+  if (features.length === 1 || (features.length > 1 && features.length <= 5 && !section.blockers?.name?.trim() && sameAsTitle)) return "phaseZero";
   return "intro";
 }
 
@@ -105,6 +110,7 @@ function toPhaseZeroSection(section: StrapiDiscoverySprintsChallengesSection, or
     subtitle: section.subtitle ?? "",
     cardTitle: card.title,
     cardDescription: card.subtitle ?? "",
+    tiles: section.blockers!.features.slice(1).map((f) => ({ id: String(f.id), title: f.title, description: f.description?.trim() || f.subtitle?.trim() || "" })),
   };
 }
 
@@ -122,6 +128,7 @@ function toDeliverablesSection(section: StrapiDiscoverySprintsChallengesSection,
       title: f.title,
       description: f.subtitle ?? "",
     })),
+    closing: section.extraTitle?.trim() ? { title: section.extraTitle.trim(), description: section.extraDescription?.trim() || undefined } : undefined,
   };
 }
 
@@ -158,6 +165,7 @@ function toCapabilitiesSection(section: StrapiDiscoverySprintsCapabilitiesSectio
     title: card.title ?? "",
     subtitle: card.subtitle ?? "",
     features: card.features.map((f) => ({ id: String(f.id), text: f.title })),
+    icon: toImage(card.image ?? undefined),
   }));
 
   return {
@@ -206,6 +214,8 @@ function toFaqSection(section: StrapiDiscoverySprintsFaqSection, order: number):
     order,
     eyebrow: section.title,
     title: section.subtitle ?? "",
+    linkLabel: section.linkLabel?.trim() || undefined,
+    linkHref: section.linkUrl?.trim() || undefined,
     items: section.questions.map((q) => ({ id: String(q.id), question: q.question, answer: q.answer })),
   };
 }

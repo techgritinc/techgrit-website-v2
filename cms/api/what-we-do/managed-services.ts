@@ -1,5 +1,6 @@
 import { fetchCms } from "../fetcher";
 import { resolveMediaUrl } from "../../utils/media";
+import { toHeroVisual } from "../../shared/hero-visual";
 import type {
   StrapiManagedServicesChallengesSection,
   StrapiManagedServicesCtaBannerSection,
@@ -16,6 +17,8 @@ import type {
   Blocker,
   Capability,
   CapabilitiesSection,
+  HeroChip,
+  SplitColumn,
   FaqSection,
   FinalCtaSection,
   HeroSection,
@@ -24,6 +27,7 @@ import type {
   ManagedServicesPageContent,
   ManagedServicesSection,
   SectionImage,
+  SupportTimeline,
   ValuePropositionTile,
   WhySection,
 } from "@/app/what-we-do/managed-services/_data/types";
@@ -55,6 +59,12 @@ function toBlockers(features: StrapiFeature[]): Blocker[] {
   return features.map((f) => ({ id: String(f.id), label: f.title }));
 }
 
+function toChips(features: StrapiFeature[] | null | undefined): HeroChip[] {
+  return (features ?? [])
+    .filter((f) => f.title?.trim())
+    .map((f) => ({ id: String(f.id), label: f.title.trim(), icon: toIconImage(f.icon ?? null) }));
+}
+
 function toHeroSection(section: StrapiManagedServicesHeroSection, order: number): HeroSection {
   return {
     type: "hero",
@@ -67,24 +77,43 @@ function toHeroSection(section: StrapiManagedServicesHeroSection, order: number)
     primaryCtaLink: section.primaryBtnLink,
     secondaryCtaLabel: section.secondaryBtnLabel ?? undefined,
     secondaryCtaLink: section.secondaryBtnLink ?? undefined,
-    image: toImage(section.backgroundImage),
+    chips: toChips(section.chips),
+    visual: toHeroVisual(section.visual),
   };
 }
 
-// The "Move Beyond Traditional Support" challenges card an earlier CMS response had
-// folded into the first `pd-modernization-capabilities` card now ships as its own proper
-// top-level section — same title→eyebrow / extraTitle→heading role-swap every sibling
-// "What We Do" page's own `modernization-challenges` mapper already uses (the CMS's
-// `title` field reads as a short label while `extraTitle` carries the actual headline).
+// Both `modernization-challenges` blocks (reactive-vs-proactive, then AI-handles/engineers-own) map to the same
+// shape. `title` (the design's section H2) and `extraTitle` (the headline sentence that doubles as the lede) stay
+// separate: `title` is null in Strapi today, so the components fall back to the design's H2 until it is filled.
 function toIntroSection(section: StrapiManagedServicesChallengesSection, order: number): IntroSection {
+  const columns: SplitColumn[] = (section.columns ?? []).map((c) => ({
+    id: String(c.id),
+    name: c.name,
+    icon: toIconImage(c.icon ?? null),
+    items: toBlockers(c.features),
+  }));
+  // Reactive-vs-proactive timelines. A card needs a title and at least one step to be drawn; `tone` falls back to the
+  // card's position (first = muted / traditional, second onwards = accent / TechGrit) when it is left empty in Strapi.
+  const timelines: SupportTimeline[] = (section.timelines ?? [])
+    .map((t, index): SupportTimeline => ({
+      id: String(t.id),
+      title: t.title?.trim() ?? "",
+      impactLabel: t.impactLabel?.trim() ?? "",
+      tone: t.tone ?? (index === 0 ? "muted" : "accent"),
+      steps: (t.steps ?? []).map((s) => ({ id: String(s.id), label: s.label?.trim() ?? "" })).filter((s) => s.label),
+    }))
+    .filter((t) => t.title && t.steps.length > 0);
   return {
     type: "intro",
     order,
-    eyebrow: section.eyebrow ?? section.title,
-    title: section.extraTitle ?? section.title,
-    description: section.subtitle,
+    eyebrow: (section.eyebrow ?? "").trim(),
+    heading: section.title?.trim() ?? "",
+    description: section.subtitle?.trim() ?? "",
+    extraTitle: section.extraTitle?.trim() ?? "",
     chipsLabel: section.blockers?.name ?? "",
     chips: section.blockers ? toBlockers(section.blockers.features) : [],
+    columns,
+    timelines,
   };
 }
 
@@ -99,6 +128,7 @@ function toCapabilitiesSection(section: StrapiManagedServicesCapabilitiesSection
     title: card.title,
     lede: card.subtitle,
     note: card.structureInfo?.description ?? undefined,
+    icon: toImage(card.image ?? undefined),
     bullets: card.features.map((f) => ({ id: String(f.id), text: f.title })),
   }));
 
@@ -116,12 +146,14 @@ function toLifecycleSection(section: StrapiServiceDetailSection, order: number):
   return {
     type: "lifecycle",
     order,
-    eyebrow: section.serviceLabel ?? "",
-    title: section.title,
+    eyebrow: section.title,
+    heading: section.extraTitle?.trim() ?? "",
+    lede: section.subtitle?.trim() ?? "",
     stages: section.approachSteps.map((step, index) => ({
       order: index + 1,
       title: step.title,
       description: step.subtitle ?? "",
+      icon: toIconImage(step.icon),
     })),
   };
 }
@@ -140,8 +172,7 @@ function toWhySection(section: StrapiServiceDetailSection, order: number): WhySe
   return {
     type: "why",
     order,
-    eyebrow: section.serviceLabel ?? "",
-    title: section.title,
+    eyebrow: section.title,
     statement: section.extraTitle ?? undefined,
     tiles,
   };
@@ -164,6 +195,8 @@ function toFaqSection(section: StrapiManagedServicesFaqSection, order: number): 
     order,
     eyebrow: section.title,
     title: section.subtitle ?? "",
+    ctaLabel: section.ctaLabel?.trim() || undefined,
+    ctaLink: section.ctaLink?.trim() || undefined,
     items: section.questions.map((q, index) => ({
       id: String(q.id),
       question: q.question,

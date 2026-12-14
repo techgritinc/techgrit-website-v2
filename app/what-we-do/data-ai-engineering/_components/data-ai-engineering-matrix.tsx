@@ -35,7 +35,7 @@ export function DataAiEngineeringMatrix({ section }: { section: OutcomeSection }
     .map((p) => p.trim())
     .filter(Boolean);
   const statement = paras[0] ?? section.heading;
-  const highlight = (section.highlight ?? "").trim().replace(/[.s]+$/, "").toLowerCase();
+  const highlight = (section.highlight ?? "").trim().replace(/[.\s]+$/, "").toLowerCase();
   const i = highlight ? statement.toLowerCase().indexOf(highlight) : -1;
   const tableLabel = section.tableLabel;
   const modelRow: Row | undefined = section.rows?.[0];

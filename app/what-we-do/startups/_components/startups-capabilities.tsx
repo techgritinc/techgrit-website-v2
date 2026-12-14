@@ -1,43 +1,39 @@
-import { GlassCard, GlassCardTitle, GlassCardDescription } from "@/components/ui/GlassCard";
-import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
 import type { CapabilitiesSection } from "../_data/types";
+import { capabilityAnchor, capabilityVerb } from "../_data/helpers";
+import { StartupsSectionHeader } from "./startups-section-header";
 
+// Giant-verb rows (design: startups/_light/Capabilities.tsx). Everything is CMS: "01 · Discover" gives the number + verb, then
+// title, lede and the tag chips. Each row carries an anchor (#cap-discover …) that the hero staircase links to; the section
+// itself is #capabilities (the staircase's fallback target).
 export function StartupsCapabilities({ section }: { section: CapabilitiesSection }) {
+  const rows = [...section.capabilities].sort((a, b) => a.order - b.order);
+  if (!rows.length) return null;
+
   return (
-    <section id="capabilities" className="relative scroll-mt-24">
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) py-[64px]">
-        <RevealOnScroll>
-          <div className="mb-11 text-center">
-            <div className="mb-3 text-[14px] leading-[normal] font-extrabold uppercase tracking-[0.16em] text-orange">
-              {section.eyebrow}
-            </div>
-            <h2 className="text-[clamp(30px,3.6vw,42px)] leading-[1.06] font-bold tracking-[-0.03em] text-white">
-              {section.title}
-            </h2>
-            <p className="mx-auto mt-3.5 max-w-[640px] text-[16px] leading-[1.6] text-text-66">
-              {section.description}
-            </p>
-          </div>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {section.capabilities.map((capability) => (
-              <GlassCard key={capability.id} variant="serviceCapability">
-                <div className="mb-[8px] text-[14px] leading-[normal] font-extrabold tracking-[0.14em] text-orange">
-                  {capability.stepLabel}
-                </div>
-                <GlassCardTitle variant="serviceCapability">{capability.title}</GlassCardTitle>
-                <GlassCardDescription variant="serviceCapability">{capability.lede}</GlassCardDescription>
-                <ul className="mt-3.5 flex flex-col gap-[8px]">
-                  {capability.bullets.map((bullet) => (
-                    <li key={bullet.id} className="relative pl-4 text-[14px] leading-[1.5] text-70">
-                      <span className="absolute top-2 left-0 h-1.5 w-1.5 rounded-full bg-orange" />
-                      {bullet.text}
-                    </li>
+    <section id="capabilities" className="tg-rule-top px-(--container-padding) py-10 sm:py-12 lg:py-[112px]">
+      <StartupsSectionHeader eyebrow={section.eyebrow} title={section.title} lede={section.description} maxWidth="max-w-[860px]" />
+      <div className="mt-7 lg:mt-14">
+        {rows.map((c) => {
+          const verb = capabilityVerb(c.stepLabel);
+          const num = c.stepLabel.includes("·") ? c.stepLabel.split("·")[0].trim() : "";
+          return (
+            <article key={c.id} id={capabilityAnchor(c.stepLabel)} className="tg-st-cap">
+              <div data-tg="fade" className="flex flex-col gap-2">
+                {num ? <span className="tg-st-cap-n">{num}</span> : null}
+                <h3 className="tg-st-verb">{verb}</h3>
+              </div>
+              <div data-tg="rise-sm" className="flex flex-col gap-4">
+                <h4 className="m-0 text-[22px] font-semibold leading-[30px] text-primary">{c.title}</h4>
+                <p className="tg-body m-0 text-secondary">{c.lede}</p>
+                <ul className="tg-st-tags">
+                  {c.bullets.map((b) => (
+                    <li key={b.id}>{b.text}</li>
                   ))}
                 </ul>
-              </GlassCard>
-            ))}
-          </div>
-        </RevealOnScroll>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

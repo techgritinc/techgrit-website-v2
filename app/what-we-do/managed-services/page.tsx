@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getManagedServicesData } from "@/cms/api/what-we-do/managed-services";
-import { Hero } from "@/components/ui/Hero";
-import { ContentBlock } from "@/components/ui/ContentBlock";
-import { FinalCta } from "@/components/ui/final-cta";
-import MediaSlot from "@/components/ui/MediaSlot";
+import GradientDefs from "@/components/ui/HomeGradientDefs";
+import HomeMotion from "@/components/ui/HomeMotion";
+import { ManagedServicesHero } from "./_components/managed-services-hero";
+import { ManagedServicesReactive } from "./_components/managed-services-reactive";
+import { ManagedServicesAiSplit } from "./_components/managed-services-ai-split";
 import { ManagedServicesCapabilities } from "./_components/managed-services-capabilities";
 import { ManagedServicesLifecycle } from "./_components/managed-services-lifecycle";
 import { ManagedServicesWhy } from "./_components/managed-services-why";
 import { ManagedServicesFaq } from "./_components/managed-services-faq";
+import { ManagedServicesClosingCta } from "./_components/managed-services-closing-cta";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getManagedServicesData();
@@ -20,55 +22,35 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+// Adds `tg-js` (hides [data-tg] until revealed) only when JS runs; HomeMotion sets __tgReady. If hydration
+// never completes, the failsafe removes the class so content is never stuck invisible.
+const PRE_ENTER = `document.querySelector('.tg-home')?.classList.add('tg-js');setTimeout(function(){if(!window.__tgReady){document.querySelector('.tg-home')?.classList.remove('tg-js')}},4000);`;
+
+// v2 Managed Services (specs/v2-revamp/managed-services; design: D:\project\design\app\what-we-do\managed-services\page.tsx).
+// Sections follow the CMS order; the CMS ships two `intro` blocks — reactive vs proactive, then AI handles / engineers own.
 export default async function ManagedServicesPage() {
   const content = await getManagedServicesData();
   if (!content) notFound();
 
-  const ctaSection = content.sections.find((section) => section.type === "finalCta");
-  const otherSections = content.sections.filter((section) => section.type !== "finalCta");
+  let introIndex = 0;
 
   return (
-    <main className="overflow-x-clip">
-      {otherSections.map((section) => {
+    <main className="tg-home overflow-x-clip" suppressHydrationWarning>
+      <noscript>
+        <style>{`[data-tg]{opacity:1!important;transform:none!important}.tg-ms-s,.tg-ms-row,.tg-ms-acc{opacity:1!important;transform:none!important}`}</style>
+      </noscript>
+      <script dangerouslySetInnerHTML={{ __html: PRE_ENTER }} />
+      <GradientDefs />
+      <HomeMotion />
+      {content.sections.map((section) => {
         switch (section.type) {
           case "hero":
-            return (
-              <Hero
-                key={section.order}
-                eyebrow={section.eyebrow}
-                title={section.title}
-                titleHighlight={section.titleHighlight}
-                subtitle={section.subtitle}
-                primaryCta={{ label: section.primaryCtaLabel, href: section.primaryCtaLink }}
-                secondaryCta={
-                  section.secondaryCtaLabel && section.secondaryCtaLink
-                    ? { label: section.secondaryCtaLabel, href: section.secondaryCtaLink }
-                    : undefined
-                }
-                mediaFill
-                media={
-                  <div className="relative aspect-[4/3] w-full">
-                    <MediaSlot
-                      src={section.image?.url}
-                      alt={section.image?.alternativeText ?? ""}
-                      priority
-                      fill
-                      sizes="(max-width: 960px) 100vw, 40vw"
-                    />
-                  </div>
-                }
-              />
-            );
+            return <ManagedServicesHero key={section.order} data={section} />;
           case "intro":
-            return (
-              <ContentBlock
-                key={section.order}
-                eyebrow={section.eyebrow}
-                title={section.title}
-                description={section.description}
-                chipsLabel={section.chipsLabel}
-                chips={section.chips}
-              />
+            return introIndex++ === 0 ? (
+              <ManagedServicesReactive key={section.order} section={section} />
+            ) : (
+              <ManagedServicesAiSplit key={section.order} section={section} />
             );
           case "capabilities":
             return <ManagedServicesCapabilities key={section.order} section={section} />;
@@ -78,37 +60,12 @@ export default async function ManagedServicesPage() {
             return <ManagedServicesWhy key={section.order} section={section} />;
           case "faq":
             return <ManagedServicesFaq key={section.order} section={section} />;
+          case "finalCta":
+            return <ManagedServicesClosingCta key={section.order} cta={section} />;
           default:
             return null;
         }
       })}
-      {ctaSection && ctaSection.type === "finalCta" && (
-        <FinalCta
-          tone="orange"
-          paddingTop={20}
-          paddingBottom={100}
-          titleLineHeight={1.06}
-          titleFontSize="clamp(32px, 4vw, 46px)"
-          eyebrowWeight="var(--fw-extrabold)"
-          descriptionLineHeight={1.6}
-          maxWidth={1280}
-          buttonRowGap={14}
-          primaryBtnClassName="!py-[16px] !px-[32px] !min-h-[52px] !rounded-[13px] !whitespace-normal !h-auto !shrink"
-          secondaryBtnClassName="!py-[16px] !px-[24px] !rounded-[13px]"
-          cardClassName="!p-[80px_40px]"
-          section={{
-            eyebrow: ctaSection.eyebrow,
-            title: ctaSection.title,
-            description: ctaSection.description,
-            ctaLabel: ctaSection.primaryCtaLabel,
-            ctaLink: ctaSection.primaryCtaLink,
-            secondaryCta:
-              ctaSection.secondaryCtaLabel && ctaSection.secondaryCtaLink
-                ? { label: ctaSection.secondaryCtaLabel, link: ctaSection.secondaryCtaLink }
-                : undefined,
-          }}
-        />
-      )}
     </main>
   );
 }

@@ -21,7 +21,7 @@ export function WhyJoinSection({ heading, subtitle, benefits }: { heading: strin
             <li key={`${b.title}-${i}`} className="tg-rv flex" style={{ ["--tg-d" as string]: `${i * 60}ms` }}>
               <div className="tg-tile tg-tile-lift flex w-full gap-4 p-5 sm:p-6">
                 <span className="tg-chipico self-start">
-                  {b.icon && <Image className="tg-icon" src={b.icon.url} alt={b.icon.alt} width={24} height={24} />}
+                  {b.icon && <Image className="tg-cms-icon tg-cms-icon-accent" src={b.icon.url} alt={b.icon.alt} width={24} height={24} />}
                 </span>
                 <span className="flex min-w-0 flex-col gap-1.5">
                   <span className="text-[19px] leading-6 font-semibold text-primary">{b.title}</span>

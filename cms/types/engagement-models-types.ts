@@ -13,6 +13,8 @@ export type StrapiEngagementModelsHeroSection = {
   secondaryBtnLabel: string | null;
   secondaryBtnLink: string | null;
   badgeLabel: string | null;
+  panelTitle?: string | null;
+  panelFootnote?: string | null;
   backgroundImage: StrapiMedia[];
   __component: "page-reusable-sections.hero";
 };
@@ -32,6 +34,7 @@ export type StrapiEngagementModelsCapabilityCard = {
   title: string | null;
   subtitle: string | null;
   structureInfo: StrapiEngagementModelsStructureInfo | null;
+  image?: StrapiMedia[] | null;
   features: StrapiEngagementModelsFeature[];
 };
 
@@ -120,6 +123,8 @@ export interface HeroSection {
   primaryCtaLink: string;
   secondaryCtaLabel?: string;
   secondaryCtaLink?: string;
+  /** Selector panel heading (CMS `panelTitle`); the panel is hidden when empty. */
+  panelTitle?: string;
   image: SectionImage | null;
 }
 
@@ -136,6 +141,8 @@ export interface FrameworkCard {
   features: FrameworkCardFeature[];
   outcomeLabel?: string;
   outcomeText?: string;
+  /** Optional CMS card image, used as the stepper icon. */
+  icon: SectionImage | null;
 }
 
 export interface CapabilitiesSection {
@@ -159,6 +166,8 @@ export interface WhySection {
   eyebrow?: string; // taken directly from CMS `eyebrow`; undefined when null — no fallback (Q8)
   title: string;
   description: string;
+  /** CMS `blockers.name` — label on the frameworks feature tile. */
+  label?: string;
   chips: ChallengeChip[];
 }
 

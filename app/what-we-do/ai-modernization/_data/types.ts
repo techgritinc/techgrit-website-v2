@@ -107,6 +107,7 @@ export interface WhySection {
   title: string;
   image?: SectionImage | null; // single-file alternative for the scan visual (CMS section image), used only when `visual` is empty
   visual?: HeroVisualSources | null; // codebase-scan visual, light/dark × mobile/tablet/desktop (Strapi: ServiceDetail → visual)
+  legend?: string[]; // scan-visual key labels in swatch order: mapped, dependency hotspot, modernization priority (Strapi: ServiceDetail → comparisonRows[].label)
   tiles: ValuePropositionTile[];
 }
 

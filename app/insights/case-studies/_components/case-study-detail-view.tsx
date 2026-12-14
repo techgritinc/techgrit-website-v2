@@ -1,74 +1,56 @@
-import { CaseStudyDetailHero } from "./case-study-detail-hero";
-import { MetricsStrip } from "@/components/ui/MetricsStrip";
-import { ArticleCapabilityGrid } from "@/components/ui/ArticleCapabilityGrid";
-import { ArticleNarrativeBlock } from "@/components/ui/ArticleNarrative";
-import { ArticleResponsibilitySection } from "@/components/ui/ArticleResponsibilitySection";
-import { ArticleTechStack } from "@/components/ui/ArticleTechStack";
-import { TeamPanel } from "./team-panel";
-import { FinalCtaBanner } from "@/components/ui/FinalCtaBanner";
-import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
+import { ArticleSections } from "@/components/ui/ArticleSections";
+import { Pic } from "@/components/ui/ArticleFigure";
+import { ClosingCta } from "@/components/ui/closing-cta";
+import MotionShell from "@/components/ui/MotionShell";
+import StatsBand from "@/components/ui/StatsBand";
+import { withSource } from "@/lib/routes";
 import type { CaseStudyDetailPageContent } from "@/cms/types/case-study-detail-types";
+import { ArticleHeader } from "../../_components/article-header";
+import { meta } from "../../_components/card-shell";
+import { TeamPanel } from "./team-panel";
 
-/** The case-study body, shared by the public page and the draft /preview page. */
+/** The case-study article (v2 light): header with image, stats band, body + sticky team card, closing card. Shared by the public page and the draft /preview page. */
 export function CaseStudyDetailView({ content }: { content: CaseStudyDetailPageContent }) {
+  const h = content.hero;
   const statistics = content.sections.find((section) => section?.type === "statistics");
-  const finalCta = content.sections.find((section) => section?.type === "finalCta");
-  const bodySections = content.sections.filter(
-    (section) =>
-      section?.type === "narrativeBlock" ||
-      section?.type === "responsibilityList" ||
-      section?.type === "techStack" ||
-      section?.type === "capabilityGrid"
+  const cta = content.sections.find((section) => section?.type === "finalCta");
+  const body = content.sections.filter(
+    (section) => section?.type === "narrativeBlock" || section?.type === "responsibilityList" || section?.type === "techStack" || section?.type === "capabilityGrid",
   );
-  const hasTeam = Boolean(content.team?.members.length);
+  const team = content.team?.members.length ? content.team : null;
 
   return (
-    <main>
-      <CaseStudyDetailHero section={content.hero} />
-      {statistics && statistics.stats.length ? (
-        <MetricsStrip metrics={statistics.stats} align="center" />
-      ) : (
-        <div className="tg-container px-[var(--space-15)]">
-          <div className="border-b border-border-faint" />
-        </div>
-      )}
-      <section>
-        <div className="tg-container pt-[40px] pb-[30px] px-[var(--space-15)]">
-          <div
-            className={
-              hasTeam
-                ? "grid grid-cols-1 tg-md:grid-cols-[1fr_280px] gap-[64px] items-start"
-                : "grid grid-cols-1"
-            }
-          >
-            <div className="flex flex-col gap-[var(--space-19)]">
-              {bodySections.map((section, index) => (
-                <RevealOnScroll key={`${section?.type}-${index}`}>
-                  {section?.type === "responsibilityList" ? (
-                    <ArticleResponsibilitySection section={section} />
-                  ) : section?.type === "techStack" ? (
-                    <ArticleTechStack section={section} />
-                  ) : section?.type === "capabilityGrid" ? (
-                    <ArticleCapabilityGrid section={section} />
-                  ) : section?.type === "narrativeBlock" ? (
-                    <ArticleNarrativeBlock entry={section} />
-                  ) : null}
-                </RevealOnScroll>
-              ))}
-            </div>
-            {hasTeam && content.team ? <TeamPanel section={content.team} /> : null}
+    <MotionShell>
+      <ArticleHeader
+        backHref={h.allCaseStudiesUrl}
+        backLabel={h.allCaseStudiesLabel}
+        tag={h.caseStudyLabel}
+        metaLine={meta(h.publishedDate, h.categoryLabel)}
+        metaIcon={h.publishedDateIcon}
+        title={h.title}
+        subtitle={h.subtitle}
+      >
+        {h.image && <Pic url={h.image.url} alt={h.image.alt} width={h.image.width} height={h.image.height} priority className="mt-4 overflow-hidden rounded-3xl border border-border" />}
+      </ArticleHeader>
+      {statistics && statistics.type === "statistics" && statistics.stats.length > 0 && <StatsBand stats={statistics.stats.map((stat) => ({ value: stat.value, label: stat.label }))} />}
+      <section className="px-(--container-padding) pb-[36px] pt-6 lg:pb-[96px]">
+        <div className={team ? "flex flex-col gap-10 lg:flex-row lg:gap-16" : ""}>
+          <div className={team ? "min-w-0 flex-1" : "mx-auto max-w-[860px]"}>
+            <ArticleSections sections={body} />
           </div>
+          {team && <TeamPanel section={team} />}
         </div>
       </section>
-      {finalCta ? (
-        <FinalCtaBanner
-          title={finalCta.title}
-          titleHighlight={finalCta.titleHighlight}
-          description={finalCta.description}
-          ctaLabel={finalCta.primaryCtaLabel}
-          ctaLink={finalCta.primaryCtaLink}
+      {cta && cta.type === "finalCta" && (
+        <ClosingCta
+          section={{
+            title: cta.title,
+            description: cta.description,
+            ctaLabel: cta.primaryCtaLabel,
+            ctaLink: withSource(cta.primaryCtaLink, "case-study"),
+          }}
         />
-      ) : null}
-    </main>
+      )}
+    </MotionShell>
   );
 }

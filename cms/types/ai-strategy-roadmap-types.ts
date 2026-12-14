@@ -4,6 +4,8 @@ export type StrapiImageFormat = {
   height: number;
 };
 
+import type { StrapiHeroVisualField } from "../shared/hero-visual";
+
 export type StrapiMedia = {
   id: number;
   url: string;
@@ -27,7 +29,9 @@ export type StrapiAiStrategyRoadmapHeroSection = {
   secondaryBtnLink: string | null;
   badgeLabel: string;
   highlightTitle: string | null;
-  backgroundImage: StrapiMedia[];
+  backgroundImage: StrapiMedia[]; // no longer rendered by the v2 hero
+  visual?: StrapiHeroVisualField; // Hero → visual (device × theme animated asset)
+  proofStats?: { id: number; value: string | null; label: string | null }[] | null; // Hero → proofStats
   __component: "page-reusable-sections.hero";
 };
 
@@ -50,6 +54,8 @@ export type StrapiAiStrategyRoadmapChallengesSection = {
     name: string;
     features: StrapiFeature[];
   } | null;
+  ctaLabel?: string | null; // new field (UI first, CMS second) — link under the trigger bubbles
+  ctaLink?: string | null;
   __component: "page-reusable-sections.modernization-challenges";
 };
 
@@ -64,6 +70,8 @@ export type StrapiCapabilityCard = {
   title: string;
   subtitle: string;
   structureInfo: StrapiStructureInfo | null;
+  note?: string | null; // condensed description
+  image?: StrapiMedia[] | null; // pillar icon
   features: StrapiFeature[];
 };
 
@@ -81,6 +89,7 @@ export type StrapiApproachStep = {
   subtitle: string | null;
   stepLabel: string | null;
   icon: StrapiMedia | null;
+  tag?: string | null; // new field — duration pill on an engagement step
 };
 
 // Repeats four times in this page's dynamic zone (lifecycle, why, advisory segments, and
@@ -107,6 +116,8 @@ export type StrapiFaqQuestion = {
 export type StrapiAiStrategyRoadmapFaqSection = {
   title: string;
   subtitle: string | null;
+  ctaLabel?: string | null;
+  ctaLink?: string | null;
   questions: StrapiFaqQuestion[];
   __component: "page-reusable-sections.pd-faq";
 };

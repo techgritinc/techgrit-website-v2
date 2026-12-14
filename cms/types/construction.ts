@@ -1,4 +1,5 @@
 import type {
+  HeroPanelContent,
   SectionIcon,
   StrapiCtaBannerSection,
   StrapiHeroSection,
@@ -74,6 +75,8 @@ export type StrapiServiceDetailSection = {
   subtitle: string | null;
   serviceLabel: string;
   variant: string;
+  extraTitle?: string | null; // advantage variant: headline of the closing "result" cell
+  extraDescription?: string | null; // advantage variant: text under that headline
   approachSteps: StrapiApproachStep[];
 };
 
@@ -133,6 +136,8 @@ export interface HeroSection {
   primaryCtaLink: string;
   secondaryCtaLabel: string;
   secondaryCtaLink: string;
+  chips: string[]; // empty until the CMS chips are entered — the chip row is then not rendered
+  panel: HeroPanelContent | null; // null until the CMS panel is entered — the panel is then not rendered
   image: SectionImage | null;
   stats: HeroStat[]; // exactly 3, each with a stable `order` for keying (Constitution Principle III)
 }
@@ -207,6 +212,8 @@ export interface AdvantageSection {
   title: string;
   description: string;
   points: AdvantagePoint[];
+  resultTitle: string; // "" until the CMS supplies it — the result cell is then not rendered
+  resultDescription: string;
 }
 
 export interface CaseStudySummary {
