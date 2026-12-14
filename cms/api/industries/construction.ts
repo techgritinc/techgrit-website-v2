@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { fetchCms } from "../fetcher";
-import { mapCtaBanner, mapHeroFields, mapSectionIcon, mapStatistics } from "../../shared/reusable-sections";
+import { mapCtaBanner, mapHeroExtras, mapHeroFields, mapSectionIcon, mapStatistics } from "../../shared/reusable-sections";
 import type {
   StrapiCtaBannerSection,
   StrapiHeroSection,
@@ -33,7 +33,7 @@ import type {
 const CONSTRUCTION_ENDPOINT =
   "/api/pages/by-slug/construction" +
   "?populate[seo][populate]=*" +
-  "&populate[sections][on][page-reusable-sections.hero][populate]=backgroundImage" +
+  "&populate[sections][on][page-reusable-sections.hero][populate]=*" +
   "&populate[sections][on][page-reusable-sections.statistics][populate]=statistics" +
   "&populate[sections][on][industries-construction.integrations-banner][populate]=partners" +
   "&populate[sections][on][industries-construction.orbit-diagram][populate][centerNode][populate]=steps" +
@@ -61,6 +61,7 @@ function mapHero(
     primaryCtaLink: fields.primaryCtaLink,
     secondaryCtaLabel: fields.secondaryCtaLabel,
     secondaryCtaLink: fields.secondaryCtaLink,
+    ...mapHeroExtras(cms),
     image: fields.image,
     stats: statsCms ? mapStatistics(statsCms) : [],
   };
@@ -137,6 +138,9 @@ function mapAdvantage(cms: StrapiServiceDetailSection, order: number): Advantage
       title: step.title,
       description: step.subtitle ?? "",
     })),
+    // Closing "result" cell: headline in `extraTitle`, one line of text in `extraDescription`; absent until the CMS supplies them.
+    resultTitle: cms.extraTitle?.trim() ?? "",
+    resultDescription: cms.extraDescription?.trim() ?? "",
   };
 }
 

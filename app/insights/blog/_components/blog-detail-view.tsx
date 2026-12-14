@@ -1,50 +1,35 @@
-import { ArticleCapabilityGrid } from "@/components/ui/ArticleCapabilityGrid";
-import { ArticleNarrativeBlock } from "@/components/ui/ArticleNarrative";
-import { ArticleResponsibilitySection } from "@/components/ui/ArticleResponsibilitySection";
-import { ArticleTechStack } from "@/components/ui/ArticleTechStack";
-import { FinalCtaBanner } from "@/components/ui/FinalCtaBanner";
-import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
+import { ArticleSections } from "@/components/ui/ArticleSections";
+import { ClosingCta } from "@/components/ui/closing-cta";
+import MotionShell from "@/components/ui/MotionShell";
+import { withSource } from "@/lib/routes";
 import type { BlogDetailPageContent } from "@/cms/types/blog-detail-types";
-import { BLOG_ARTICLE_COLUMN, BlogArticleHeader } from "./blog-article-header";
+import { ArticleHeader } from "../../_components/article-header";
+import { meta } from "../../_components/card-shell";
 
-/** The blog article body, shared by the public page and the draft /preview page. */
+/** The blog article (v2 light): header, one reading column, closing card. Shared by the public page and the draft /preview page. */
 export function BlogDetailView({ content }: { content: BlogDetailPageContent }) {
+  const h = content.header;
   const body = content.sections.filter((section) => section?.type !== "finalCta");
-  const finalCta = content.sections.find((section) => section?.type === "finalCta");
+  const cta = content.sections.find((section) => section?.type === "finalCta");
 
   return (
-    <main>
-      <BlogArticleHeader header={content.header} />
-
-      <article>
-        <div className="tg-container pt-[10px] pb-[40px] px-[var(--space-15)]">
-          <div className={`${BLOG_ARTICLE_COLUMN} flex flex-col gap-[var(--space-19)]`}>
-            {body.map((section, index) => (
-              <RevealOnScroll key={`${section?.type}-${index}`}>
-                {section?.type === "responsibilityList" ? (
-                  <ArticleResponsibilitySection section={section} />
-                ) : section?.type === "techStack" ? (
-                  <ArticleTechStack section={section} />
-                ) : section?.type === "capabilityGrid" ? (
-                  <ArticleCapabilityGrid section={section} />
-                ) : section?.type === "narrativeBlock" ? (
-                  <ArticleNarrativeBlock entry={section} featureVariant="panel" />
-                ) : null}
-              </RevealOnScroll>
-            ))}
-          </div>
+    <MotionShell>
+      <ArticleHeader backHref={h.allPostsUrl} backLabel={h.allPostsLabel} tag={h.categoryLabel} metaLine={meta(h.publishedDate, h.readTime)} title={h.title} />
+      <article className="px-(--container-padding) pb-[36px] pt-6 lg:pb-[96px]">
+        <div className="mx-auto max-w-[760px]">
+          <ArticleSections sections={body} panel />
         </div>
       </article>
-
-      {finalCta ? (
-        <FinalCtaBanner
-          title={finalCta.title}
-          titleHighlight={finalCta.titleHighlight}
-          description={finalCta.description}
-          ctaLabel={finalCta.primaryCtaLabel}
-          ctaLink={finalCta.primaryCtaLink}
+      {cta && cta.type === "finalCta" && (
+        <ClosingCta
+          section={{
+            title: cta.title,
+            description: cta.description,
+            ctaLabel: cta.primaryCtaLabel,
+            ctaLink: withSource(cta.primaryCtaLink, "blog"),
+          }}
         />
-      ) : null}
-    </main>
+      )}
+    </MotionShell>
   );
 }

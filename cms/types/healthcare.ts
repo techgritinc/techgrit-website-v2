@@ -1,4 +1,4 @@
-import type { StrapiCtaBannerSection, StrapiHeroSection } from "../shared/reusable-sections";
+import type { HeroPanelContent, StrapiCtaBannerSection, StrapiHeroSection } from "../shared/reusable-sections";
 import type {
   ConnectedSystemsSection,
   EngineeringServicesSection,
@@ -86,6 +86,10 @@ export interface HeroSection {
   subtitle: string;
   primaryCtaLabel: string; // the only CTA — FR-004
   primaryCtaLink: string;
+  secondaryCtaLabel: string; // empty until the CMS secondary button is filled — the link is then not rendered
+  secondaryCtaLink: string;
+  chips: string[]; // empty until the CMS chips are entered — the chip row is then not rendered
+  panel: HeroPanelContent | null; // null until the CMS panel is entered — the panel is then not rendered
   image: SectionImage | null; // null → defensive placeholder (FR-005)
 }
 

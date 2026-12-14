@@ -13,7 +13,6 @@ export type GlassCardVariant =
   | "constructionSolution"
   | "constructionImpact"
   | "webinarUpcoming"
-  | "webinarReleased"
   | "leaderProfile"
   | "serviceCapability";
 
@@ -37,7 +36,6 @@ const CARD_VARIANTS: Record<GlassCardVariant, string> = {
   constructionSolution: "rounded-3xl border-border-image bg-glass-4 px-7 py-[32px] hover:-translate-y-1",
   constructionImpact: "rounded-3xl border-border-image bg-glass-4 px-7 py-8 hover:-translate-y-1",
   webinarUpcoming: "rounded-3xl border-[var(--color-border-amber-30)] bg-[image:var(--gradient-webinar-upcoming)] px-9 py-[40px]",
-  webinarReleased: "rounded-3xl border-border-image bg-glass-4 overflow-hidden hover:-translate-y-1",
   leaderProfile: "flex flex-col items-center rounded-3xl border-border bg-glass-4 px-8 py-10 text-center hover:-translate-y-1",
   serviceCapability: "flex flex-col rounded-3xl border-border-image bg-glass-4 p-tg-11 hover:-translate-y-1",
 };
@@ -84,7 +82,6 @@ const ICON_VARIANTS: Record<GlassCardVariant, string> = {
   constructionSolution: "mb-5 h-[50px] w-[50px] rounded-[13px]",
   constructionImpact: "mb-5.5 h-13 w-13 rounded-md",
   webinarUpcoming: "mb-5.5 h-13 w-13 rounded-md",
-  webinarReleased: "mb-5.5 h-13 w-13 rounded-md",
   leaderProfile: "mb-6 h-27.5 w-27.5 rounded-full",
   serviceCapability: "", // unused — capability cards use a numbered eyebrow label, not an icon box
 };
@@ -120,7 +117,6 @@ const TITLE_VARIANTS: Record<GlassCardVariant, string> = {
   constructionSolution: "text-[18px]",
   constructionImpact: "line-clamp-2 text-[18px]",
   webinarUpcoming: "text-[clamp(22px,2.6vw,30px)] font-bold text-white leading-[1.15] tracking-[-0.02em]",
-  webinarReleased: "line-clamp-2 min-h-[48.1px] text-[18px] font-bold text-white leading-[1.3] tracking-normal",
   leaderProfile: "text-[20px] font-bold text-white leading-[normal] tracking-[var(--ls-normal)]",
   serviceCapability: "text-[18px] leading-[normal] font-bold text-white tracking-[-0.01em]",
 };
@@ -153,7 +149,6 @@ const DESC_VARIANTS: Record<GlassCardVariant, string> = {
   constructionSolution: "mt-[8px] text-[14px] text-muted leading-[1.6]",
   constructionImpact: "mt-[8px] line-clamp-2 text-[14px] text-muted leading-[1.6]",
   webinarUpcoming: "mt-3 text-15-5 leading-[1.6] text-[var(--color-text-66)]",
-  webinarReleased: "mt-2.5 line-clamp-2 min-h-[46.4px] text-[14px] leading-[1.6] text-muted",
   leaderProfile: "mt-3.5 text-14 leading-[1.65] tracking-normal text-[var(--color-text-66)]",
   serviceCapability: "mt-2 text-[14px] leading-[1.55] text-muted",
 };

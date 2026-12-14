@@ -3,7 +3,6 @@ import HeroVisual from "@/components/ui/HeroVisual";
 import { HomeButton, tgDelay } from "@/components/ui/home-ui";
 import { SparkleIcon } from "@/components/ui/icons";
 import type { HeroSection } from "../_data/types";
-import { HERO_PROOF, HERO_SECONDARY, HERO_VISUAL_FALLBACK } from "../_data/fallbacks";
 
 // The CMS highlight can differ from the title in casing / trailing punctuation
 // ("AI-assisted engineering." vs "...AI-Assisted engineering"), so match loosely.
@@ -16,15 +15,11 @@ function splitLoose(title: string, highlight: string) {
 
 export function AiModernizationHero({ data }: { data: HeroSection }) {
   const { before, highlight, after } = splitLoose(data.title, data.titleHighlight);
+  // Secondary button and proof rail come only from the CMS (Hero → secondaryBtn*, proofStats); each is omitted when empty.
   const secondary =
-    data.secondaryCtaLabel && data.secondaryCtaLink
-      ? { label: data.secondaryCtaLabel, href: data.secondaryCtaLink }
-      : HERO_SECONDARY;
-  // CMS proof stats win; the hardcoded rail only shows until Hero → proofStats is filled. The longest value
-  // (the platform list) gets the wider column, as in the design.
-  const proof = data.proofStats?.length
-    ? data.proofStats.map((p) => ({ ...p, grow: p.value.length > 10 }))
-    : HERO_PROOF;
+    data.secondaryCtaLabel && data.secondaryCtaLink ? { label: data.secondaryCtaLabel, href: data.secondaryCtaLink } : null;
+  // The longest value (the platform list) gets the wider column, as in the design.
+  const proof = (data.proofStats ?? []).map((p) => ({ ...p, grow: p.value.length > 10 }));
 
   return (
     <section
@@ -61,36 +56,38 @@ export function AiModernizationHero({ data }: { data: HeroSection }) {
 
         <div data-tg="rise-sm" data-load="" style={tgDelay(400)} className="flex flex-wrap items-start gap-4">
           <HomeButton href={data.primaryCtaLink} label={data.primaryCtaLabel} />
-          <HomeButton href={secondary.href} label={secondary.label} variant="ghost" />
+          {secondary && <HomeButton href={secondary.href} label={secondary.label} variant="ghost" />}
         </div>
 
-        <div
-          data-tg="fade"
-          data-load=""
-          style={tgDelay(500)}
-          className="flex w-full flex-col gap-6 border-t border-border-14 pt-8 sm:flex-row sm:gap-8"
-        >
-          {proof.map((p, i) => (
-            <div key={p.value} className="contents">
-              {i > 0 && <span aria-hidden="true" className="hidden h-12 w-px shrink-0 bg-border-12 sm:block" />}
-              <div className={`flex min-w-0 flex-col gap-[6px] ${p.grow ? "flex-[2]" : "flex-1"}`}>
-                <p className="font-display text-fluid-h3 font-semibold tracking-[-0.5px] text-primary">{p.value}</p>
-                <p className="tg-caption text-muted">{p.label}</p>
+        {proof.length > 0 && (
+          <div
+            data-tg="fade"
+            data-load=""
+            style={tgDelay(500)}
+            className="flex w-full flex-col gap-6 border-t border-border-14 pt-8 sm:flex-row sm:gap-8"
+          >
+            {proof.map((p, i) => (
+              <div key={p.value} className="contents">
+                {i > 0 && <span aria-hidden="true" className="hidden h-12 w-px shrink-0 bg-border-12 sm:block" />}
+                <div className={`flex min-w-0 flex-col gap-[6px] ${p.grow ? "flex-[2]" : "flex-1"}`}>
+                  <p className="font-display text-fluid-h3 font-semibold tracking-[-0.5px] text-primary">{p.value}</p>
+                  <p className="tg-caption text-muted">{p.label}</p>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* Animated "Before → After · Cloud-native" asset (GIF/video from the CMS Hero Visual group). The 560×500 box is
-          always reserved (hidden below 960px) so the copy column keeps the design's width and wrapping even before the
-          file is uploaded; the asset fills it once published. */}
-      <div className="tg-am-hero-visual relative hidden h-[500px] w-[560px] shrink-0 md:block" aria-hidden="true">
-        {/* CMS first; the design screenshot is only a placeholder until the Hero → visual files are uploaded. */}
-        <div data-tg="fade" data-load="" className="relative size-full">
-          <HeroVisual sources={data.visual ?? HERO_VISUAL_FALLBACK} band="desktop" boxClassName="relative size-full" />
+      {/* Animated "Before → After · Cloud-native" asset (GIF/video from the CMS Hero Visual group), shown from 960px.
+          Only the CMS supplies it: with no files published the 560×500 column is omitted. */}
+      {data.visual && (
+        <div className="tg-am-hero-visual relative hidden h-[500px] w-[560px] shrink-0 md:block" aria-hidden="true">
+          <div data-tg="fade" data-load="" className="relative size-full">
+            <HeroVisual sources={data.visual} band="desktop" boxClassName="relative size-full" />
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

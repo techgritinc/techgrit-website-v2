@@ -1,7 +1,7 @@
 import Image from "next/image";
 import PageHero from "@/components/ui/PageHero";
 import { withSource } from "@/lib/routes";
-import { HeroActions } from "../../_components/hero-actions";
+import { HeroActions } from "@/components/ui/HeroActions";
 import type { HeroSection, SectionImage } from "@/cms/types/our-story-types";
 
 /** Our Story hero (v2): copy left, the CMS photo in a panel right from xl; the second button is an optional text link. */

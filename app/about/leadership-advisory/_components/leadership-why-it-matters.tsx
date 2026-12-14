@@ -11,7 +11,7 @@ export function LeadershipWhyItMatters({ section }: { section: WhyItMattersSecti
       <ul data-tg="fade" className={`m-0 mt-8 grid list-none gap-x-10 gap-y-7 p-0 md:mt-12 md:gap-y-10 ${grid}`}>
         {section.tiles.map((tile, i) => (
           <li key={tile.order} className="tg-req tg-rv flex flex-col gap-3 pt-6" style={{ ["--tg-d" as string]: `${i * 80}ms` }}>
-            {tile.icon && <Image className="tg-icon" src={tile.icon.url} alt={tile.icon.alt} width={32} height={32} />}
+            {tile.icon && <Image className="tg-cms-icon tg-cms-icon-accent" src={tile.icon.url} alt={tile.icon.alt} width={32} height={32} />}
             <p className="m-0 text-[22px] font-semibold leading-[28px] text-primary">{tile.title}</p>
             {tile.description && <p className="m-0 text-sm leading-6 text-secondary">{tile.description}</p>}
           </li>

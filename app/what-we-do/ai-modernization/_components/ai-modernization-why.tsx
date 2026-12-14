@@ -2,7 +2,6 @@ import Image from "next/image";
 import HeroVisual from "@/components/ui/HeroVisual";
 import { HomeEyebrow, tgDelay } from "@/components/ui/home-ui";
 import type { SectionImage, WhySection } from "../_data/types";
-import { SCAN_VISUAL_FALLBACK } from "../_data/fallbacks";
 
 // Why AI-assisted (bento): a large discovery tile (CMS codebase-scan visual), a tall transformation tile and
 // three benefit rows. Titles / descriptions / icons come from the CMS (tile order: discovery, transformation,
@@ -18,7 +17,7 @@ function TileIcon({ icon, size }: { icon: SectionImage | null; size: number }) {
 export function AiModernizationWhy({ section }: { section: WhySection }) {
   const [discovery, transform, ...benefits] = section.tiles;
   if (!discovery) return null;
-  const scan = section.visual ?? (section.image ? null : SCAN_VISUAL_FALLBACK);
+  const scan = section.visual;
 
   return (
     <section className="px-(--container-padding) pb-9 pt-10 lg:pb-[120px]">
@@ -44,8 +43,7 @@ export function AiModernizationWhy({ section }: { section: WhySection }) {
             <h3 className="tg-h3">{discovery.title}</h3>
             <p className="tg-body text-secondary">{discovery.description}</p>
           </div>
-          {/* CMS first: the light/dark × device visual group, then the single `image`, then the design screenshot
-              placeholder (only while both CMS fields are empty). */}
+          {/* CMS only: the light/dark × device visual group, else the section's single `image`; nothing when both are empty. */}
           {scan ? (
             <div className="relative" aria-hidden="true">
               <HeroVisual sources={scan} fluid />

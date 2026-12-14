@@ -9,6 +9,8 @@ export type StrapiDiscoverySprintsHeroSection = {
   secondaryBtnLabel: string | null;
   secondaryBtnLink: string | null;
   badgeLabel: string;
+  panelTitle?: string | null;
+  panelFootnote?: string | null;
   backgroundImage: StrapiMedia[];
   __component: "page-reusable-sections.hero";
 };
@@ -17,6 +19,7 @@ export type StrapiDiscoverySprintsFeature = {
   id: number;
   title: string;
   subtitle: string | null;
+  description?: string | null;
   icon: StrapiMedia | null;
 };
 
@@ -25,6 +28,7 @@ export type StrapiDiscoverySprintsChallengesSection = {
   subtitle: string | null;
   eyebrow: string | null;
   extraTitle: string | null;
+  extraDescription?: string | null;
   blockers: {
     name: string | null;
     features: StrapiDiscoverySprintsFeature[];
@@ -43,6 +47,7 @@ export type StrapiDiscoverySprintsCapabilityCard = {
   title: string | null;
   subtitle: string | null;
   structureInfo: StrapiDiscoverySprintsStructureInfo | null;
+  image?: StrapiMedia[] | null;
   features: StrapiDiscoverySprintsFeature[];
 };
 
@@ -81,6 +86,8 @@ export type StrapiDiscoverySprintsFaqQuestion = {
 export type StrapiDiscoverySprintsFaqSection = {
   title: string;
   subtitle: string | null;
+  linkLabel?: string | null;
+  linkUrl?: string | null;
   questions: StrapiDiscoverySprintsFaqQuestion[];
   __component: "page-reusable-sections.pd-faq";
 };
@@ -128,6 +135,9 @@ export interface HeroSection {
   primaryCtaLink: string;
   secondaryCtaLabel?: string;
   secondaryCtaLink?: string;
+  /** Blueprint panel heading / footer pill (CMS `panelTitle` / `panelFootnote`); the panel is hidden when the title is empty. */
+  panelTitle?: string;
+  panelFootnote?: string;
   image: SectionImage | null;
 }
 
@@ -156,6 +166,8 @@ export interface PhaseZeroSection {
   subtitle: string;
   cardTitle: string;
   cardDescription: string;
+  /** Optional extra tiles (CMS: the block's further features after the card). */
+  tiles: { id: string; title: string; description: string }[];
 }
 
 export interface DeliverableCard {
@@ -172,6 +184,8 @@ export interface DeliverablesSection {
   title: string;
   subtitle: string;
   deliverables: DeliverableCard[];
+  /** Optional closing cell (CMS `extraTitle` + `extraDescription`). */
+  closing?: { title: string; description?: string };
 }
 
 export interface IdealForSection {
@@ -192,6 +206,8 @@ export interface FrameworkCard {
   title: string;
   subtitle: string;
   features: FrameworkCardFeature[];
+  /** Optional CMS card image, used as the stepper icon. */
+  icon: SectionImage | null;
 }
 
 export interface CapabilitiesSection {
@@ -234,6 +250,8 @@ export interface FaqSection {
   order: number;
   eyebrow: string;
   title: string;
+  linkLabel?: string;
+  linkHref?: string;
   items: FaqItem[];
 }
 

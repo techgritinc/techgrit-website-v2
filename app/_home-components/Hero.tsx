@@ -2,7 +2,6 @@ import { splitHighlight } from "@/cms/utils/text";
 import type { HeroData } from "@/cms/api/home/hero";
 import HeroTitle from "@/components/ui/HomeHeroTitle";
 import HeroVisual from "@/components/ui/HeroVisual";
-import { HERO_VISUAL } from "./cms-gaps";
 import { HomeButton, tgDelay } from "@/components/ui/home-ui";
 
 // S1 · Hero (design: app/_home-light/Hero.tsx). Copy, CTAs and stats come from the CMS (hero + the
@@ -72,17 +71,18 @@ export default function Hero({ data }: { data: HeroData }) {
         )}
       </div>
 
-      {/* Animated engagement tracker (decorative). Files come from the CMS Hero Visual group.
-          TODO(cms): drop the bundled fallback once the six files are published in Strapi. */}
-      <div
-        aria-hidden="true"
-        className="relative z-[1] order-1 flex w-full shrink-0 flex-col items-center justify-start pt-2 sm:pt-4 min-[820px]:order-none min-[820px]:w-[330px] lg:w-[400px] min-[1400px]:min-h-[520px] min-[1400px]:w-[528px] min-[1400px]:pt-[28px]"
-      >
-        <div className="tg-hero-visual-glow pointer-events-none absolute left-[74px] top-[70px] hidden size-[380px] rounded-full min-[1400px]:block" />
-        <div data-tg="settle-96" data-load="" style={tgDelay(300)} className="relative w-full max-w-[440px] min-[1400px]:w-[440px]">
-          <HeroVisual sources={data.visual ?? HERO_VISUAL} />
+      {/* Animated engagement tracker (decorative). Files come only from the CMS Hero Visual group; with none published the column is omitted. */}
+      {data.visual && (
+        <div
+          aria-hidden="true"
+          className="relative z-[1] order-1 flex w-full shrink-0 flex-col items-center justify-start pt-2 sm:pt-4 min-[820px]:order-none min-[820px]:w-[330px] lg:w-[400px] min-[1400px]:min-h-[520px] min-[1400px]:w-[528px] min-[1400px]:pt-[28px]"
+        >
+          <div className="tg-hero-visual-glow pointer-events-none absolute left-[74px] top-[70px] hidden size-[380px] rounded-full min-[1400px]:block" />
+          <div data-tg="settle-96" data-load="" style={tgDelay(300)} className="relative w-full max-w-[440px] min-[1400px]:w-[440px]">
+            <HeroVisual sources={data.visual} />
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

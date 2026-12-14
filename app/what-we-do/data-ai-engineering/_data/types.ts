@@ -1,3 +1,5 @@
+import type { HeroVisualSources } from "@/cms/shared/hero-visual";
+
 export interface PageSeo {
   metaTitle: string;
   metaDescription: string;
@@ -22,11 +24,21 @@ export interface HeroSection {
   secondaryCtaLabel?: string;
   secondaryCtaLink?: string;
   image: SectionImage | null;
+  chips?: string[]; // Strapi: Hero → chips (features.title); empty → the chip row is omitted
+  visual?: HeroVisualSources | null; // Strapi: Hero → visual (desktop >= 768, mobile < 768); null until uploaded
 }
 
 export interface Blocker {
   id: string;
   label: string;
+}
+
+// One principle requirement column (Strapi: modernization-challenges → blockers.features).
+export interface Requirement {
+  id: string;
+  title: string;
+  text: string;
+  icon: SectionImage | null;
 }
 
 export interface IntroSection {
@@ -37,6 +49,8 @@ export interface IntroSection {
   description: string;
   chipsLabel: string;
   chips: Blocker[];
+  highlight?: string; // Strapi: modernization-challenges → highlightTitle (gradient phrase)
+  requirements?: Requirement[]; // blockers.features; empty → the requirement columns are omitted
 }
 
 export interface CapabilityBullet {
@@ -52,6 +66,8 @@ export interface Capability {
   lede: string;
   note?: string; // optional framework/outcome callout — not every capability has one
   bullets: CapabilityBullet[];
+  icon?: SectionImage | null; // Strapi: capabilityCard → image
+  shortLabel?: string; // Strapi: capabilityCard → shortLabel — the layer kicker; empty → omitted
 }
 
 export interface CapabilitiesSection {
@@ -60,6 +76,7 @@ export interface CapabilitiesSection {
   eyebrow: string;
   title: string;
   description: string;
+  footnote?: string; // Strapi: PD-ModernizationCapabilities → footnote — the loop pill; empty → omitted
   capabilities: Capability[];
 }
 
@@ -81,6 +98,8 @@ export interface ModernizationStrategy {
   order: number;
   name: string;
   description: string;
+  icon?: SectionImage | null; // Strapi: approachStep → icon
+  href?: string; // Strapi: approachStep → link
 }
 
 export interface StrategiesSection {
@@ -88,6 +107,8 @@ export interface StrategiesSection {
   order: number;
   eyebrow: string;
   title: string;
+  ctaLabel?: string; // Strapi: ServiceDetail → ctaLabel / ctaLink; empty → the header link is omitted
+  ctaLink?: string;
   strategies: ModernizationStrategy[];
 }
 
@@ -96,6 +117,7 @@ export interface ValuePropositionTile {
   icon: SectionImage | null;
   title: string;
   description: string;
+  stepLabel?: string; // Strapi: approachStep → stepLabel (tile 1: "01 · The foundation")
 }
 
 export interface WhySection {
@@ -103,6 +125,7 @@ export interface WhySection {
   order: number;
   eyebrow: string;
   title: string;
+  lede?: string;
   tiles: ValuePropositionTile[];
 }
 
@@ -130,6 +153,13 @@ export interface OutcomeSection {
   eyebrow?: string;
   heading: string;
   description: string;
+  lede?: string; // Strapi: ServiceDetail → extraTitle
+  highlight?: string; // Strapi: ServiceDetail → highlightTitle (gradient phrase)
+  tableLabel?: string; // Strapi: ServiceDetail → tableLabel
+  rows?: { kicker: string; label: string }[]; // Strapi: ServiceDetail → comparisonRows ([0] model-only, [1] TechGrit)
+  ctaLabel?: string; // Strapi: ServiceDetail → ctaLabel / ctaLink
+  ctaLink?: string;
+  columns?: { title: string; tip: string; icon: SectionImage | null }[]; // `PD-whyTechGrit` approachSteps → matrix columns
 }
 
 export interface FaqItem {
@@ -144,6 +174,8 @@ export interface FaqSection {
   order: number;
   eyebrow: string;
   title: string;
+  ctaLabel?: string; // Strapi: PD-FAQ → ctaLabel / ctaLink
+  ctaLink?: string;
   items: FaqItem[];
 }
 

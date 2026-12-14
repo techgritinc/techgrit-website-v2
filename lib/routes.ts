@@ -26,6 +26,7 @@ export const linkOr = (href: string | undefined | null): string => (href && href
 
 /** Adds the `?source=` attribution the v2 design's CTA notes ask for. Leaves links that already carry a query alone. */
 export function withSource(href: string | undefined | null, source: string): string {
+  if (href?.trim().startsWith("#")) return href.trim(); // in-page anchors stay as they are
   const h = linkOr(href);
   return h.includes("?") ? h : `${h.replace(/\/?$/, "/")}?source=${source}`;
 }
