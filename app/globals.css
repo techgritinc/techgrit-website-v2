@@ -2831,27 +2831,20 @@
   .tg-am-tile { transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1), border-color 250ms cubic-bezier(0.4, 0, 0.2, 1); }
   .tg-am-tile:hover { transform: translateY(-4px); border-color: var(--color-border-orange-45); box-shadow: 0 16px 40px rgb(var(--tg-contrast-rgb) / 0.08); }
   [data-theme="dark"] .tg-am-tile:hover { box-shadow: 0 16px 40px rgb(var(--tg-pure-black-rgb) / 0.5); }
+  /* Scan-visual legend swatches: mapped = ink 12%, dependency hotspot = orange 45%, modernization priority = brand gradient. */
+  .tg-am-key-1 { background: rgb(var(--tg-contrast-rgb) / 0.12); }
+  .tg-am-key-2 { background: rgb(var(--tg-accent-tint-rgb) / 0.45); }
+  .tg-am-key-3 { background: var(--gradient-brand); }
   .tg-am-tile-glow { background: radial-gradient(closest-side, rgb(var(--tg-accent-tint-rgb) / 0.14), rgb(var(--tg-accent-tint-rgb) / 0)); }
   .tg-am-benefit { border-top: 1px solid var(--color-border-14); position: relative; transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1); }
   .tg-am-benefit::before { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--gradient-brand-70); transition: width 400ms cubic-bezier(0.22, 1, 0.36, 1); }
   .tg-am-benefit:hover::before { width: 100%; }
 
   /* ---- S7 Industries ---- */
-  .tg-am-ind { position: relative; display: flex; align-items: center; gap: 32px; padding: 36px 0; border-bottom: 1px solid var(--color-border-14); color: inherit; text-decoration: none;
-    transition: background 250ms cubic-bezier(0.4, 0, 0.2, 1), padding 250ms cubic-bezier(0.4, 0, 0.2, 1); }
-  .tg-am-ind:hover, .tg-am-ind:focus-visible { padding-left: 24px; padding-right: 24px; background: linear-gradient(90deg, rgb(var(--tg-accent-tint-rgb) / 0.08), rgb(var(--tg-accent-tint-rgb) / 0)); }
-  .tg-am-ind-title { transition: color 200ms; }
-  .tg-am-ind:hover .tg-am-ind-title, .tg-am-ind:focus-visible .tg-am-ind-title { background: var(--gradient-text-70); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-  .tg-am-ind-arrow { display: flex; height: 48px; width: 48px; flex: none; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid var(--color-border-ghost); color: var(--color-text-primary);
-    transition: background 200ms, border-color 200ms, color 200ms, transform 200ms cubic-bezier(0.4, 0, 0.2, 1); }
-  .tg-am-ind:hover .tg-am-ind-arrow, .tg-am-ind:focus-visible .tg-am-ind-arrow { background: var(--gradient-brand-70); border-color: transparent; color: var(--color-badge-text); transform: translateX(2px); }
-  .tg-am-ind-arrow svg { transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1); }
-  .tg-am-ind:hover .tg-am-ind-arrow svg, .tg-am-ind:focus-visible .tg-am-ind-arrow svg { transform: rotate(45deg); }
+  /* Static hairline rows: no hover/focus effects, no arrow. */
+  .tg-am-ind { position: relative; display: flex; align-items: center; gap: 32px; padding: 36px 0; border-bottom: 1px solid var(--color-border-14); color: inherit; text-decoration: none; }
   @media (max-width: 639px) { .tg-am-ind { gap: 16px; padding: 24px 0; } }
-  /* CMS industry icon: tertiary at rest, accent + 1.08 scale when the row is hovered/focused (filters as .tg-cms-icon). */
-  .tg-am-ind-ico { opacity: 0.6; transition: filter 200ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms, transform 250ms cubic-bezier(0.4, 0, 0.2, 1); }
-  .tg-am-ind:hover .tg-am-ind-ico, .tg-am-ind:focus-visible .tg-am-ind-ico { filter: brightness(0) saturate(100%) invert(23%) sepia(93%) saturate(1419%) hue-rotate(13deg) brightness(100%) contrast(101%); opacity: 1; transform: scale(1.08); }
-  [data-theme="dark"] .tg-am-ind:hover .tg-am-ind-ico, [data-theme="dark"] .tg-am-ind:focus-visible .tg-am-ind-ico { filter: brightness(0) saturate(100%) invert(53%) sepia(90%) saturate(1070%) hue-rotate(360deg) brightness(101%) contrast(103%); }
+  .tg-am-ind-ico { opacity: 0.6; }
 
   /* ---- S9 FAQ accordion ---- */
   .tg-am-acc { border-bottom: 1px solid var(--color-border-14); }

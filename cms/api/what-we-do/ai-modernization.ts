@@ -162,6 +162,7 @@ function toWhySection(section: StrapiServiceDetailSection, order: number): WhySe
     title: section.title,
     image: toImage(section.image ?? undefined),
     visual: toHeroVisual(section.visual),
+    legend: (section.comparisonRows ?? []).map((r) => r.label?.trim() ?? "").filter(Boolean),
     tiles,
   };
 }

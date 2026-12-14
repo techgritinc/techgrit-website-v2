@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore, type CSSProperties } from "react";
 import Image from "next/image";
 import type { DeliveryEngineData, OrbitVisual } from "@/cms/api/home/delivery-engine";
 import { HomeEyebrow, tgDelay } from "@/components/ui/home-ui";
@@ -23,12 +23,24 @@ function subscribeBand(onChange: () => void) {
 }
 const getBand = (): Band => BANDS.find(([q]) => window.matchMedia(q).matches)?.[1] ?? "mobile";
 
+const DESIGN_RING = 416 / 448;
+const RING: Record<Band, { d: number; cx: number; cy: number }> = {
+  mobile: { d: 603 / 950, cx: 390.5 / 950, cy: 473.5 / 950 },
+  tablet: { d: 831 / 1274, cx: 635.5 / 1274, cy: 635.5 / 1274 },
+  desktop: { d: 831 / 1274, cx: 635.5 / 1274, cy: 635.5 / 1274 },
+};
+function ringFit(band: Band): CSSProperties {
+  const { d, cx, cy } = RING[band];
+  const size = (DESIGN_RING / d) * 100; // % of the slot
+  return { width: `${size}%`, height: `${size}%`, left: `${50 - cx * size}%`, top: `${50 - cy * size}%` };
+}
+
 /** One theme's animation, shown only while that theme is active. */
-function OrbitMedia({ src, isVideo, themeClass }: { src: string; isVideo: boolean; themeClass: string }) {
+function OrbitMedia({ src, isVideo, themeClass, fit }: { src: string; isVideo: boolean; themeClass: string; fit: CSSProperties }) {
   return isVideo ? (
-    <video src={src} autoPlay muted loop playsInline className={`${themeClass} absolute inset-0 size-full object-contain`} />
+    <video src={src} autoPlay muted loop playsInline style={fit} className={`${themeClass} pointer-events-none absolute max-w-none object-contain`} />
   ) : (
-    <Image src={src} alt="" fill sizes="448px" className={`${themeClass} object-contain`} />
+    <Image src={src} alt="" width={448} height={448} unoptimized style={fit} className={`${themeClass} pointer-events-none absolute max-w-none object-contain`} />
   );
 }
 
@@ -37,6 +49,7 @@ export default function PlatformSection({ data }: { data: DeliveryEngineData }) 
   // Server render and the first client pass use the desktop file; the real band applies after hydration.
   const band = useSyncExternalStore(subscribeBand, getBand, () => "desktop" as Band);
   const source = data.visual?.[band];
+  const fit = ringFit(band);
 
   const rows = data.capabilities.map((c, i) => ({
     n: String(i + 1).padStart(2, "0"),
@@ -58,12 +71,12 @@ export default function PlatformSection({ data }: { data: DeliveryEngineData }) 
         </p>
 
         {/* Same slot as the design's orbit drawing: 448px square, scaled down to the column width on narrow screens.
-            Rendered only when the CMS supplies the animation files. */}
+            The media is fitted to it by its outer ring (see RING above). Rendered only when the CMS supplies files. */}
         {source && (
           <div data-tg="settle" className="mt-2 flex w-full justify-center lg:justify-start" aria-hidden="true">
             <div className="relative aspect-square w-full max-w-[448px]">
-              <OrbitMedia key={`light-${source.light.url}`} src={source.light.url} isVideo={source.light.isVideo} themeClass="tg-theme-light-only" />
-              <OrbitMedia key={`dark-${source.dark.url}`} src={source.dark.url} isVideo={source.dark.isVideo} themeClass="tg-theme-dark-only" />
+              <OrbitMedia key={`light-${source.light.url}`} src={source.light.url} isVideo={source.light.isVideo} themeClass="tg-theme-light-only" fit={fit} />
+              <OrbitMedia key={`dark-${source.dark.url}`} src={source.dark.url} isVideo={source.dark.isVideo} themeClass="tg-theme-dark-only" fit={fit} />
             </div>
           </div>
         )}

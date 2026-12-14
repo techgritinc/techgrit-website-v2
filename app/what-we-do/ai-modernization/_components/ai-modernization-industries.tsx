@@ -1,10 +1,9 @@
 import Image from "next/image";
 import { HomeEyebrow, tgDelay } from "@/components/ui/home-ui";
-import { ArrowUpRightIcon } from "@/components/ui/icons";
 import type { IndustriesSection } from "../_data/types";
 
-// Industries: sticky header (left) + full-width hover rows (right) on the alt background. Rows come from the
-// CMS; a row is a link when its step has `link` filled, otherwise it stays non-clickable but keeps the hover look.
+// Industries: sticky header (left) + full-width rows (right) on the alt background. Rows come from the
+// CMS; a row is a link when its step has `link` filled, otherwise it is a plain, non-clickable row.
 export function AiModernizationIndustries({ section }: { section: IndustriesSection }) {
   return (
     <section className="border-y border-border-8 bg-section-alt px-(--container-padding) py-8 lg:py-[120px]">
@@ -40,9 +39,6 @@ export function AiModernizationIndustries({ section }: { section: IndustriesSect
                   <span className="tg-am-ind-title tg-h3">{ind.name}</span>
                   <span className="tg-body-s max-w-[560px] text-secondary">{ind.description}</span>
                 </span>
-                <span className="tg-am-ind-arrow">
-                  <ArrowUpRightIcon width={24} height={24} strokeWidth={1.8} />
-                </span>
               </>
             );
             const style = tgDelay(i * 90);
@@ -51,7 +47,7 @@ export function AiModernizationIndustries({ section }: { section: IndustriesSect
                 {inner}
               </a>
             ) : (
-              <div key={ind.order} data-tg="rise" style={style} className="tg-am-ind" tabIndex={0}>
+              <div key={ind.order} data-tg="rise" style={style} className="tg-am-ind">
                 {inner}
               </div>
             );

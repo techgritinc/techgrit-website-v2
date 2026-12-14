@@ -62,6 +62,16 @@ export function AiModernizationWhy({ section }: { section: WhySection }) {
               </div>
             )
           )}
+          {section.legend && section.legend.length > 0 && (
+            <div className="relative flex flex-wrap items-center gap-5">
+              {section.legend.slice(0, 3).map((label, i) => (
+                <span key={label} className="flex items-center gap-2">
+                  <span aria-hidden="true" className={`tg-am-key tg-am-key-${i + 1} h-[10px] w-[10px] rounded-[2px]`} />
+                  <span className="tg-caption text-muted">{label}</span>
+                </span>
+              ))}
+            </div>
+          )}
         </div>
 
         {transform && (
