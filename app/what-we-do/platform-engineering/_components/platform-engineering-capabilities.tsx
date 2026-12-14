@@ -11,8 +11,9 @@ import type { Capability, CapabilitiesSection, LifecycleSection } from "../_data
 // each omitted when empty; journey tags come from the lifecycle block's step names (the lifecycle block no longer renders as
 // its own section). Roving tabindex, arrow/Home/End keys. The CMS lede ends with a stray "Capabilities" heading word, which
 // is stripped.
-// Design rule with no CMS field: which lifecycle step each of the six capabilities belongs to (capability index ->
-// lifecycle step index); applied only when there are exactly six capabilities, otherwise the position is used.
+// Design rule with no CMS field: which lifecycle step NAME each of the six capabilities belongs to (capability index ->
+// lifecycle step index); applied only when there are exactly six capabilities, otherwise the position is used. The
+// displayed step NUMBER is always the capability's own position.
 const CAPABILITY_STEP_OF = [0, 1, 2, 2, 4, 3];
 const clean = (s: string) => s.replace(/\s*Capabilities\s*$/i, "").trim();
 const stepName = (s: string) => s.replace(/^Platform\s+/i, "").trim();
@@ -66,7 +67,9 @@ export function PlatformEngineeringCapabilities({ section, lifecycle }: { sectio
   const journeyOf = (i: number) => {
     const idx = caps.length === CAPABILITY_STEP_OF.length ? CAPABILITY_STEP_OF[i] : i;
     const st = stages[idx];
-    return st ? { n: String(idx + 1).padStart(2, "0"), name: stepName(st.title) } : null;
+    // The number is the capability's own position (01-06) so no two capabilities repeat a count; the name still comes
+    // from the lifecycle step the capability belongs to (six capabilities share five lifecycle names).
+    return st ? { n: String(i + 1).padStart(2, "0"), name: stepName(st.title) } : null;
   };
 
   const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
