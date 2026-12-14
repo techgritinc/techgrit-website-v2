@@ -2279,6 +2279,10 @@
   .tg-am-tile { transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1), border-color 250ms cubic-bezier(0.4, 0, 0.2, 1); }
   .tg-am-tile:hover { transform: translateY(-4px); border-color: var(--color-border-orange-45); box-shadow: 0 16px 40px rgb(var(--tg-contrast-rgb) / 0.08); }
   [data-theme="dark"] .tg-am-tile:hover { box-shadow: 0 16px 40px rgb(var(--tg-pure-black-rgb) / 0.5); }
+  /* Scan-visual legend swatches: mapped = ink 12%, dependency hotspot = orange 45%, modernization priority = brand gradient. */
+  .tg-am-key-1 { background: rgb(var(--tg-contrast-rgb) / 0.12); }
+  .tg-am-key-2 { background: rgb(var(--tg-accent-tint-rgb) / 0.45); }
+  .tg-am-key-3 { background: var(--gradient-brand); }
   .tg-am-tile-glow { background: radial-gradient(closest-side, rgb(var(--tg-accent-tint-rgb) / 0.14), rgb(var(--tg-accent-tint-rgb) / 0)); }
   .tg-am-benefit { border-top: 1px solid var(--color-border-14); position: relative; transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1); }
   .tg-am-benefit::before { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--gradient-brand-70); transition: width 400ms cubic-bezier(0.22, 1, 0.36, 1); }
