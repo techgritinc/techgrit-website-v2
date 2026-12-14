@@ -25,6 +25,7 @@ export interface HeroSection {
   secondaryCtaLink?: string;
   image: SectionImage | null;
   chips?: string[]; // Strapi: Hero → chips (features.title); empty → the chip row is omitted
+  visualOnMobile?: boolean; // false -> the visual is not shown below 768px (no phone file in the CMS)
   visual?: HeroVisualSources | null; // Strapi: Hero → visual (desktop >= 768, mobile < 768); null until uploaded
 }
 

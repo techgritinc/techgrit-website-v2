@@ -1,6 +1,6 @@
 import { fetchCms } from "../fetcher";
 import { resolveMediaUrl } from "../../utils/media";
-import { toHeroVisual } from "../../shared/hero-visual";
+import { hasHeroVisualBand, toHeroVisual } from "../../shared/hero-visual";
 import type {
   StrapiDataAiEngineeringCtaBannerSection,
   StrapiDataAiEngineeringFaqSection,
@@ -75,6 +75,8 @@ function toHeroSection(section: StrapiDataAiEngineeringHeroSection, order: numbe
     image: toImage(section.backgroundImage),
     chips: (section.chips ?? []).map((c) => c.title?.trim() ?? "").filter(Boolean),
     visual: toHeroVisual(section.visual),
+    // No phone file uploaded -> no visual on phones (the shared mapper would otherwise borrow the tablet/desktop one).
+    visualOnMobile: hasHeroVisualBand(section.visual, "mobile"),
   };
 }
 

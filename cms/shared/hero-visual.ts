@@ -22,6 +22,16 @@ export type HeroVisualSources = { mobile: HeroVisualSource; tablet: HeroVisualSo
 // Typed as single-or-list so the site keeps working while the field's repeatable flag is being settled in Strapi.
 export type StrapiHeroVisualField = StrapiHeroVisual | StrapiHeroVisual[] | null | undefined;
 
+/** True when the CMS itself holds a file for this device size (the fallbacks below don't count). Lets a page that
+ *  wants no visual at one size (e.g. no phone animation) tell "not uploaded" from "borrowed from another size". */
+export function hasHeroVisualBand(raw: StrapiHeroVisualField, band: keyof HeroVisualSources): boolean {
+  const group = Array.isArray(raw) ? raw[0] : raw;
+  if (!group) return false;
+  const light = group[`${band}Light` as const];
+  const dark = group[`${band}Dark` as const];
+  return Boolean(light?.url || dark?.url);
+}
+
 // A theme with no file falls back to the same size's other theme; a size with no files falls back to the
 // nearest size that has one (desktop <-> tablet <-> mobile). Null when the group is empty.
 export function toHeroVisual(raw: StrapiHeroVisualField): HeroVisualSources | null {

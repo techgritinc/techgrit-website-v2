@@ -45,6 +45,7 @@ export default function HeroVisual({
   fluid = false,
   reserveAspect = "16 / 9",
   splitAt,
+  disabledBands,
 }: {
   sources: HeroVisualSources;
   band?: Band;
@@ -56,10 +57,12 @@ export default function HeroVisual({
   // `splitAt`: one pixel edge that picks the desktop file (>= edge) or the mobile file (< edge), ignoring the home bands —
   // for visuals that ship a cropped mobile composition (Data & AI Engineering: 768).
   splitAt?: number;
+  // `disabledBands`: bands that render nothing (and so download nothing), e.g. phones when the design has no phone visual.
+  disabledBands?: Band[];
 }) {
   // Server render (and the first client pass) have no band/theme, so the video mounts after hydration;
   // the box reserves the video's aspect ratio per band so nothing shifts.
-  const mounted = useSyncExternalStore(noop, () => true, () => false);
+  const mountedClient = useSyncExternalStore(noop, () => true, () => false);
   const theme = useSyncExternalStore(subscribeTheme, getTheme, () => "light" as const);
   const liveBand = useSyncExternalStore(subscribeBand, getBand, () => "desktop" as Band);
   const splitQuery = splitAt ? `(min-width: ${splitAt}px)` : null;
@@ -78,6 +81,7 @@ export default function HeroVisual({
     () => "desktop" as Band,
   );
   const band = pinnedBand ?? (splitQuery ? splitBand : liveBand);
+  const mounted = mountedClient && !disabledBands?.includes(band);
   const [reduced, setReduced] = useState(false);
   // The CSS aspect per band reserves space before load; once a file loads its own ratio wins, so a
   // fallback or a re-exported asset never leaves empty space under the card.

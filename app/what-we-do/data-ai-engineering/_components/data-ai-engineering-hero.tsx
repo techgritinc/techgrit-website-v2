@@ -9,7 +9,9 @@ import type { HeroSection } from "../_data/types";
 // CMS re-file, content B1): pill = badgeLabel, headline = title with `highlightTitle` in gradient (inline), lede =
 // subtitle. The secondary CTA and the five capability chips come only from the CMS and are omitted when empty.
 // The "Sources → Trusted data platform → Intelligence" pipeline ships as a designer-supplied GIF/video (Hero → visual):
-// desktop files from 768px, the cropped mobile composition below. The box is only rendered once the asset exists.
+// desktop files from 768px; below that the cropped mobile files are used only if the CMS has them (no phone file -> no
+// visual on phones, so the shared mapper's nearest-size fallback never shows the wide desktop file in the phone box).
+// The box is only rendered once the asset exists.
 function splitHeadline(title: string, highlight: string) {
   const h = highlight.trim().replace(/[.\s]+$/, "");
   const i = h ? title.toLowerCase().indexOf(h.toLowerCase()) : -1;
@@ -76,9 +78,9 @@ export function DataAiEngineeringHero({ data }: { data: HeroSection }) {
       </div>
 
       {data.visual && (
-        <div className="tg-dai-hero-visual relative z-[1] h-[520px] w-[588px] shrink-0 [@media(max-width:767px)]:h-[458px] [@media(max-width:767px)]:w-[329px]" aria-hidden="true">
+        <div className={`tg-dai-hero-visual relative z-[1] h-[520px] w-[588px] shrink-0 [@media(max-width:767px)]:h-[458px] [@media(max-width:767px)]:w-[329px] ${data.visualOnMobile ? "" : "[@media(max-width:767px)]:hidden"}`} aria-hidden="true">
           <div data-tg="fade" data-load="" className="relative size-full">
-            <HeroVisual sources={data.visual} splitAt={768} boxClassName="relative size-full" />
+            <HeroVisual sources={data.visual} splitAt={768} disabledBands={data.visualOnMobile ? undefined : ["mobile"]} boxClassName="relative size-full" />
           </div>
         </div>
       )}
