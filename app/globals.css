@@ -2683,6 +2683,9 @@
   .tg-hcell-own:hover { background-image: var(--gradient-brand-70); }
   .tg-hcell-own h3 { color: var(--color-badge-text); }
   .tg-hcell-own p { color: var(--color-badge-text-78); }
+  /* Orbit AI "One Integrated Path" result cell: the statement is white on the gradient in both themes (the label stays dark). Scoped with its own class so the
+     shared .tg-hcell-own (Discovery Sprints deliverables cell) keeps its dark text. */
+  .tg-hcell-own.tg-hcell-result p { color: rgb(var(--tg-pure-white-rgb)); }
 
   /* Journey (design: S7 Journey + am.css S4 lifecycle): track line across the four columns, nodes light up with scroll. */
   .tg-jline { position: absolute; left: 28px; top: 28px; height: 2px; width: calc((100% + 24px) * 0.75); background: var(--color-border); }
