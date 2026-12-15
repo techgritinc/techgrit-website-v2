@@ -3,7 +3,7 @@
 import { useEffect, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import SectionHeader from "@/components/ui/SectionHeader";
-import { ArrowForwardIcon, ArrowsClockwiseIcon } from "@/components/ui/icons";
+import { ArrowForwardIcon, ArrowUpRightIcon, ArrowsClockwiseIcon } from "@/components/ui/icons";
 
 export type StepItem = {
   tab: string;
@@ -53,6 +53,7 @@ export default function Stepper({
   plainFoot,
   loopNote,
   tallPanel,
+  upRightRest,
 }: {
   id?: string;
   eyebrow?: string;
@@ -70,6 +71,8 @@ export default function Stepper({
   loopNote?: string;
   /** Detail panel keeps a 604px minimum height from lg so it does not jump between steps (Orbit AI layers). */
   tallPanel?: boolean;
+  /** How We Work (design: Models/Cover/Layers): unselected tab cards show an up-right arrow, the selected one a right arrow. Industries keeps right throughout. */
+  upRightRest?: boolean;
 }) {
   const last = items.length - 1;
   const [active, setActive] = useState(0);
@@ -217,7 +220,11 @@ export default function Stepper({
                           {step.kicker && <span className="tg-step-kick">{step.kicker}</span>}
                           <span className="tg-step-title">{step.tab}</span>
                         </span>
-                        <ArrowForwardIcon className="tg-step-go" width={20} height={20} fill={on ? "var(--color-badge-text)" : "url(#tg-grad-deep)"} />
+                        {upRightRest && !on ? (
+                          <ArrowUpRightIcon className="tg-step-go" width={20} height={20} fill="url(#tg-grad-deep)" />
+                        ) : (
+                          <ArrowForwardIcon className="tg-step-go" width={20} height={20} fill={on ? "var(--color-badge-text)" : "url(#tg-grad-deep)"} />
+                        )}
                       </span>
                     </span>
                   </button>

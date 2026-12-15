@@ -36,7 +36,7 @@ export function OrbitAiPath({ section }: { section: IntegratedPathSection }) {
             </div>
           ))}
           {section.resultText && (
-            <div className="tg-hcell tg-hcell-own tg-on-orange tg-rv" style={rv(300 + section.features.length * 80)}>
+            <div className="tg-hcell tg-hcell-own tg-hcell-result tg-on-orange tg-rv" style={rv(300 + section.features.length * 80)}>
               <SparkleIcon width={32} height={32} fill="var(--color-badge-text)" />
               {section.resultLabel && <span className="tg-eyebrow block text-badge-text-75">{section.resultLabel}</span>}
               <p className="m-0 text-[22px] leading-[30px] font-semibold">{section.resultText}</p>

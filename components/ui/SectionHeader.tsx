@@ -8,6 +8,8 @@ export default function SectionHeader({
   lede,
   id,
   wide = false,
+  stacked = false,
+  centered = false,
   extra,
 }: {
   eyebrow?: string;
@@ -15,12 +17,16 @@ export default function SectionHeader({
   lede?: string;
   id?: string;
   wide?: boolean;
+  /** Keep the mobile/tablet layout at every width: the lede stays directly under the title instead of beside it from lg. */
+  stacked?: boolean;
+  /** Centre the eyebrow, title and lede (use with `stacked`). */
+  centered?: boolean;
   /** Optional node rendered under the lede (e.g. a text link). */
   extra?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:gap-20">
-      <div className={`flex min-w-0 flex-col gap-3 lg:gap-5 ${wide ? "lg:flex-[1.5]" : "flex-1"}`}>
+    <div className={`flex flex-col gap-4 ${stacked ? "" : "lg:flex-row lg:items-end lg:gap-20"} ${centered ? "items-center text-center" : ""}`}>
+      <div className={`flex min-w-0 flex-col gap-3 lg:gap-5 ${wide ? "lg:flex-[1.5]" : "flex-1"} ${centered ? "items-center" : ""}`}>
         {eyebrow && (
           <p data-tg="rise-sm" className="tg-eyebrow tg-grad-text m-0">
             {eyebrow}
@@ -38,7 +44,7 @@ export default function SectionHeader({
         )}
       </div>
       {lede && (
-        <div className="flex min-w-0 flex-1 flex-col gap-4 lg:gap-6">
+        <div className={`flex min-w-0 flex-1 flex-col gap-4 lg:gap-6 ${stacked ? "max-w-[880px]" : ""} ${centered ? "items-center" : ""}`}>
           <p
             data-tg="rise"
             style={{ ["--tg-d" as string]: "160ms" }}

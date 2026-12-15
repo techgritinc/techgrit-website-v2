@@ -19,10 +19,12 @@ export function DiscoverySprintsPhaseZero({ section }: { section: PhaseZeroSecti
   const body = paras(section.subtitle);
 
   return (
-    <section className="tg-band scroll-mt-24 px-(--container-padding) py-[32px] lg:py-[120px]">
-      <SectionHeader eyebrow={eyebrow} title={section.title} lede={body[0]} wide />
+    <section className="scroll-mt-24 px-(--container-padding) py-[32px] lg:py-[120px]">
+      {/* The first CMS paragraph is part of the same sub-title as the ones below it, so it stays under the title at every width
+          (the mobile/tablet layout) instead of moving beside it from lg; the whole block is centred. */}
+      <SectionHeader eyebrow={eyebrow} title={section.title} lede={body[0]} wide stacked centered />
       {body.length > 1 && (
-        <div className="mt-8 flex max-w-[880px] flex-col gap-4">
+        <div className="mx-auto mt-8 flex max-w-[880px] flex-col gap-4 text-center">
           {body.slice(1).map((p, i) => (
             <p key={i} data-tg="rise" style={{ ["--tg-d" as string]: `${i * 60}ms` }} className="m-0 text-body-fluid leading-[1.55] text-secondary">
               {p}

@@ -39,7 +39,7 @@ export function DiscoverySprintsHero({ data, caps, journey }: { data: HeroSectio
                     <span className="tg-node !h-9 !w-9 !text-[13px]">{pad(i + 1)}</span>
                     <span className="flex min-w-0 flex-col">
                       <b className="text-[18px] leading-6 font-semibold text-primary">{s.title}</b>
-                      <span className="line-clamp-1 text-base leading-6 text-secondary">{s.subtitle}</span>
+                      <span className="tg-body-s line-clamp-1 text-secondary">{s.subtitle}</span>
                     </span>
                   </li>
                 ))}

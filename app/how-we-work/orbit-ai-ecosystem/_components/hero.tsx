@@ -26,11 +26,16 @@ export function OrbitAiHero({ data, path }: { data: HeroSection; path?: Integrat
       lede={data.subtitle}
       aside={
         data.visual ? (
-          // CMS Hero Visual: a file per device size and theme (decorative). The file follows this page's layout: mobile < 768, tablet 768-1279,
-          // desktop from 1280 (the side-by-side edge). It fills the design's square diagram box (max 460) and is contained, never cropped or scaled up.
-          // Zoomed 15% (scale-[1.15]) so the artwork reads larger than its letterboxed fit; clipped below xl so it never widens the page.
-          <div className="relative aspect-square w-full max-xl:overflow-hidden" aria-hidden="true">
-            <div className="size-full origin-center scale-[1.15]">
+          // CMS Hero Visual: a file per device size and theme (decorative), in the design's square diagram box (max 460).
+          // The files are drawn small inside their frames (and the wide ones off-centre), so contain-fitting shrinks the
+          // orbit. The media is zoomed and nudged so its OUTER RING matches the design's: 84% of the box (`inset: 8%`),
+          // centred. Measured from the delivered WebM frames; the file is picked by HeroVisual's bands, so phones
+          // (< 480px, 720×714 file) and everything wider (1168×942 files) each get their own zoom:
+          //   zoom = 0.84 × longer frame side ÷ ring diameter · shift = zoom × (ring centre − frame centre) ÷ longer side.
+          // Pills that swing past the ring spill outside the box, as in the design; the body clips any page overflow.
+          // Re-measure if the files are re-exported.
+          <div className="relative aspect-square w-full" aria-hidden="true">
+            <div className="size-full origin-center [--tx:-4.086%] [--ty:0.054%] [--z:1.2725] [scale:var(--z)] [translate:var(--tx)_var(--ty)] max-[479px]:[--tx:0.077%] max-[479px]:[--ty:0.077%] max-[479px]:[--z:1.1097]">
               <HeroVisual sources={data.visual} boxClassName="relative size-full" />
             </div>
           </div>

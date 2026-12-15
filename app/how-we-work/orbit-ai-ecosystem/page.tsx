@@ -47,6 +47,7 @@ export default async function OrbitAiPage() {
           case "capabilities":
             return (
               <Stepper
+                upRightRest
                 key={section.order}
                 id="layers"
                 alt
