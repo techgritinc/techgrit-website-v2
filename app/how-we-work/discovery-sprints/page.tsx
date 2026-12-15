@@ -55,6 +55,7 @@ export default async function DiscoverySprintsPage() {
           case "capabilities":
             return (
               <Stepper
+                upRightRest
                 key={section.order}
                 id="cover"
                 alt

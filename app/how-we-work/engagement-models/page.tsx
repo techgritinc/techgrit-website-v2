@@ -40,6 +40,7 @@ export default async function EngagementModelsPage() {
           case "capabilities":
             return (
               <Stepper
+                upRightRest
                 key={section.order}
                 id="models"
                 alt
