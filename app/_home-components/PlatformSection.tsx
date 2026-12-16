@@ -2,7 +2,8 @@
 
 import { useState, useSyncExternalStore, type CSSProperties } from "react";
 import Image from "next/image";
-import type { DeliveryEngineData, OrbitVisual } from "@/cms/api/home/delivery-engine";
+import type { DeliveryEngineData, OrbitAsset, OrbitVisual } from "@/cms/api/home/delivery-engine";
+import { isAppleWebKit } from "@/cms/shared/hero-visual";
 import { HomeEyebrow, tgDelay } from "@/components/ui/home-ui";
 
 // S3 · Meet OrbitAI (design: app/_home-light/OrbitAI.tsx). Left: copy + the OrbitAI animation, which ships as
@@ -23,6 +24,8 @@ function subscribeBand(onChange: () => void) {
 }
 const getBand = (): Band => BANDS.find(([q]) => window.matchMedia(q).matches)?.[1] ?? "mobile";
 
+const noopSubscribe = () => () => {};
+
 const DESIGN_RING = 416 / 448;
 const RING: Record<Band, { d: number; cx: number; cy: number }> = {
   mobile: { d: 603 / 950, cx: 390.5 / 950, cy: 473.5 / 950 },
@@ -36,9 +39,13 @@ function ringFit(band: Band): CSSProperties {
 }
 
 /** One theme's animation, shown only while that theme is active. */
-function OrbitMedia({ src, isVideo, themeClass, fit }: { src: string; isVideo: boolean; themeClass: string; fit: CSSProperties }) {
-  return isVideo ? (
-    <video src={src} autoPlay muted loop playsInline style={fit} className={`${themeClass} pointer-events-none absolute max-w-none object-contain`} />
+function OrbitMedia({ asset, apple, themeClass, fit }: { asset: OrbitAsset; apple: boolean; themeClass: string; fit: CSSProperties }) {
+  // Safari/iOS drops the WebM's alpha, so it plays the HEVC-with-alpha file when the CMS has one. Keyed by src so the
+  // switch from the server-rendered WebM to the HEVC (after hydration) mounts a fresh video element.
+  const useHevc = apple && Boolean(asset.hevcUrl);
+  const src = useHevc ? asset.hevcUrl! : asset.url;
+  return asset.isVideo || useHevc ? (
+    <video key={src} src={src} autoPlay muted loop playsInline style={fit} className={`${themeClass} pointer-events-none absolute max-w-none object-contain`} />
   ) : (
     <Image src={src} alt="" width={448} height={448} unoptimized style={fit} className={`${themeClass} pointer-events-none absolute max-w-none object-contain`} />
   );
@@ -48,6 +55,7 @@ export default function PlatformSection({ data }: { data: DeliveryEngineData }) 
   const [active, setActive] = useState(0);
   // Server render and the first client pass use the desktop file; the real band applies after hydration.
   const band = useSyncExternalStore(subscribeBand, getBand, () => "desktop" as Band);
+  const apple = useSyncExternalStore(noopSubscribe, isAppleWebKit, () => false);
   const source = data.visual?.[band];
   const fit = ringFit(band);
 
@@ -75,8 +83,8 @@ export default function PlatformSection({ data }: { data: DeliveryEngineData }) 
         {source && (
           <div data-tg="settle" className="mt-2 flex w-full justify-center lg:justify-start" aria-hidden="true">
             <div className="relative aspect-square w-full max-w-[448px]">
-              <OrbitMedia key={`light-${source.light.url}`} src={source.light.url} isVideo={source.light.isVideo} themeClass="tg-theme-light-only" fit={fit} />
-              <OrbitMedia key={`dark-${source.dark.url}`} src={source.dark.url} isVideo={source.dark.isVideo} themeClass="tg-theme-dark-only" fit={fit} />
+              <OrbitMedia key={`light-${source.light.url}`} asset={source.light} apple={apple} themeClass="tg-theme-light-only" fit={fit} />
+              <OrbitMedia key={`dark-${source.dark.url}`} asset={source.dark} apple={apple} themeClass="tg-theme-dark-only" fit={fit} />
             </div>
           </div>
         )}
