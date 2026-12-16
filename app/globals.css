@@ -2206,14 +2206,17 @@
   .tg-marquee:hover .tg-marquee-track { animation-play-state: paused; }
   .tg-marquee-track > * { flex: none; }
   @keyframes tghomemarquee { to { transform: translateX(calc(-50% - 12px)); } }
-  .tg-client-logo { opacity: 0.55; filter: grayscale(1) contrast(1.15); transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1), filter 200ms cubic-bezier(0.4, 0, 0.2, 1); }
+  /* Light: no contrast() — the CMS logos have opaque white backgrounds, and contrast(1.15) lifts that white to 107.5%,
+     which iPhone Safari draws brighter than the page's white on HDR displays (a visible white box behind each logo).
+     grayscale() alone keeps the white at exactly the page white. */
+  .tg-client-logo { opacity: 0.55; filter: grayscale(1); transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1), filter 200ms cubic-bezier(0.4, 0, 0.2, 1); }
   .tg-client-logo:hover { opacity: 1; filter: none; }
-  /* Dark: CMS logos have opaque white backgrounds (no transparent PNGs), so the design's white-silhouette filter
-     would turn each whole image into a grey block. Invert instead (white background -> black, dark logo -> light)
-     and screen-blend the strip so black drops out against the page. The section carries the page colour as its
-     own background because an ancestor layer is transparent and would otherwise isolate the blend. */
-  [data-theme="dark"] .tg-client-logo { filter: grayscale(1) invert(1) contrast(1.15); opacity: 0.6; }
-  [data-theme="dark"] .tg-marquee { mix-blend-mode: screen; }
+  /* Dark: the same opaque white backgrounds must disappear into the dark page. A partial invert maps white onto the
+     dark page colour itself (1 - 0.957 = 0.043 ≈ #0B0B0C, dark --tg-bg-page) and dark logo marks onto light grey, so
+     no blend mode is needed. (The old invert(1) contrast(1.15) + mix-blend-mode: screen pushed the white below black;
+     iPhone Safari does not clamp filter output, so it showed as a black box behind each logo.) Keep every value in
+     0–1 range, and update 0.957 if the dark page colour changes. */
+  [data-theme="dark"] .tg-client-logo { filter: grayscale(1) invert(0.957); opacity: 0.6; }
   [data-theme="dark"] .tg-client-logo:hover { opacity: 1; }
 
   /* ---- S3 OrbitAI (animation is a CMS asset; rows only) ---- */
