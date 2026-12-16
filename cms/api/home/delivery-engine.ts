@@ -38,6 +38,12 @@ export type StrapiOrbitVisual = {
   tabletDark?: StrapiMedia | null;
   desktopLight?: StrapiMedia | null;
   desktopDark?: StrapiMedia | null;
+  iMobileLight?: StrapiMedia | null;
+  iMobileDark?: StrapiMedia | null;
+  iTabletLight?: StrapiMedia | null;
+  iTabletDark?: StrapiMedia | null;
+  iDesktopLight?: StrapiMedia | null;
+  iDesktopDark?: StrapiMedia | null;
 };
 
 export type StrapiDeliveryEngineSection = {
@@ -90,7 +96,7 @@ const PIPELINE_PALETTE = [
 ];
 
 /** One animation file; GIF/WebP/PNG render as an image, video mimes as a looping <video>. */
-export type OrbitAsset = { url: string; isVideo: boolean };
+export type OrbitAsset = { url: string; isVideo: boolean; hevcUrl?: string };
 /** One file per theme for a device size. */
 export type OrbitSource = { light: OrbitAsset; dark: OrbitAsset };
 /** Orbit AI animation, one source per device size. */
@@ -110,9 +116,16 @@ function toOrbitVisual(section: StrapiDeliveryEngineSection): OrbitVisual | null
     const d = toOrbitAsset(dark);
     return l || d ? { light: (l ?? d)!, dark: (d ?? l)! } : null;
   };
-  const mobile = pair(group?.mobileLight, group?.mobileDark);
-  const tablet = pair(group?.tabletLight, group?.tabletDark);
-  const desktop = pair(group?.desktopLight, group?.desktopDark);
+  // Each HEVC twin rides on its own size and theme only; a missing one leaves that theme on its WebM/GIF
+  // (never the other theme's HEVC, which would play the wrong theme's artwork).
+  const withHevc = (base: OrbitSource | null, light: StrapiMedia | null | undefined, dark: StrapiMedia | null | undefined) =>
+    base && {
+      light: { ...base.light, hevcUrl: toOrbitAsset(light)?.url },
+      dark: { ...base.dark, hevcUrl: toOrbitAsset(dark)?.url },
+    };
+  const mobile = withHevc(pair(group?.mobileLight, group?.mobileDark), group?.iMobileLight, group?.iMobileDark);
+  const tablet = withHevc(pair(group?.tabletLight, group?.tabletDark), group?.iTabletLight, group?.iTabletDark);
+  const desktop = withHevc(pair(group?.desktopLight, group?.desktopDark), group?.iDesktopLight, group?.iDesktopDark);
   const any = desktop ?? tablet ?? mobile;
   if (!any) return null;
   return {

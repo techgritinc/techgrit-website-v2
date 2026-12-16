@@ -12,10 +12,26 @@ export type StrapiHeroVisual = {
   tabletDark?: MediaRef | null;
   desktopLight?: MediaRef | null;
   desktopDark?: MediaRef | null;
+  // HEVC-with-alpha twins of the six files above (Safari/iOS only; other browsers keep the WebM/GIF).
+  iMobileLight?: MediaRef | null;
+  iMobileDark?: MediaRef | null;
+  iTabletLight?: MediaRef | null;
+  iTabletDark?: MediaRef | null;
+  iDesktopLight?: MediaRef | null;
+  iDesktopDark?: MediaRef | null;
 };
 
-/** One file per theme for a device size. */
-export type HeroVisualSource = { light: string; dark: string };
+/** One file per theme for a device size. `lightHevc`/`darkHevc` are the HEVC-with-alpha versions, when uploaded. */
+export type HeroVisualSource = { light: string; dark: string; lightHevc?: string; darkHevc?: string };
+
+/** Safari and every iOS browser (WebKit) drop the alpha channel of a VP9 WebM but play HEVC-with-alpha. */
+export const isAppleWebKit = () => /apple/i.test(navigator.vendor);
+
+/** The file to play for a theme: the HEVC one on Apple WebKit when uploaded, otherwise the regular file. */
+export function pickVisualSrc(source: HeroVisualSource, theme: "light" | "dark", apple: boolean): string {
+  const hevc = theme === "dark" ? source.darkHevc : source.lightHevc;
+  return apple && hevc ? hevc : source[theme];
+}
 /** Hero animated visual, one source per device size (phone / tablet / desktop card widths). */
 export type HeroVisualSources = { mobile: HeroVisualSource; tablet: HeroVisualSource; desktop: HeroVisualSource };
 
@@ -43,9 +59,13 @@ export function toHeroVisual(raw: StrapiHeroVisualField): HeroVisualSources | nu
     const d = url(dark);
     return l || d ? { light: (l ?? d)!, dark: (d ?? l)! } : null;
   };
-  const mobile = pair(group.mobileLight, group.mobileDark);
-  const tablet = pair(group.tabletLight, group.tabletDark);
-  const desktop = pair(group.desktopLight, group.desktopDark);
+  // Each HEVC file is attached only to its own size and theme; a missing one leaves that theme on its WebM/GIF
+  // (never the other theme's HEVC, which would play the wrong theme's artwork).
+  const withHevc = (base: HeroVisualSource | null, light: MediaRef | null | undefined, dark: MediaRef | null | undefined) =>
+    base && { ...base, lightHevc: url(light) ?? undefined, darkHevc: url(dark) ?? undefined };
+  const mobile = withHevc(pair(group.mobileLight, group.mobileDark), group.iMobileLight, group.iMobileDark);
+  const tablet = withHevc(pair(group.tabletLight, group.tabletDark), group.iTabletLight, group.iTabletDark);
+  const desktop = withHevc(pair(group.desktopLight, group.desktopDark), group.iDesktopLight, group.iDesktopDark);
   const any = desktop ?? tablet ?? mobile;
   if (!any) return null;
   return {

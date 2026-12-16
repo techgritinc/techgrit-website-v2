@@ -1,11 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
-import type { HeroVisualSources } from "@/cms/shared/hero-visual";
-
-// Hero right-hand visual: the designer-supplied animated engagement tracker, delivered as transparent
-// WebM videos (one per breakpoint band and theme). It plays once and holds on its last frame, like
-// the design's tracker. Decorative (the parent is aria-hidden).
+import { isAppleWebKit, pickVisualSrc, type HeroVisualSources } from "@/cms/shared/hero-visual";
 
 type Band = keyof HeroVisualSources;
 
@@ -100,7 +96,9 @@ export default function HeroVisual({
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  const src = sources[band][theme];
+  // Safari/iOS plays the HEVC-with-alpha file when the CMS has one (it ignores the WebM's alpha).
+  const apple = useSyncExternalStore(noop, isAppleWebKit, () => false);
+  const src = pickVisualSrc(sources[band], theme, apple);
 
   return (
     <div
