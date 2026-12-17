@@ -18,11 +18,11 @@ function StatValue({ value }: { value: string }) {
 export function StatsStrip({ stats }: { stats: Stat[] }) {
   if (!stats.length) return null;
   return (
-    <dl className="m-0 grid w-full max-w-[560px] grid-cols-2 gap-x-8 gap-y-5 border-t border-border pt-6 sm:grid-cols-4">
+    <dl className="m-0 grid w-full max-w-[560px] grid-cols-2 gap-x-8 gap-y-5 border-t border-border pt-6 sm:grid-cols-[repeat(4,minmax(min-content,1fr))]">
       {stats.map((s, i) => (
         <div key={`${s.label}-${i}`} className="flex min-w-0 flex-col gap-1">
           <dt className="tg-caption order-2 text-secondary">{s.label}</dt>
-          <dd className="tg-grad-text m-0 text-[30px] leading-9 font-semibold tracking-[-0.5px]">
+          <dd className="tg-grad-text m-0 w-fit whitespace-nowrap text-[30px] leading-9 font-semibold tracking-[-0.5px]">
             <StatValue value={s.value} />
           </dd>
         </div>
