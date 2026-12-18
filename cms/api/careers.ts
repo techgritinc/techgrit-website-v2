@@ -1,14 +1,12 @@
 import { cache } from "react";
 import { fetchCms } from "./fetcher";
-import { buildGalleryItems } from "./home/culture-gallery";
+import type { CultureGalleryImage } from "./home/culture-gallery";
 import { pickMediaAsset, resolveMediaUrl } from "../utils/media";
 import { parseYouTubeId } from "../utils/youtube";
 import { mapCtaBanner, mapSectionIcon, mapStatistics } from "../shared/reusable-sections";
 import type {
-  AccentKey,
   ApplicationFormContent,
   Benefit,
-  BenefitIconName,
   CareersHeroContent,
   CareersPageContent,
   CollageImage,
@@ -42,19 +40,6 @@ const CAREERS_ENDPOINT =
   "&populate[sections][on][page-reusable-sections.culture-gallery][populate][image]=true" +
   "&populate[sections][on][page-reusable-sections.culture-gallery][populate][videoLinks][populate]=thumbnail" +
   "&populate[sections][on][page-reusable-sections.cta-banner][populate]=true";
-
-// The CMS's "page-reusable-sections.service-detail" component has no color/accent field —
-// each benefit's accent chip color and local-fallback glyph are derived from its position,
-// matching the fixed 6-benefit order the design always renders in.
-const BENEFIT_ICON_NAME_BY_INDEX: BenefitIconName[] =
-  ["lightning", "book", "home", "heart", "barChart", "users"];
-
-// The CMS's job categories have no accent-color field — each role's status-dot color is
-// derived from `job_category.slug`. A category slug the CMS team hasn't wired a color for
-// yet falls back to "orange".
-const ACCENT_BY_CATEGORY_SLUG: Record<string, AccentKey> = {
-  engineering: "orange", design: "yellow", quality: "teal", product: "blue",
-};
 
 // The CMS's "FullTime"/"PartTime"-style enum has no space/hyphen formatting. An
 // unrecognized value is passed through as-is rather than guessed at.
@@ -99,14 +84,15 @@ function mapCareersHero(cms: StrapiHeroSection): CareersHeroContent {
     // primaryBtnLink is currently null in the CMS — flagged to the CMS team; the in-page
     // anchor is the only destination this CTA has ever had.
     primaryCta: { label: cms.primaryBtnLabel, href: cms.primaryBtnLink ?? "#roles" },
+    // secondaryBtnLink is null in the CMS today; the in-page gallery anchor is its default target.
+    secondaryCta: { label: cms.secondaryBtnLabel ?? "", href: cms.secondaryBtnLink ?? "#life" },
     images: images as [CollageImage, CollageImage, CollageImage, CollageImage],
   };
 }
 
 function mapCareersBenefits(cms: StrapiServiceDetailSection): Benefit[] {
-  return cms.approachSteps.map((step, index) => ({
+  return cms.approachSteps.map((step) => ({
     icon: mapSectionIcon(step.icon),
-    iconName: BENEFIT_ICON_NAME_BY_INDEX[index] ?? "lightning",
     title: step.title,
     description: step.subtitle ?? "",
   }));
@@ -132,7 +118,6 @@ function mapCareersRoles(cms: StrapiJobsSection): OpenRole[] {
       department: job.job_category.slug,
       location: job.workmode,
       type: JOB_TYPE_LABELS[job.jobType] ?? job.jobType,
-      accent: ACCENT_BY_CATEGORY_SLUG[job.job_category.slug] ?? "orange",
       ctaLabel: job.ctaLabel,
       ctaLink: job.ctaLink,
       locationIcon: mapSectionIcon(job.locationIcon),
@@ -140,24 +125,57 @@ function mapCareersRoles(cms: StrapiJobsSection): OpenRole[] {
     }));
 }
 
+// Life at TechGrit gallery: photos from the CultureGallery block in CMS order, and the video comes from the
+// block's YouTube `videoLinks` only (uploaded video files are not used here). The first link takes the slot
+// where the first uploaded video sat in the media list (so it keeps its design position); further links, or a
+// link with no video slot, go last.
+function buildCareersGalleryItems(cms: StrapiCultureGallerySection): CultureGalleryImage[] {
+  const links: CultureGalleryImage[] = (cms.videoLinks ?? []).flatMap((link) => {
+    const youtubeId = parseYouTubeId(link.url);
+    return youtubeId
+      ? [{
+          id: `link-${link.id}`,
+          src: null,
+          alt: link.label ?? "",
+          type: "video" as const,
+          youtubeId,
+          thumbnailUrl: link.thumbnail ? resolveMediaUrl(link.thumbnail.url) : null,
+        }]
+      : [];
+  });
+  const items: CultureGalleryImage[] = [];
+  let slotted = false;
+  for (const media of cms.image ?? []) {
+    if (media.mime?.startsWith("video/")) {
+      if (!slotted && links.length > 0) {
+        items.push(links[0]);
+        slotted = true;
+      }
+      continue;
+    }
+    items.push({
+      id: String(media.url),
+      src: resolveMediaUrl(pickMediaAsset(media, ["medium", "small"]).url),
+      alt: media.alternativeText ?? "",
+      type: "image",
+    });
+  }
+  return [...items, ...links.slice(slotted ? 1 : 0)];
+}
+
 function mapCareersCultureGallery(cms: StrapiCultureGallerySection) {
   return {
     eyebrow: cms.badgeLabel,
     heading: cms.title,
     description: cms.subtitle,
-    images: buildGalleryItems(cms),
+    images: buildCareersGalleryItems(cms),
   };
 }
 
-// `.split(headingHighlight)` in CareersCta.tsx would badly corrupt the heading if this fell
-// back to "" (`.split("")` splits on every character) — falls back to the known intended
-// highlight text instead. Flagged to the CMS team: `highlightTitle` is currently null.
 function mapCareersCta(cms: StrapiCareersCtaBannerSection) {
   const fields = mapCtaBanner(cms);
   return {
     heading: fields.title,
-    headingHighlight:
-      cms.highlightTitle && fields.title.includes(cms.highlightTitle) ? cms.highlightTitle : "exact role?",
     copy: fields.description,
     ctaLabel: fields.primaryCtaLabel,
     ctaLink: fields.primaryCtaLink,

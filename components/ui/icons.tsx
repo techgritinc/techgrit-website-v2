@@ -65,8 +65,9 @@ export function HamburgerIcon(props: IconProps) {
 
 export function LinkedInIcon(props: IconProps) {
   return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
-      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 18.34V9.93H5.56v8.41h2.78zM6.95 8.69a1.61 1.61 0 1 0 0-3.22 1.61 1.61 0 0 0 0 3.22zM18.44 18.34v-4.61c0-2.47-1.32-3.62-3.08-3.62a2.66 2.66 0 0 0-2.41 1.32V9.93h-2.78v8.41h2.78v-4.42c0-1.17.22-2.3 1.67-2.3 1.43 0 1.45 1.34 1.45 2.38v4.34h2.7z" />
+    // Outlined Phosphor "LinkedinLogo" (regular weight), as in the design's author cards.
+    <svg width="17" height="17" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z" />
     </svg>
   );
 }
@@ -1420,20 +1421,9 @@ export function FinTechBankIcon(props: IconProps) {
  * Outline, currentColor, Phosphor-regular proportions per Figma SG 17. */
 export function SunIcon(props: IconProps) {
   return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <circle cx="12" cy="12" r="4.5" />
-      <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4" />
+    <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" {...props}>
+      {/* Phosphor "sun" (regular) outlines, as used by the design's theme toggle */}
+      <path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z" />
     </svg>
   );
 }
@@ -1441,9 +1431,36 @@ export function SunIcon(props: IconProps) {
 /** Theme toggle — shown while the light theme is active (click switches to dark). */
 export function MoonIcon(props: IconProps) {
   return (
+    <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" {...props}>
+      {/* Phosphor "moon" (regular) outlines, as used by the design's theme toggle */}
+      <path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z" />
+    </svg>
+  );
+}
+
+/** Menu-close "X" (bold) and right arrow (regular), Phosphor outlines as used by the design's header. */
+export function CloseBoldIcon(props: IconProps) {
+  return (
+    <svg width="26" height="26" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z" />
+    </svg>
+  );
+}
+
+export function ArrowRightRegularIcon(props: IconProps) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" />
+    </svg>
+  );
+}
+
+/** Live / broadcast glyph (announcement-strip pill). */
+export function BroadcastIcon(props: IconProps) {
+  return (
     <svg
-      width="20"
-      height="20"
+      width="16"
+      height="16"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -1453,7 +1470,226 @@ export function MoonIcon(props: IconProps) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
+      <circle cx="12" cy="12" r="2" />
+      <path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5" />
+    </svg>
+  );
+}
+
+/* v2 Contact glyphs — Phosphor path data (256 grid) inlined; no icon-library dependency.
+ * Sparkle/CheckCircleFill take `fill="url(#tg-grad-deep)"` (GradientDefs) for the gradient tone. */
+export function SparkleIcon({ width = 16, height = 16, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z" />
+    </svg>
+  );
+}
+
+export function CheckCircleFillIcon({ width = 44, height = 44, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z" />
+    </svg>
+  );
+}
+
+/** Phosphor "warning-circle" (fill) — "Who you are" situation marker (About). */
+export function WarningCircleIcon({ width = 24, height = 24, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-8,56a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm8,104a12,12,0,1,1,12-12A12,12,0,0,1,128,184Z" />
+    </svg>
+  );
+}
+
+/** Phosphor "question" (fill) — "Who you are" concern marker (About). */
+export function QuestionIcon({ width = 24, height = 24, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,168a12,12,0,1,1,12-12A12,12,0,0,1,128,192Zm8-48.72v.72a8,8,0,0,1-16,0v-8a8,8,0,0,1,8-8c13.23,0,24-9,24-20s-10.77-20-24-20-24,9-24,20v4a8,8,0,0,1-16,0v-4c0-19.85,17.94-36,40-36s40,16.15,40,36C168,125.38,154.24,139.93,136,143.28Z" />
+    </svg>
+  );
+}
+
+/** Phosphor "arrow-left" (regular) — back links (Insights articles). */
+export function ArrowLeftIcon({ width = 16, height = 16, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z" />
+    </svg>
+  );
+}
+
+/** Phosphor "arrow-right" (regular) — the v2 button/text-link arrow. */
+export function ArrowForwardIcon({ width = 16, height = 16, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" />
+    </svg>
+  );
+}
+
+/** Phosphor "arrow-up-right" (regular) — external-link text CTA. */
+export function ArrowUpRightIcon({ width = 16, height = 16, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" />
+    </svg>
+  );
+}
+
+/** Phosphor "seal-check" (regular) — v2 feature-tile badge glyph (How We Work bento). */
+export function SealCheckIcon({ width = 32, height = 32, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.15,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.15,214.31,142.11ZM173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34Z" />
+    </svg>
+  );
+}
+
+/** Phosphor "check" (bold) — v2 "ideal for" tile tick. */
+export function CheckBoldIcon({ width = 20, height = 20, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" />
+    </svg>
+  );
+}
+
+/** Phosphor "check-circle" (regular) — v2 deliverables closing-cell glyph. */
+export function CheckCircleRegularIcon({ width = 32, height = 32, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z" />
+    </svg>
+  );
+}
+
+/** Phosphor "compass" (regular) — v2 How We Work blueprint-panel glyph. */
+export function CompassIcon({ width = 24, height = 24, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM172.42,72.84l-64,32a8.05,8.05,0,0,0-3.58,3.58l-32,64A8,8,0,0,0,80,184a8.1,8.1,0,0,0,3.58-.84l64-32a8.05,8.05,0,0,0,3.58-3.58l32-64a8,8,0,0,0-10.74-10.74ZM138,138,97.89,158.11,118,118l40.15-20.07Z" />
+    </svg>
+  );
+}
+
+/** Phosphor "arrows-clockwise" (regular) — How We Work layers "loop" note, Data & AI Engineering "continuous intelligence" loop pill (default 20px) and the
+ * Managed Services lifecycle caption (which passes an explicit 16px). */
+export function ArrowsClockwiseIcon({ width = 20, height = 20, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z" />
+    </svg>
+  );
+}
+
+/** Carousel "previous" arrow (homepage testimonials). Mirror of ArrowRightIcon. */
+export function CarouselArrowLeftIcon(props: IconProps) {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.4}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <line x1="19" y1="12" x2="5" y2="12" />
+      <polyline points="12 19 5 12 12 5" />
+    </svg>
+  );
+}
+
+/** Outbound row arrow (homepage industries rows, resting state). Stroke-drawn to pair with ArrowRightIcon on hover; ArrowUpRightIcon is the filled Phosphor glyph used by Contact. */
+export function ArrowUpRightStrokeIcon(props: IconProps) {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.4}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <line x1="7" y1="17" x2="17" y2="7" />
+      <polyline points="7 7 17 7 17 17" />
+    </svg>
+  );
+}
+
+// ---- v2 AI-Accelerated Modernization chrome glyphs (Phosphor "regular" outlines, drawn as filled shapes) ----
+// Filled on a 256 grid so they take `fill="url(#tg-grad-deep-fill)"` (objectBoundingBox gradient in GradientDefs).
+
+/** Circle with a cross (legacy-reality rows). */
+export function XCircleIcon(props: IconProps) {
+  return (
+    <svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M165.66,101.66,139.31,128l26.35,26.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z" />
+    </svg>
+  );
+}
+
+/** Accordion "closed" toggle. */
+export function PlusIcon(props: IconProps) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
+    </svg>
+  );
+}
+
+/** Accordion "open" toggle. */
+export function MinusIcon(props: IconProps) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z" />
+    </svg>
+  );
+}
+
+/** Circle with a check (comparison "approach" rows). Filled-outline shape, like SparkleIcon. */
+export function CircleCheckIcon(props: IconProps) {
+  return (
+    <svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z" />
+    </svg>
+  );
+}
+
+/* v2 What We Do (Platform Engineering / Managed Services) chrome glyphs — Phosphor path data (256 grid) inlined. */
+/** Filled quote mark (statement section). Take `fill="url(#tg-grad-deep-fill)"` for the gradient tone. */
+export function QuoteFillIcon({ width = 40, height = 40, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M116,72v88a48.05,48.05,0,0,1-48,48,8,8,0,0,1,0-16,32,32,0,0,0,32-32v-8H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56h60A16,16,0,0,1,116,72ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Z" />
+    </svg>
+  );
+}
+
+/** "AI" glyph for the split-panel heading. */
+export function RobotIcon({ width = 24, height = 24, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z" />
+    </svg>
+  );
+}
+
+/** Three-person glyph ("Engineers own" heading, promise rail). */
+export function UsersThreeIcon({ width = 24, height = 24, fill = "currentColor", ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 256 256" fill={fill} aria-hidden="true" {...props}>
+      <path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z" />
     </svg>
   );
 }

@@ -1,112 +1,76 @@
 import Link from "next/link";
-import Button from "@/components/ui/Button";
-import { GlassCard } from "@/components/ui/GlassCard";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import type { CaseStudiesData } from "@/cms/api/home/case-studies";
+import { HomeEyebrow, HomeGradLink, tgDelay } from "@/components/ui/home-ui";
 
+// S8 · Case studies (design: app/_home-light/CaseStudies.tsx). Featured card (cover metric + copy) and
+// up to three metric cards, one orange accent. Hover: card lifts 4px, border warms, arrow nudges.
 export default function CaseStudiesSection({ data }: { data: CaseStudiesData }) {
-  const { badgeLabel, title, viewAllLabel, viewAllLink, caseStudies } = data;
-  const featured = caseStudies.find((study) => study.featured) ?? caseStudies[0];
-  if (!featured) return null;
-  const others = caseStudies.filter((study) => study !== featured);
+  if (!data.caseStudies.length) return null;
+  const featured = data.caseStudies.find((c) => c.featured) ?? data.caseStudies[0];
+  const rest = data.caseStudies.filter((c) => c !== featured).slice(0, 3);
 
   return (
-    <section id="insights" className="scroll-mt-(--nav-height)">
-      <div className="mx-auto max-w-(--container-max) px-(--container-padding) py-20 max-tg-sm:py-10">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <div className="text-[14px] font-bold tracking-widest text-orange uppercase leading-[normal]">{badgeLabel}</div>
-            <h2 className="mt-3.5 font-display text-[40px] max-tg-sm:text-[32px] font-bold leading-[1.04] tracking-[-0.03em] text-white">{title}</h2>
-          </div>
-          <Button href={viewAllLink} variant="ghost" size="nav" className="!px-[20px] !py-[12px]">
-            {viewAllLabel} <span aria-hidden="true" className="text-amber-light">&rarr;</span>
-          </Button>
+    <section
+      id="insights"
+      className="flex flex-col gap-6 border-y border-border-subtle bg-section-alt px-(--container-padding) py-10 sm:py-12 lg:gap-10 lg:py-[120px]"
+    >
+      <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-4">
+          {data.badgeLabel && <HomeEyebrow>{data.badgeLabel}</HomeEyebrow>}
+          <h2 data-tg="rise" style={tgDelay(80)} className="tg-h2">
+            {data.title}
+          </h2>
         </div>
+        {data.viewAllLabel && data.viewAllLink && <HomeGradLink href={data.viewAllLink} label={data.viewAllLabel} sizeClass="text-base" />}
+      </div>
 
-        <div className="mt-11 leading-[normal] grid grid-cols-[1.3fr_1fr] gap-6 max-tg-md:grid-cols-1">
-          <Link href={featured.href} style={{ display: "contents" }}>
-            <GlassCard
-              variant="reimagine"
-              hoverBorderColor=""
-              className="group relative flex min-h-[400px] w-full items-stretch overflow-hidden !rounded-3xl !p-[40px]"
-            >
-              {/* Accent bg glow (top-left tint and top-right orb) */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 z-0 pointer-events-none"
-                style={{ background: `linear-gradient(150deg, color-mix(in srgb, ${featured.accentColor} 13%, transparent), transparent 58%)` }}
-              />
-              <div
-                aria-hidden="true"
-                className="absolute -top-[60px] -right-[40px] z-0 h-[260px] w-[260px] rounded-full blur-[70px] pointer-events-none"
-                style={{ background: `color-mix(in srgb, ${featured.accentColor} 22%, transparent)` }}
-              />
+      <Link
+        href={featured.href}
+        data-tg="rise"
+        className="tg-case flex flex-col overflow-hidden rounded-[24px] border border-overlay-orange-40 bg-raised lg:flex-row lg:rounded-28"
+      >
+        <div className="tg-case-cover relative flex min-h-[200px] w-full flex-col justify-center gap-2 overflow-hidden p-6 sm:p-8 lg:block lg:h-[420px] lg:w-[620px] lg:shrink-0 lg:p-0">
+          <p className="tg-grad-text whitespace-nowrap font-display text-[clamp(56px,16vw,96px)] font-bold leading-none tracking-[-1.5px] lg:absolute lg:left-12 lg:top-[150px] lg:text-[120px] lg:leading-[120px]">
+            {featured.metric}
+          </p>
+          <p className="text-sm leading-6 text-primary lg:absolute lg:left-[52px] lg:top-[280px] lg:text-base lg:leading-7">{featured.metricLabel}</p>
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col justify-center gap-4 p-6 sm:p-8 lg:p-12">
+          <p className="tg-eyebrow tg-grad-text">{featured.industry} · Featured</p>
+          <h3 className="tg-h3">{featured.title}</h3>
+          {featured.description && <p className="tg-body text-secondary">{featured.description}</p>}
+          <span className="inline-flex items-center gap-2 text-base font-semibold leading-6">
+            <span className="tg-grad-text">Read case study</span>
+            <ArrowRightIcon width={16} height={16} strokeWidth={1.8} stroke="url(#tg-grad-deep)" className="tg-arrow" />
+          </span>
+        </div>
+      </Link>
 
-              <div className="relative z-10 flex w-full flex-col justify-center gap-4">
-                <span
-                  className="inline-flex w-fit items-center rounded-[20px] px-[12px] py-[4px] text-12 font-bold tracking-[0.1em] uppercase"
-                  style={{
-                    color: featured.accentColor,
-                    background: `color-mix(in srgb, ${featured.accentColor} 14%, transparent)`,
-                    border: `1px solid color-mix(in srgb, ${featured.accentColor} 40%, transparent)`
-                  }}
-                >
-                  {featured.industry}
-                </span>
-                <div className="flex flex-wrap items-end gap-[12px]">
-                  <span
-                    className="font-display text-[clamp(48px,6vw,66px)] font-bold leading-none tracking-[-0.03em]"
-                    style={{ color: featured.accentColor }}
-                  >
-                    {featured.metric}
-                  </span>
-                  <span className="pb-3 text-[14px] text-text-60">{featured.metricLabel}</span>
-                </div>
-                <h3 title={featured.title} className="mt-1.5 line-clamp-2 font-display text-[clamp(23px,2.5vw,28px)] font-bold leading-[1.2] tracking-[-0.02em] text-white">
-                  {featured.title}
-                </h3>
-                {featured.description && (
-                  <p title={featured.description} className="line-clamp-2 max-w-[460px] text-15-5 leading-[1.6] text-text-64">{featured.description}</p>
-                )}
-                <span className="mt-1.5 inline-flex items-center gap-2 text-[14px] font-bold text-amber-light">
-                  Read case study <span aria-hidden="true" className="text-[16px]">&rarr;</span>
-                </span>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+        {rest.map((c, i) => (
+          <Link
+            key={c.id}
+            href={c.href}
+            data-tg="rise"
+            style={tgDelay(i * 100)}
+            className="tg-case flex min-h-[220px] hover:border-overlay-orange-40 flex-col justify-between gap-6 rounded-3xl border border-border bg-raised p-6 sm:p-7 lg:min-h-[271px]"
+          >
+            <div className="flex flex-col gap-4">
+              <div className="flex flex-wrap items-baseline gap-x-[10px]">
+                <span className="tg-home-stat tg-grad-text">{c.metric}</span>
+                <span className="tg-caption text-secondary">{c.metricLabel}</span>
               </div>
-            </GlassCard>
+              <hr className="h-px border-0 bg-border" />
+              <p className="tg-eyebrow tg-grad-text">{c.industry}</p>
+              <h3 className="tg-h4">{c.title}</h3>
+            </div>
+            <span className="inline-flex items-center gap-2 text-sm leading-6 text-primary">
+              Read case study
+              <ArrowRightIcon width={16} height={16} strokeWidth={1.8} stroke="url(#tg-grad-deep)" className="tg-arrow" />
+            </span>
           </Link>
-
-          <div className="flex flex-col leading-[normal] gap-6">
-            {others.map((study) => (
-              <Link key={study.id} href={study.href} style={{ display: "contents" }}>
-                <GlassCard
-                  variant="reimagine"
-                  hoverBorderColor=""
-                  className="group flex !flex-1 w-full flex-col justify-center gap-3 !px-7 !py-6 hover:!translate-y-0 hover:translate-x-[5px]"
-                >
-                  <div className="flex items-center justify-between gap-[12px]">
-                    <span className="inline-flex items-center gap-[8px]">
-                      <span
-                        className="h-2 w-2 rounded-full"
-                        style={{
-                          background: study.accentColor,
-                          boxShadow: `0 0 8px ${study.accentColor}`
-                        }}
-                      />
-                      <span className="text-xs-alt font-bold leading-[normal] tracking-[0.1em] text-text-55 uppercase">{study.industry}</span>
-                    </span>
-                    <span className="shrink-0 text-[18px] leading-[normal] text-amber-light transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
-                  </div>
-                  <h3 title={study.title} className="line-clamp-2 min-h-[42.9px] font-display text-[16px] font-bold leading-[21.45px] tracking-[normal] text-white">{study.title}</h3>
-                  <div className="flex items-baseline gap-[8px]">
-                    <span className="font-display text-[20px] font-bold leading-[normal] tracking-normal" style={{ color: study.accentColor }}>
-                      {study.metric}
-                    </span>
-                    <span className="text-[14px] leading-[normal] text-dim">{study.metricLabel}</span>
-                  </div>
-                </GlassCard>
-              </Link>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   );

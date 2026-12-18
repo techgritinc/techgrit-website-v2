@@ -1,3 +1,4 @@
+import { resolveMediaUrl } from "../../utils/media";
 import type { AnySection, HomeIcon, StrapiMedia } from "./shared";
 import { toFeatureImage, toIcon } from "./shared";
 
@@ -28,12 +29,32 @@ export type StrapiAiDashboard = {
   pipelines: StrapiPipelines;
 };
 
+// Same Strapi group as the hero visual (page-reusable-sections.hero-visuals), but typed on the full media
+// object: unlike the hero's url-only reference, the Orbit mapper needs `mime` to tell a GIF from a video.
+export type StrapiOrbitVisual = {
+  mobileLight?: StrapiMedia | null;
+  mobileDark?: StrapiMedia | null;
+  tabletLight?: StrapiMedia | null;
+  tabletDark?: StrapiMedia | null;
+  desktopLight?: StrapiMedia | null;
+  desktopDark?: StrapiMedia | null;
+  iMobileLight?: StrapiMedia | null;
+  iMobileDark?: StrapiMedia | null;
+  iTabletLight?: StrapiMedia | null;
+  iTabletDark?: StrapiMedia | null;
+  iDesktopLight?: StrapiMedia | null;
+  iDesktopDark?: StrapiMedia | null;
+};
+
 export type StrapiDeliveryEngineSection = {
   id: number;
   title: string;
   subtitle: string;
   badgeLabel: string;
   image: StrapiMedia[];
+  // Orbit AI animation, six files (page-reusable-sections.hero-visuals): device size x theme. Typed as
+  // single-or-list so the site tolerates the field's repeatable flag either way.
+  visual?: StrapiOrbitVisual | StrapiOrbitVisual[] | null;
   features: StrapiFeature[];
   aiDashboard: StrapiAiDashboard | null;
   __component: "home.delivery-engine";
@@ -50,9 +71,8 @@ export type DeliveryEngineData = {
   title: string;
   subtitle: string;
   capabilities: PlatformCapability[];
-  // The CMS's `image` field for this section — the right-side visual to show when
-  // the CMS hasn't populated the (separate, optional) `aiDashboard` sub-component.
   image: HomeIcon | null;
+  visual: OrbitVisual | null;
   dashboard: {
     title: string;
     badgeLabel: string;
@@ -74,6 +94,46 @@ const PIPELINE_PALETTE = [
   "var(--color-amber)",
   "var(--color-orange)",
 ];
+
+/** One animation file; GIF/WebP/PNG render as an image, video mimes as a looping <video>. */
+export type OrbitAsset = { url: string; isVideo: boolean; hevcUrl?: string };
+/** One file per theme for a device size. */
+export type OrbitSource = { light: OrbitAsset; dark: OrbitAsset };
+/** Orbit AI animation, one source per device size. */
+export type OrbitVisual = { mobile: OrbitSource; tablet: OrbitSource; desktop: OrbitSource };
+
+function toOrbitAsset(media: StrapiMedia | null | undefined): OrbitAsset | null {
+  if (!media?.url) return null;
+  return { url: resolveMediaUrl(media.url), isVideo: media.mime?.startsWith("video/") ?? false };
+}
+
+// A theme with no file falls back to the same size's other theme; a size with no files falls back to the
+// nearest size that has one (desktop <-> tablet <-> mobile). Null when nothing is uploaded.
+function toOrbitVisual(section: StrapiDeliveryEngineSection): OrbitVisual | null {
+  const group = Array.isArray(section.visual) ? section.visual[0] : section.visual;
+  const pair = (light: StrapiMedia | null | undefined, dark: StrapiMedia | null | undefined): OrbitSource | null => {
+    const l = toOrbitAsset(light);
+    const d = toOrbitAsset(dark);
+    return l || d ? { light: (l ?? d)!, dark: (d ?? l)! } : null;
+  };
+  // Each HEVC twin rides on its own size and theme only; a missing one leaves that theme on its WebM/GIF
+  // (never the other theme's HEVC, which would play the wrong theme's artwork).
+  const withHevc = (base: OrbitSource | null, light: StrapiMedia | null | undefined, dark: StrapiMedia | null | undefined) =>
+    base && {
+      light: { ...base.light, hevcUrl: toOrbitAsset(light)?.url },
+      dark: { ...base.dark, hevcUrl: toOrbitAsset(dark)?.url },
+    };
+  const mobile = withHevc(pair(group?.mobileLight, group?.mobileDark), group?.iMobileLight, group?.iMobileDark);
+  const tablet = withHevc(pair(group?.tabletLight, group?.tabletDark), group?.iTabletLight, group?.iTabletDark);
+  const desktop = withHevc(pair(group?.desktopLight, group?.desktopDark), group?.iDesktopLight, group?.iDesktopDark);
+  const any = desktop ?? tablet ?? mobile;
+  if (!any) return null;
+  return {
+    mobile: mobile ?? tablet ?? any,
+    tablet: tablet ?? desktop ?? any,
+    desktop: desktop ?? tablet ?? any,
+  };
+}
 
 export function toDeliveryEngine(section: StrapiDeliveryEngineSection): DeliveryEngineData {
   const capabilities: PlatformCapability[] = section.features.map((feature, index) => ({
@@ -106,6 +166,7 @@ export function toDeliveryEngine(section: StrapiDeliveryEngineSection): Delivery
     subtitle: section.subtitle,
     capabilities,
     image: toFeatureImage(section.image),
+    visual: toOrbitVisual(section),
     dashboard: {
       title: section.aiDashboard?.title ?? "",
       badgeLabel: section.aiDashboard?.badgeLabel ?? "",

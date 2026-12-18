@@ -50,7 +50,19 @@ export type StrapiSocialLink = {
   icon: StrapiMedia | null;
 };
 
+export type StrapiFooterNavLink = {
+  title: string;
+  // Not enforced as required by Strapi; entries without a URL are dropped by the mapper.
+  url: string | null;
+};
+
 export type StrapiFooterData = {
+  // Added next to `logo` (kept for backward compatibility); optional on a CMS without the fields yet.
+  logoLightTheme?: StrapiMedia | null;
+  logoDarkTheme?: StrapiMedia | null;
+  tagline?: string | null;
+  // The design's single link row (Industries, Services, ...); legal links are appended after it by Footer.tsx.
+  footerNavigation?: StrapiFooterNavLink[] | null;
   subtitle: string;
   startConversationLabel: string;
   startConversationUrl: string;
@@ -111,8 +123,18 @@ export type FooterLegalLink = {
   isDocument: boolean;
 };
 
+export type FooterNavLink = {
+  label: string;
+  href: string;
+};
+
 export type FooterData = {
+  navLinks: FooterNavLink[];
+  tagline: string | null;
+  /** Logo for dark surfaces (logoDarkTheme, else the legacy `logo`). Also the single logo when there is no light one. */
   logo: FooterLogo;
+  /** Dark-text logo for light surfaces; null -> `logo` is used on both themes via the .tg-logo filter. */
+  logoLight: FooterLogo | null;
   brandDescription: string;
   cta: FooterCta;
   linkGroups: FooterLinkGroup[];

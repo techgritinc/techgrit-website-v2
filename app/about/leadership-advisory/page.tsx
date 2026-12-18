@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLeadershipPageContent } from "@/cms/api/leadership";
+import MotionShell from "@/components/ui/MotionShell";
+import { ClosingCta } from "@/components/ui/closing-cta";
+import { withSource } from "@/lib/routes";
 import { LeadershipHero } from "./_components/leadership-hero";
 import { LeadershipProfiles } from "./_components/leadership-profiles";
 import { LeadershipWhyItMatters } from "./_components/leadership-why-it-matters";
-import { FinalCta } from "@/components/ui/final-cta";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getLeadershipPageContent();
@@ -12,18 +14,17 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: content.seo.metaTitle, description: content.seo.metaDescription };
 }
 
+// v2 light Leadership & Advisory page: hero + roster panel, leader rows, "why it matters" columns, closing CTA.
 export default async function LeadershipAdvisoryPage() {
   const content = await getLeadershipPageContent();
   if (!content) notFound();
 
   return (
-    <main className="overflow-x-clip">
-      <LeadershipHero section={content.hero} />
+    <MotionShell>
+      <LeadershipHero section={content.hero} profiles={content.profiles} />
       <LeadershipProfiles profiles={content.profiles} />
       <LeadershipWhyItMatters section={content.whyItMatters} />
-      <FinalCta section={content.finalCta} maxWidth={1280} paddingTop={20} paddingBottom={100}
-        cardClassName="[&_h2]:!text-[48px] [&_h2]:leading-[48.76px] [&_h2]:tracking-[-1.38px] [&_p]:!text-[18px]"
-      />
-    </main>
+      <ClosingCta section={{ ...content.finalCta, ctaLink: withSource(content.finalCta.ctaLink, "leadership") }} />
+    </MotionShell>
   );
 }

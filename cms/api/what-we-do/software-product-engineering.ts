@@ -1,5 +1,6 @@
 import { fetchCms } from "../fetcher";
 import { resolveMediaUrl } from "../../utils/media";
+import { toHeroVisual } from "../../shared/hero-visual";
 import type {
   StrapiSoftwareProductEngineeringCtaBannerSection,
   StrapiSoftwareProductEngineeringFaqSection,
@@ -72,6 +73,10 @@ function toHeroSection(section: StrapiSoftwareProductEngineeringHeroSection, ord
     secondaryCtaLabel: section.secondaryBtnLabel ?? undefined,
     secondaryCtaLink: section.secondaryBtnLink ?? undefined,
     image: toImage(section.backgroundImage),
+    visual: toHeroVisual(section.visual),
+    proofStats: (section.proofStats ?? [])
+      .filter((p): p is typeof p & { value: string; label: string } => Boolean(p.value?.trim() && p.label?.trim()))
+      .map((p) => ({ value: p.value.trim(), label: p.label.trim() })),
   };
 }
 
@@ -101,6 +106,9 @@ function toCapabilitiesSection(section: StrapiModernizationCapabilitiesSection, 
     lede: card.subtitle,
     note: card.structureInfo?.description,
     bullets: card.features.map((f) => ({ id: String(f.id), text: f.title })),
+    icon: toImage(card.image ?? undefined),
+    shortLabel: card.shortLabel?.trim() || undefined,
+    frameworks: (card.frameworks ?? []).map((f) => f.title?.trim()).filter(Boolean),
   }));
 
   return {
@@ -119,6 +127,9 @@ function toLifecycleSection(section: StrapiServiceDetailSection, order: number):
     order,
     eyebrow: section.serviceLabel ?? "",
     title: section.title,
+    lede: section.subtitle?.trim() || undefined,
+    ctaLabel: section.ctaLabel?.trim() || undefined,
+    ctaLink: section.ctaLink?.trim() || undefined,
     stages: section.approachSteps.map((step, index) => ({
       order: index + 1,
       title: step.title,
@@ -154,8 +165,10 @@ function toWhySection(section: StrapiServiceDetailSection, order: number): WhySe
   return {
     type: "why",
     order,
+    variant: section.variant,
     eyebrow: section.serviceLabel ?? "",
     title: section.title,
+    highlight: section.highlightTitle?.trim() || undefined,
     tiles,
   };
 }
@@ -201,6 +214,8 @@ function toServiceDetailSection(section: StrapiServiceDetailSection, order: numb
       return section.approachSteps.length > 0 ? toWhySection(section, order) : toOutcomeSection(section, order);
     case "PD-IndustriesWeModernize":
       return toIndustriesSection(section, order);
+    case "PD-whyTechGrit":
+      return toWhySection(section, order);
     default:
       return null;
   }
@@ -212,6 +227,8 @@ function toFaqSection(section: StrapiSoftwareProductEngineeringFaqSection, order
     order,
     eyebrow: section.title,
     title: section.subtitle ?? "",
+    ctaLabel: section.ctaLabel?.trim() || undefined,
+    ctaLink: section.ctaLink?.trim() || undefined,
     items: section.questions.map((q, index) => ({
       id: String(q.id),
       question: q.question,

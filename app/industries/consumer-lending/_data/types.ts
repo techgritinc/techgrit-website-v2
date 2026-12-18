@@ -1,4 +1,5 @@
 import type { ConnectedSystemsSection } from "@/cms/shared/industry-sections";
+import type { HeroPanelContent, SectionIcon } from "@/cms/shared/reusable-sections";
 
 export type { ConnectedSystemsSection };
 
@@ -25,7 +26,9 @@ export interface HeroSection {
   primaryCtaLink: string;
   secondaryCtaLabel?: string;
   secondaryCtaLink?: string;
-  image: SectionImage | null;
+  chips: string[]; // empty until the CMS chips are entered — the page derives them from the stage labels
+  panel: HeroPanelContent | null; // null until the CMS panel is entered — the page falls back to its design default
+  image: SectionImage | null; // no longer rendered by the v2 hero (kept mapped, reversible)
 }
 
 export interface MetricItem {
@@ -114,6 +117,7 @@ export interface CapabilitiesSection {
 // label+title+description card, only the grouping/column count differs.
 export interface LabeledCard {
   order: number;
+  icon?: SectionIcon | null; // only the Institutional-platforms cards read it
   label: string;
   title: string;
   description: string;
@@ -168,6 +172,8 @@ export interface FaqSection {
   eyebrow: string;
   title: string;
   items: FaqItem[];
+  linkLabel: string; // empty until the CMS FAQ link is entered — the page falls back to its design default
+  linkUrl: string;
 }
 
 export interface FinalCtaSection {

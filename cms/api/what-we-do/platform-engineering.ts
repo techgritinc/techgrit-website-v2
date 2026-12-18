@@ -1,25 +1,23 @@
 import { fetchCms } from "../fetcher";
 import { resolveMediaUrl } from "../../utils/media";
+import { toHeroVisual } from "../../shared/hero-visual";
 import type {
   StrapiPlatformEngineeringCtaBannerSection,
   StrapiPlatformEngineeringFaqSection,
   StrapiPlatformEngineeringHeroSection,
   StrapiPlatformEngineeringPage,
   StrapiPlatformEngineeringSection,
-  StrapiFeature,
   StrapiMedia,
   StrapiPlatformEngineeringCapabilitiesSection,
   StrapiPlatformEngineeringChallengesSection,
   StrapiServiceDetailSection,
 } from "../../types/platform-engineering-types";
 import type {
-  Blocker,
   Capability,
   CapabilitiesSection,
   FaqSection,
   FinalCtaSection,
   HeroSection,
-  IndustriesSection,
   IntroSection,
   LifecycleSection,
   ModernizationStrategy,
@@ -55,37 +53,40 @@ function toIconImage(media: StrapiMedia | null): SectionImage | null {
   };
 }
 
-function toBlockers(features: StrapiFeature[]): Blocker[] {
-  return features.map((f) => ({ id: String(f.id), label: f.title }));
-}
+// A pill label is short; today's Strapi content instead has the long headline in `badgeLabel` (spec Q2).
+const PILL_MAX = 40;
 
+// Hero field roles. Standard (target) shape: pill = badgeLabel, headline = title (+ highlightTitle), lede = subtitle.
+// Legacy shape still in Strapi today: headline = badgeLabel, lede = title, no pill. The shape is detected from the
+// badge length, so the content move (cms-spec D1) can ship before or after this code.
 function toHeroSection(section: StrapiPlatformEngineeringHeroSection, order: number): HeroSection {
+  const badge = section.badgeLabel?.trim() ?? "";
+  const legacy = badge.length > PILL_MAX;
   return {
     type: "hero",
     order,
-    eyebrow: section.badgeLabel,
-    title: section.title,
-    titleHighlight: section.highlightTitle,
-    subtitle: section.subtitle,
+    pill: legacy ? "" : badge,
+    headline: legacy ? badge : (section.title?.trim() ?? ""),
+    headlineHighlight: legacy ? "" : (section.highlightTitle?.trim() ?? ""),
+    lede: legacy ? (section.title?.trim() ?? "") : (section.subtitle?.trim() ?? ""),
     primaryCtaLabel: section.primaryBtnLabel,
     primaryCtaLink: section.primaryBtnLink,
     secondaryCtaLabel: section.secondaryBtnLabel ?? undefined,
     secondaryCtaLink: section.secondaryBtnLink ?? undefined,
-    image: toImage(section.backgroundImage),
+    chips: (section.chips ?? []).map((c) => (c.label ?? c.title)?.trim() ?? "").filter(Boolean),
+    visual: toHeroVisual(section.visual),
   };
 }
 
-// This page's own occurrence has shipped `blockers: null` — same nullable handling as
-// both sibling "What We Do" pages' own occurrences of this shared component.
+// Intro block: eyebrow (CMS eyebrow, else the block title), H2 = extraTitle (empty until filled), lede = subtitle.
+// The before/after diagram is built in code (no CMS media).
 function toIntroSection(section: StrapiPlatformEngineeringChallengesSection, order: number): IntroSection {
   return {
     type: "intro",
     order,
-    eyebrow: section.eyebrow ?? section.title,
-    title: section.extraTitle ?? section.title,
+    eyebrow: section.eyebrow?.trim() || section.title,
+    title: section.extraTitle?.trim() ?? "",
     description: section.subtitle,
-    chipsLabel: section.blockers?.name ?? "",
-    chips: section.blockers ? toBlockers(section.blockers.features) : [],
   };
 }
 
@@ -99,6 +100,7 @@ function toCapabilitiesSection(section: StrapiPlatformEngineeringCapabilitiesSec
     title: card.title,
     lede: card.subtitle,
     note: card.structureInfo?.description,
+    icon: toImage(card.image ?? undefined),
     bullets: card.features.map((f) => ({ id: String(f.id), text: f.title })),
   }));
 
@@ -131,6 +133,8 @@ function toStrategiesSection(section: StrapiServiceDetailSection, order: number)
     order: index + 1,
     name: step.title,
     description: step.subtitle ?? "",
+    icon: toIconImage(step.icon),
+    href: step.link?.trim() || undefined,
   }));
 
   return {
@@ -138,6 +142,9 @@ function toStrategiesSection(section: StrapiServiceDetailSection, order: number)
     order,
     eyebrow: section.serviceLabel ?? "",
     title: section.title,
+    headline: section.extraTitle?.trim() ?? "",
+    ctaLabel: section.ctaLabel?.trim() || undefined,
+    ctaLink: section.ctaLink?.trim() || undefined,
     strategies,
   };
 }
@@ -155,25 +162,9 @@ function toWhySection(section: StrapiServiceDetailSection, order: number): WhySe
     order,
     eyebrow: section.serviceLabel ?? "",
     title: section.title,
+    headline: section.extraTitle?.trim() ?? "",
+    lede: section.subtitle?.trim() ?? "",
     tiles,
-  };
-}
-
-// The CMS doesn't currently supply a destination for every industry card — render a
-// plain (non-clickable) tile when absent rather than guessing a route, same precedent
-// as both sibling "What We Do" pages' own industries mapping.
-function toIndustriesSection(section: StrapiServiceDetailSection, order: number): IndustriesSection {
-  return {
-    type: "industries",
-    order,
-    eyebrow: section.serviceLabel ?? "",
-    title: section.title,
-    industries: section.approachSteps.map((step, index) => ({
-      order: index + 1,
-      icon: toIconImage(step.icon),
-      name: step.title,
-      description: step.subtitle ?? "",
-    })),
   };
 }
 
@@ -187,7 +178,13 @@ function toOutcomeSection(section: StrapiServiceDetailSection, order: number): O
     eyebrow: section.serviceLabel ?? undefined,
     heading: section.title,
     description: section.subtitle ?? "",
+    chips: [],
   };
+}
+
+// "Why Choose TechGrit?" authored with the `PD-whyTechGrit` variant: the chips are the approachSteps titles.
+function toWhyTechGritSection(section: StrapiServiceDetailSection, order: number): OutcomeSection {
+  return { ...toOutcomeSection(section, order), chips: section.approachSteps.map((s) => s.title?.trim()).filter(Boolean) };
 }
 
 function toServiceDetailSection(section: StrapiServiceDetailSection, order: number): PlatformEngineeringSection | null {
@@ -198,8 +195,8 @@ function toServiceDetailSection(section: StrapiServiceDetailSection, order: numb
       return toStrategiesSection(section, order);
     case "PD-whyAI-assistedModernization":
       return section.approachSteps.length > 0 ? toWhySection(section, order) : toOutcomeSection(section, order);
-    case "PD-IndustriesWeModernize":
-      return toIndustriesSection(section, order);
+    case "PD-whyTechGrit":
+      return toWhyTechGritSection(section, order);
     default:
       return null;
   }
@@ -211,6 +208,8 @@ function toFaqSection(section: StrapiPlatformEngineeringFaqSection, order: numbe
     order,
     eyebrow: section.title,
     title: section.subtitle ?? "",
+    ctaLabel: section.ctaLabel?.trim() || undefined,
+    ctaLink: section.ctaLink?.trim() || undefined,
     items: section.questions.map((q, index) => ({
       id: String(q.id),
       question: q.question,

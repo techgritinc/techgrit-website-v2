@@ -42,13 +42,13 @@ export default function ThemeToggle({ className }: { className?: string }) {
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
       className={[
-        "inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-sm text-nav transition-colors hover:bg-nav-hover hover:text-white",
+        "flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border-ghost text-primary transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] hover:border-amber-light hover:bg-nav-hover-06 active:scale-95",
         className,
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+      {theme === "dark" ? <SunIcon width={20} height={20} /> : <MoonIcon width={20} height={20} />}
     </button>
   );
 }

@@ -20,3 +20,13 @@ export function caseStudyDetailRoute(slug: string): string {
 export function blogDetailRoute(slug: string): string {
   return `${ROUTES.blog}/${slug}/`;
 }
+
+/** CMS links sometimes ship empty; fall back to the contact form. */
+export const linkOr = (href: string | undefined | null): string => (href && href.trim() ? href : ROUTES.contactUs);
+
+/** Adds the `?source=` attribution the v2 design's CTA notes ask for. Leaves links that already carry a query alone. */
+export function withSource(href: string | undefined | null, source: string): string {
+  if (href?.trim().startsWith("#")) return href.trim(); // in-page anchors stay as they are
+  const h = linkOr(href);
+  return h.includes("?") ? h : `${h.replace(/\/?$/, "/")}?source=${source}`;
+}

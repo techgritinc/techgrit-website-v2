@@ -1,5 +1,6 @@
 import { fetchCms } from "../fetcher";
 import { resolveMediaUrl } from "../../utils/media";
+import { toHeroVisual } from "../../shared/hero-visual";
 import type {
   StrapiAiStrategyRoadmapCtaBannerSection,
   StrapiAiStrategyRoadmapFaqSection,
@@ -53,37 +54,39 @@ function toIconImage(media: StrapiMedia | null): SectionImage | null {
   };
 }
 
+// Chips render exactly as the CMS returns them (design parity). Any stray/leftover chip is a content fix in Strapi (cms-spec).
 function toChips(features: StrapiFeature[]): TriggerChip[] {
-  return features.map((f) => ({ id: String(f.id), label: f.title }));
+  return features.map((f) => ({ id: String(f.id), label: f.title ?? "", icon: toIconImage(f.icon) }));
 }
 
 function toHeroSection(section: StrapiAiStrategyRoadmapHeroSection, order: number): HeroSection {
   return {
     type: "hero",
     order,
-    eyebrow: section.badgeLabel,
+    eyebrow: (section.badgeLabel ?? "").trim(),
     title: section.title,
     titleHighlight: section.highlightTitle ?? "",
     subtitle: section.subtitle,
     primaryCtaLabel: section.primaryBtnLabel,
     primaryCtaLink: section.primaryBtnLink,
-    secondaryCtaLabel: section.secondaryBtnLabel ?? undefined,
-    secondaryCtaLink: section.secondaryBtnLink ?? undefined,
-    image: toImage(section.backgroundImage),
+    secondaryCtaLabel: section.secondaryBtnLabel?.trim() || undefined,
+    secondaryCtaLink: section.secondaryBtnLink?.trim() || undefined,
+    visual: toHeroVisual(section.visual),
+    proofStats: (section.proofStats ?? [])
+      .filter((p): p is typeof p & { value: string; label: string } => Boolean(p.value?.trim() && p.label?.trim()))
+      .map((p) => ({ value: p.value.trim(), label: p.label.trim() })),
   };
 }
 
-// This page's own occurrence has shipped `eyebrow: null` and `extraTitle: null` — same
-// nullable handling as the sibling "What We Do" pages' own occurrences of this shared
-// component (e.g. Platform Engineering).
+// Same as the design mapper: eyebrow = block `eyebrow`, else the block `title`. `extraTitle` ("" while empty) falls back to the design H2.
 function toIntroSection(section: StrapiAiStrategyRoadmapChallengesSection, order: number): IntroSection {
   return {
     type: "intro",
     order,
     eyebrow: section.eyebrow ?? section.title,
-    title: section.extraTitle ?? section.title,
-    description: section.subtitle,
-    chipsLabel: section.blockers?.name ?? "",
+    title: section.extraTitle?.trim() ?? "",
+    ctaLabel: section.ctaLabel?.trim() ?? "",
+    ctaLink: section.ctaLink?.trim() ?? "",
     chips: section.blockers ? toChips(section.blockers.features) : [],
   };
 }
@@ -93,10 +96,10 @@ function toCapabilitiesSection(section: StrapiAiStrategyRoadmapCapabilitiesSecti
     id: String(card.id),
     order: index + 1,
     stepLabel: card.categoryLabel,
-    title: card.title,
+    title: card.title.trim(),
     lede: card.subtitle,
-    note: card.structureInfo?.description ?? undefined,
-    bullets: card.features.map((f) => ({ id: String(f.id), text: f.title })),
+    note: card.note?.trim() || undefined,
+    icon: toImage(card.image ?? undefined),
   }));
 
   return {
@@ -119,6 +122,7 @@ function toLifecycleSection(section: StrapiServiceDetailSection, order: number):
       order: index + 1,
       title: step.title,
       description: step.subtitle ?? "",
+      tag: step.tag?.trim() || undefined,
     })),
   };
 }
@@ -182,6 +186,8 @@ function toFaqSection(section: StrapiAiStrategyRoadmapFaqSection, order: number)
     order,
     eyebrow: section.title,
     title: section.subtitle ?? "",
+    ctaLabel: section.ctaLabel?.trim() || undefined,
+    ctaLink: section.ctaLink?.trim() || undefined,
     items: section.questions.map((q, index) => ({
       id: String(q.id),
       question: q.question,
@@ -198,7 +204,8 @@ function toFaqSection(section: StrapiAiStrategyRoadmapFaqSection, order: number)
 // a secondary button when the CMS has actually labeled one.
 function toCtaSection(section: StrapiAiStrategyRoadmapCtaBannerSection, order: number): FinalCtaSection {
   const primaryCtaLink = section.primaryCtaLink ?? section.secondaryCtaLink ?? "";
-  const hasSecondary = Boolean(section.secondaryCtaLabel) && Boolean(section.secondaryCtaLink) && section.secondaryCtaLink !== primaryCtaLink;
+  // A secondary shows whenever the CMS labelled it (the mis-filed-link case has no label). It may legitimately share the primary link.
+  const hasSecondary = Boolean(section.secondaryCtaLabel?.trim() && section.secondaryCtaLink?.trim());
 
   return {
     type: "finalCta",

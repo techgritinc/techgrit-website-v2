@@ -1,48 +1,25 @@
 import Image from "next/image";
-import { GlassCard, GlassCardIcon, GlassCardTitle, GlassCardDescription } from "@/components/ui/GlassCard";
-import type { TechStackCard as TechStackCardData, TechStackSection } from "@/cms/types/case-study-detail-types";
+import type { TechStackSection } from "@/cms/types/case-study-detail-types";
 import { NarrativeHeading } from "./ArticleNarrative";
 
-
-function TechStackBadge({ card }: { card: TechStackCardData }) {
-  if (card.icon) {
-    return (
-      <GlassCardIcon
-        variant="constructionSolution"
-        wrapperClassName="bg-[image:var(--gradient-step-badge)] border border-border-step-badge"
-      >
-        <Image className="tg-icon" src={card.icon.url} alt={card.icon.alt} width={24} height={24} />
-      </GlassCardIcon>
-    );
-  }
-
-  return (
-    <GlassCardIcon
-      variant="constructionSolution"
-      wrapperClassName="bg-[image:var(--gradient-step-badge)] border border-border-step-badge text-[18px] font-bold text-amber-light"
-    >
-      {card.stepLabel}
-    </GlassCardIcon>
-  );
-}
-
+/** Tech-stack cards (v2): numbered (or CMS-icon) label, tool name and role. */
 export function ArticleTechStack({ section }: { section: TechStackSection }) {
   return (
-    <div>
+    <section data-tg="rise" className="flex flex-col gap-6">
       <NarrativeHeading id={`narrative-${section.order}`}>{section.title}</NarrativeHeading>
-      <div className="mt-[20px] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-[20px]">
-        {section.cards.map((card) => (
-          <GlassCard key={card.order} variant="constructionSolution" hoverBorderColor="">
-            <TechStackBadge card={card} />
-            <GlassCardTitle className="leading-[normal] tracking-[normal]" variant="constructionSolution">
-              {card.title}
-            </GlassCardTitle>
-            {card.subtitle ? (
-              <GlassCardDescription variant="constructionSolution">{card.subtitle}</GlassCardDescription>
-            ) : null}
-          </GlassCard>
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {section.cards.map((card, index) => (
+          <div key={card.order} className="flex flex-col gap-2 rounded-2xl border border-border bg-ink-card p-6">
+            {card.icon ? (
+              <Image className="tg-icon" src={card.icon.url} alt={card.icon.alt} width={24} height={24} />
+            ) : (
+              <span className="tg-mono-label tg-grad-text">{(card.stepLabel || String(index + 1)).padStart(2, "0")}</span>
+            )}
+            <h3 className="m-0 font-heading-calibri text-[18px] font-semibold leading-6 tracking-[-0.02em] text-primary">{card.title}</h3>
+            {card.subtitle && <p className="m-0 text-sm leading-6 text-secondary">{card.subtitle}</p>}
+          </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAiModernizationData } from "@/cms/api/what-we-do/ai-modernization";
-import { Hero } from "@/components/ui/Hero";
-import { ContentBlock } from "@/components/ui/ContentBlock";
+import GradientDefs from "@/components/ui/HomeGradientDefs";
+import HomeMotion from "@/components/ui/HomeMotion";
+import type { IntroSection, OutcomeSection } from "./_data/types";
+import { AiModernizationHero } from "./_components/ai-modernization-hero";
+import { AiModernizationChallenge } from "./_components/ai-modernization-challenge";
 import { AiModernizationCapabilities } from "./_components/ai-modernization-capabilities";
 import { AiModernizationLifecycle } from "./_components/ai-modernization-lifecycle";
 import { AiModernizationStrategies } from "./_components/ai-modernization-strategies";
 import { AiModernizationWhy } from "./_components/ai-modernization-why";
 import { AiModernizationIndustries } from "./_components/ai-modernization-industries";
-import { AiModernizationFaq } from "./_components/ai-modernization-faq";
-import { AiModernizationRelated } from "./_components/ai-modernization-related";
-import { FinalCta } from "@/components/ui/final-cta";
-import MediaSlot from "@/components/ui/MediaSlot";
+import ServiceFaq from "@/components/ui/ServiceFaq";
+import { AiModernizationClosingCta } from "./_components/ai-modernization-closing-cta";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getAiModernizationData();
-  if (!content) return {};
+  if (!content?.seo) return {};
 
   return {
     title: content.seo.metaTitle,
@@ -23,53 +24,36 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+// Adds `tg-js` (hides [data-tg] until revealed) only when JS runs; HomeMotion sets __tgReady. If hydration
+// never completes, the failsafe removes the class so content is never stuck invisible.
+const PRE_ENTER = `document.querySelector('.tg-home')?.classList.add('tg-js');setTimeout(function(){if(!window.__tgReady){document.querySelector('.tg-home')?.classList.remove('tg-js')}},4000);`;
+
+// v2 AI-Accelerated Modernization (specs/v2-revamp/ai-accelerated-modernization; design:
+// D:\project\design\app\what-we-do\ai-modernization\page.tsx). Sections follow the CMS order.
 export default async function AiModernizationPage() {
   const content = await getAiModernizationData();
   if (!content) notFound();
 
+  const intros = content.sections.filter((s): s is IntroSection => s.type === "intro");
+  const outcome = content.sections.find((s): s is OutcomeSection => s.type === "outcome");
+  const firstIntroOrder = intros[0]?.order;
+
   return (
-    <main className="overflow-x-clip">
+    <main className="tg-home overflow-x-clip" suppressHydrationWarning>
+      <noscript>
+        <style>{`[data-tg]{opacity:1!important;transform:none!important}.tg-am-compare-row,.tg-am-node,.tg-am-bar,.tg-am-col-label,.tg-am-axis-line{opacity:1!important;transform:none!important}`}</style>
+      </noscript>
+      <script dangerouslySetInnerHTML={{ __html: PRE_ENTER }} />
+      <GradientDefs />
+      <HomeMotion />
       {content.sections.map((section) => {
         switch (section.type) {
           case "hero":
-            return (
-              <Hero
-                key={section.order}
-                eyebrow={section.eyebrow}
-                title={section.title}
-                titleHighlight={section.titleHighlight}
-                subtitle={section.subtitle}
-                primaryCta={{ label: section.primaryCtaLabel, href: section.primaryCtaLink }}
-                secondaryCta={
-                  section.secondaryCtaLabel && section.secondaryCtaLink
-                    ? { label: section.secondaryCtaLabel, href: section.secondaryCtaLink }
-                    : undefined
-                }
-                mediaFill
-                media={
-                  <div className="relative aspect-[4/3] w-full">
-                    <MediaSlot
-                      src={section.image?.url}
-                      alt={section.image?.alternativeText ?? ""}
-                      priority
-                      fill
-                      sizes="(max-width: 960px) 100vw, 40vw"
-                    />
-                  </div>
-                }
-              />
-            );
+            return <AiModernizationHero key={section.order} data={section} />;
           case "intro":
-            return (
-              <ContentBlock
-                key={section.order}
-                eyebrow={section.eyebrow}
-                title={section.title}
-                description={section.description}
-                chipsLabel={section.blockersLabel}
-                chips={section.blockers}
-              />
-            );
+            // Both challenge blocks render once, as a single comparison section.
+            if (section.order !== firstIntroOrder) return null;
+            return <AiModernizationChallenge key={section.order} challenge={intros[0]} approach={intros[1]} />;
           case "capabilities":
             return <AiModernizationCapabilities key={section.order} section={section} />;
           case "lifecycle":
@@ -80,58 +64,12 @@ export default async function AiModernizationPage() {
             return <AiModernizationWhy key={section.order} section={section} />;
           case "industries":
             return <AiModernizationIndustries key={section.order} section={section} />;
-          case "outcome":
-            return (
-              <section key={section.order} className="relative">
-                <div className="mx-auto max-w-(--container-max) px-(--container-padding) py-[64px] text-center">
-                  {section.eyebrow && (
-                    <div className="mb-3 text-[14px] font-extrabold uppercase tracking-[0.16em] text-orange">
-                      {section.eyebrow}
-                    </div>
-                  )}
-                  <h2 className="text-[clamp(28px,3.2vw,38px)] leading-[1.08] font-bold tracking-[-0.03em] text-white">
-                    {section.heading}
-                  </h2>
-                  <p className="mx-auto mt-3.5 max-w-[640px] whitespace-pre-line text-[16px] leading-[1.6] text-text-66">
-                    {section.description}
-                  </p>
-                </div>
-              </section>
-            );
           case "faq":
-            return <AiModernizationFaq key={section.order} section={section} />;
-          case "related":
-            return <AiModernizationRelated key={section.order} section={section} />;
+            return <ServiceFaq key={section.order} section={section} />;
           case "finalCta":
-            return (
-              <FinalCta
-                key={section.order}
-                tone="orange"
-                paddingTop={20}
-                paddingBottom={100}
-                titleLineHeight={1.06}
-                titleFontSize="clamp(32px, 4vw, 46px)"
-                eyebrowWeight="var(--fw-extrabold)"
-                descriptionLineHeight={1.6}
-                maxWidth={1280}
-                primaryBtnClassName="!py-[16px] !px-[32px] !min-h-[52px] !rounded-[13px] !whitespace-normal !h-auto !shrink"
-                secondaryBtnClassName="!py-[16px] !px-[24px] !rounded-[13px]"
-                cardClassName="!p-[80px_40px]"
-                section={{
-                  eyebrow: section.eyebrow,
-                  title: section.title,
-                  description: section.description,
-                  ctaLabel: section.primaryCtaLabel,
-                  ctaLink: section.primaryCtaLink,
-                  secondaryCta:
-                    section.secondaryCtaLabel && section.secondaryCtaLink
-                      ? { label: section.secondaryCtaLabel, link: section.secondaryCtaLink }
-                      : undefined,
-                }}
-              />
-            );
+            return <AiModernizationClosingCta key={section.order} cta={section} outcome={outcome} />;
           default:
-            return null;
+            return null; // "outcome" is folded into the closing CTA
         }
       })}
     </main>

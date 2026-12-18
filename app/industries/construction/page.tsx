@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getConstructionPageContent } from "@/cms/api/industries/construction";
-import { ConstructionHero } from "./_components/construction-hero";
-import { ConstructionIntegrationsStrip } from "./_components/construction-integrations-strip";
-import { ConstructionChallenges } from "./_components/construction-challenges";
-import { ConstructionSolutions } from "./_components/construction-solutions";
-import { ConstructionLifecycleDiagram } from "./_components/construction-lifecycle-diagram";
-import { ConstructionAdvantage } from "./_components/construction-advantage";
-import { ConstructionImpact } from "./_components/construction-impact";
-import { ConnectedSystems } from "@/components/ui/ConnectedSystems";
-import { FinalCta } from "@/components/ui/final-cta";
+import MotionShell from "@/components/ui/MotionShell";
+import StatsBand from "@/components/ui/StatsBand";
+import { TileGrid } from "@/components/ui/TileGrid";
+import { ClosingCta } from "@/components/ui/closing-cta";
+import { withSource } from "@/lib/routes";
+import { IndustryHero } from "../_components/industry-hero";
+import { NamesStrip } from "../_components/names-strip";
+import { Pains } from "../_components/pains";
+import { Hub } from "../_components/hub";
+import { Matrix } from "../_components/matrix";
+import { Cases } from "../_components/cases";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getConstructionPageContent();
@@ -17,51 +19,102 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: content.seo.metaTitle, description: content.seo.metaDescription };
 }
 
+const SOURCE = "construction";
+
 export default async function ConstructionPage() {
   const content = await getConstructionPageContent();
   if (!content) notFound();
 
   const sections = content.sections.filter((section) => section !== undefined);
+  // Backgrounds alternate after the hero: first section plain, next tinted, and so on (stats band and name strip do not count).
+  let n = 0;
+  const alt = () => n++ % 2 === 1;
 
   return (
-    <main className="overflow-x-clip">
-      {sections.map((section) => {
-        switch (section.type) {
+    <MotionShell>
+      {sections.map((s) => {
+        switch (s.type) {
           case "hero":
-            return <ConstructionHero key={section.order} section={section} />;
+            return (
+              <div key={s.order}>
+                <IndustryHero
+                  eyebrow={s.eyebrow}
+                  title={s.title}
+                  highlight={s.titleHighlight}
+                  lede={s.subtitle}
+                  primary={{ label: s.primaryCtaLabel, href: withSource(s.primaryCtaLink, SOURCE) }}
+                  secondary={s.secondaryCtaLabel && s.secondaryCtaLink ? { label: s.secondaryCtaLabel, href: withSource(s.secondaryCtaLink, SOURCE) } : undefined}
+                  chips={s.chips}
+                  panel={s.panel ?? undefined}
+                />
+                {s.stats.length > 0 && <StatsBand stats={s.stats.map((x) => ({ value: x.value, label: x.label }))} />}
+              </div>
+            );
           case "integrationsStrip":
-            return <ConstructionIntegrationsStrip key={section.order} section={section} />;
+            return <NamesStrip key={s.order} label={s.label} names={s.partners.map((p) => p.name)} />;
           case "challenges":
-            return <ConstructionChallenges key={section.order} section={section} />;
+            return <Pains key={s.order} id="challenges" eyebrow={s.eyebrow} title={s.title} lede={s.description || undefined} items={s.challenges.map((c) => c.label)} alt={alt()} />;
           case "solutions":
-            return <ConstructionSolutions key={section.order} section={section} />;
+            return (
+              <TileGrid
+                key={s.order}
+                id="solutions"
+                eyebrow={s.eyebrow}
+                title={s.title}
+                alt={alt()}
+                tiles={s.solutions.map((t) => ({
+                  title: t.title,
+                  description: t.description || undefined,
+                  icon: t.icon ? { url: t.icon.url, alternativeText: t.icon.alt } : null,
+                }))}
+              />
+            );
           case "lifecycleDiagram":
-            return <ConstructionLifecycleDiagram key={section.order} section={section} />;
+            return <Hub key={s.order} eyebrow={s.eyebrow} title={s.title} engineLabel={s.engineLabel} engineSubLabel={s.engineSubLabel || undefined} nodes={s.nodes.map((x) => x.name)} alt={alt()} />;
           case "advantage":
-            return <ConstructionAdvantage key={section.order} section={section} />;
-          case "impact":
-            return <ConstructionImpact key={section.order} section={section} />;
+            return (
+              <TileGrid
+                key={s.order}
+                numbered
+                cols={3}
+                eyebrow={s.eyebrow}
+                title={s.title}
+                lede={s.description || undefined}
+                alt={alt()}
+                tiles={s.points.map((p) => ({ title: p.title, description: p.description || undefined, icon: null }))}
+                result={s.resultTitle ? { title: s.resultTitle, description: s.resultDescription || undefined } : undefined}
+              />
+            );
           case "connectedSystems":
-            return <ConnectedSystems key={section.order} section={section} />;
+            return <Matrix key={s.order} eyebrow={s.eyebrow} title={s.title} lede={s.description || undefined} alt={alt()} categories={s.categories.map((c) => ({ name: c.name, items: c.items }))} />;
+          case "impact":
+            return (
+              <Cases
+                key={s.order}
+                eyebrow={s.eyebrow}
+                title={s.title}
+                alt={alt()}
+                cases={s.caseStudies.map((c) => ({
+                  metric: c.metric || undefined,
+                  label: c.label || undefined,
+                  title: c.title,
+                  description: c.description || undefined,
+                  linkLabel: c.linkLabel || undefined,
+                  href: c.link ? withSource(c.link, SOURCE) : undefined,
+                }))}
+              />
+            );
           case "finalCta":
             return (
-              <FinalCta
-                key={section.order}
-                tone="amber"
-                paddingTop={56}
-                paddingBottom={100}
-                titleLineHeight={1.06}
-                maxWidth={1280}
-                primaryBtnClassName="!py-[16px] !px-[32px] !min-h-[52px] !rounded-[13px] !whitespace-normal !h-auto !shrink"
-                secondaryBtnClassName="!py-[16px] !px-[24px] !rounded-[12px]"
-                cardClassName="!p-[80px_40px]"
+              <ClosingCta
+                key={s.order}
                 section={{
-                  eyebrow: section.eyebrow,
-                  title: section.title,
-                  description: section.description,
-                  ctaLabel: section.primaryCtaLabel,
-                  ctaLink: section.primaryCtaLink,
-                  secondaryCta: { label: section.secondaryCtaLabel, link: section.secondaryCtaLink },
+                  eyebrow: s.eyebrow,
+                  title: s.title,
+                  description: s.description,
+                  ctaLabel: s.primaryCtaLabel,
+                  ctaLink: withSource(s.primaryCtaLink, SOURCE),
+                  secondaryCta: s.secondaryCtaLabel && s.secondaryCtaLink ? { label: s.secondaryCtaLabel, link: withSource(s.secondaryCtaLink, SOURCE) } : undefined,
                 }}
               />
             );
@@ -69,6 +122,6 @@ export default async function ConstructionPage() {
             return null;
         }
       })}
-    </main>
+    </MotionShell>
   );
 }

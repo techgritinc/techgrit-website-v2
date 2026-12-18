@@ -20,6 +20,7 @@ export type StrapiNewsletterSection = {
     ctaLink: string | null;
     extraTitle: string | null;
     highlightTitle: string | null;
+    tagline?: string | null;
     ctaFormFields: StrapiNewsletterFormField[];
   };
   __component: "home.tga-ifirst-engineer";
@@ -28,6 +29,7 @@ export type StrapiNewsletterSection = {
 export type NewsletterField = { id: string; placeholder: string };
 
 export type NewsletterData = {
+  tagline: string;
   sectionTitle: string;
   sectionSubtitle: string;
   title: string;
@@ -42,6 +44,7 @@ export function pickNewsletterSection(sections: AnySection[]): StrapiNewsletterS
 
 export function toNewsletter(section: StrapiNewsletterSection): NewsletterData {
   return {
+    tagline: section.Newsletter.tagline?.trim() ?? "",
     sectionTitle: section.title,
     sectionSubtitle: section.subtitle.trim(),
     title: section.Newsletter.title,

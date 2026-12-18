@@ -1,18 +1,15 @@
 import type { SummaryBodySection } from "@/cms/types/job-detail-types";
 
+/** Summary block (v2): optional heading + paragraphs, inside the page's readable column. */
 export function JobSummarySection({ section }: { section: SummaryBodySection }) {
   return (
-    <section className="tg-container px-[var(--space-15)] py-[8px]">
-      <div className="max-w-[1040px]">
-        {section.title ? <h2 className="text-[24px] leading-[normal]">{section.title}</h2> : null}
-        <div className={section.title ? "mt-[16px] flex flex-col gap-[12px]" : "flex flex-col gap-[12px]"}>
-          {section.paragraphs.map((paragraph, index) => (
-            <p key={index} className="text-[16px] leading-[1.75] text-secondary">
-              {paragraph}
-            </p>
-          ))}
-        </div>
-      </div>
-    </section>
+    <div className="flex flex-col gap-4">
+      {section.title && <h2 className="m-0 font-heading-calibri text-[28px] leading-9 font-semibold tracking-[-0.02em] min-[768px]:tracking-[-0.03em] text-primary">{section.title}</h2>}
+      {section.paragraphs.map((paragraph, index) => (
+        <p key={index} className="m-0 text-body-fluid leading-[1.55] text-secondary">
+          {paragraph}
+        </p>
+      ))}
+    </div>
   );
 }
