@@ -42,8 +42,8 @@ export default function LifeCollage({ data }: { data: CultureGalleryData }) {
   if (!tiles.length) return null;
 
   return (
-    <section className="flex flex-col gap-7 px-(--container-padding) py-10 sm:py-12 lg:py-[120px] xl:flex-row xl:items-center xl:gap-20">
-      <div className="flex w-full flex-col items-start gap-5 xl:w-[440px] xl:shrink-0 xl:gap-6">
+    <section className="flex flex-col gap-7 px-(--container-padding) py-10 sm:py-12 lg:py-[120px] lg:flex-row lg:items-center lg:gap-20">
+      <div className="flex w-full flex-col items-start gap-5 lg:w-[440px] lg:shrink-0 lg:gap-6">
         {data.badgeLabel && <HomeEyebrow>{data.badgeLabel}</HomeEyebrow>}
         <h2 data-tg="rise" style={tgDelay(80)} className="tg-h2">
           {data.title.replace(/\.$/, "")}
@@ -59,7 +59,7 @@ export default function LifeCollage({ data }: { data: CultureGalleryData }) {
 
       <div
         data-tg="settle"
-        className="tg-gallery scrollbar-none -mx-(--container-padding) flex w-auto min-w-0 snap-x snap-mandatory scroll-px-(--container-padding) gap-4 overflow-x-auto px-(--container-padding) pb-2 sm:mx-0 sm:grid sm:w-full sm:snap-none sm:grid-cols-2 sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0 xl:relative xl:block xl:h-[440px] xl:flex-1"
+        className="tg-gallery scrollbar-none -mx-(--container-padding) flex w-auto min-w-0 snap-x snap-mandatory scroll-px-(--container-padding) gap-4 overflow-x-auto px-(--container-padding) pb-2 sm:mx-0 sm:grid sm:w-full sm:snap-none sm:grid-cols-2 sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:relative lg:block lg:h-[440px] lg:flex-1"
       >
         {tiles.map((item, i) => {
           const slot = SLOTS[i];
@@ -83,7 +83,7 @@ export default function LifeCollage({ data }: { data: CultureGalleryData }) {
                     portalTarget={open?.id === item.id ? modalVideoContainer : undefined}
                   />
                 ) : item.src ? (
-                  <Image src={item.src} alt={item.alt} fill sizes="(min-width: 1280px) 30vw, (min-width: 560px) 50vw, 78vw" className="object-cover" />
+                  <Image src={item.src} alt={item.alt} fill sizes="(min-width: 1140px) 30vw, (min-width: 560px) 50vw, 78vw" className="object-cover" />
                 ) : null}
               </span>
               {item.alt && <span className="tg-photo-cap">{item.alt}</span>}
