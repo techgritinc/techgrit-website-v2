@@ -27,11 +27,11 @@ export function AiStrategyRoadmapHero({ data }: { data: HeroSection }) {
   return (
     <section
       id="top"
-      className="relative flex flex-col items-center gap-9 px-(--container-padding) pb-12 pt-16 lg:pb-24 min-[1360px]:flex-row min-[1360px]:gap-16 min-[1360px]:pt-[104px]"
+      className="relative flex flex-col items-center gap-9 px-(--container-padding) pb-12 pt-16 lg:pb-24 min-[1200px]:flex-row min-[1200px]:gap-16 min-[1200px]:pt-[104px]"
     >
       <div aria-hidden="true" className="tg-am-hero-glow pointer-events-none absolute right-[-120px] top-[-160px] h-[760px] w-[1000px]" />
 
-      <div className="relative z-[1] flex w-full min-w-0 flex-col items-start gap-6 md:gap-8 min-[1360px]:flex-1">
+      <div className="relative z-[1] flex w-full min-w-0 flex-col items-start gap-6 md:gap-8 min-[1200px]:flex-1">
         {data.eyebrow && (
           <span
             data-tg="rise-sm"
@@ -74,7 +74,7 @@ export function AiStrategyRoadmapHero({ data }: { data: HeroSection }) {
       </div>
 
       {data.visual && (
-        <div className="relative z-[1] w-full shrink-0 min-[1360px]:w-auto" aria-hidden="true">
+        <div className="relative z-[1] w-full shrink-0 min-[1200px]:w-auto" aria-hidden="true">
           <div
             data-tg="fade"
             data-load=""

@@ -4,7 +4,7 @@ import { SparkleIcon } from "./icons";
 
 // v2 page hero (design: app/insights/_light/Hero.tsx): badge, headline (gradient highlight), lede.
 // `centered` stacks and centres the copy (listing pages); otherwise copy left and an optional
-// `aside` (image or panel) on the right from xl (1280px). `children` render under the lede
+// `aside` (image or panel) on the right from lg (1140px). `children` render under the lede
 // (CTA row, contact details). `fit` makes the hero fill the viewport from xl.
 export default function PageHero({
   eyebrow,
@@ -43,12 +43,12 @@ export default function PageHero({
   return (
     <section
       id="top"
-      className={`relative flex flex-col items-center px-(--container-padding) pt-16 xl:gap-16 ${roomy ? `gap-9 pb-12 ${tall ? "lg:pb-24" : "lg:pb-20"}` : "gap-8 pb-14"} ${
+      className={`relative flex flex-col items-center px-(--container-padding) pt-16 lg:gap-16 ${roomy ? `gap-9 pb-12 ${tall ? "lg:pb-24" : "lg:pb-20"}` : "gap-8 pb-14"} ${
         fit ? "xl:min-h-[calc(100svh-var(--nav-bar-height))] xl:justify-center xl:py-10" : roomy ? `xl:pb-24 ${tall ? "xl:pt-[112px]" : "xl:pt-[104px]"}` : "xl:pb-20 xl:pt-[104px]"
-      } ${aside ? "xl:flex-row" : ""}`}
+      } ${aside ? "lg:flex-row" : ""}`}
     >
       <div aria-hidden="true" className="tg-hero-glow" />
-      <div className={`relative z-[1] flex w-full min-w-0 flex-col ${roomy ? "gap-6 md:gap-8" : "gap-7"} ${centered ? "mx-auto max-w-[860px] items-center text-center" : "items-start xl:flex-1"}`}>
+      <div className={`relative z-[1] flex w-full min-w-0 flex-col ${roomy ? "gap-6 md:gap-8" : "gap-7"} ${centered ? "mx-auto max-w-[860px] items-center text-center" : "items-start lg:flex-1"}`}>
         {eyebrow && (
           <span
             data-tg="rise-sm"
@@ -72,7 +72,7 @@ export default function PageHero({
         )}
       </div>
       {aside && (
-        <div data-tg="settle" data-load style={{ ["--tg-d" as string]: asideNarrow ? "300ms" : "360ms" }} className={`relative z-[1] w-full shrink-0 ${asideNarrow === "orbit" ? "max-w-[460px] xl:w-[460px]" : asideNarrow ? "max-w-[520px] xl:w-[480px]" : "max-w-[600px] xl:w-[520px]"}`}>
+        <div data-tg="settle" data-load style={{ ["--tg-d" as string]: asideNarrow ? "300ms" : "360ms" }} className={`relative z-[1] w-full shrink-0 ${asideNarrow === "orbit" ? "max-w-[460px] lg:w-[460px]" : asideNarrow ? "max-w-[520px] lg:w-[480px]" : "max-w-[600px] lg:w-[520px]"}`}>
           {aside}
         </div>
       )}

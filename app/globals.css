@@ -2290,8 +2290,8 @@
   .tg-photo:hover .tg-photo-media { transform: scale(1.04); }
   .tg-photo.tg-slot { position: relative; flex: none; width: min(300px, 78vw); height: 360px; scroll-snap-align: start; }
   @media (min-width: 560px) { .tg-photo.tg-slot { position: absolute; left: var(--l); top: var(--t); width: var(--w); height: var(--h); scroll-snap-align: none; } }
-  /* 560–1279px the container is a 2-column grid (utilities in LifeCollage); tiles flow in it. */
-  @media (min-width: 560px) and (max-width: 1279px) {
+  /* 560–1139px the container is a 2-column grid (utilities in LifeCollage); tiles flow in it. */
+  @media (min-width: 560px) and (max-width: 1139px) {
     .tg-gallery .tg-photo { position: relative; left: auto !important; top: auto !important; width: auto !important; height: 180px !important; }
     .tg-gallery .tg-photo:first-child { grid-column: 1 / -1; height: 240px !important; }
   }

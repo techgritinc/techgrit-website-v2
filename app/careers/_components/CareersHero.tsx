@@ -51,7 +51,7 @@ function HeroCollage({ images }: { images: CollageImage[] }) {
 
   return (
     <div className="tg-panel p-3 sm:p-4">
-      <div className="relative z-[1] grid auto-rows-[130px] grid-cols-2 gap-3 sm:auto-rows-[170px] sm:gap-4 xl:auto-rows-[160px]">
+      <div className="relative z-[1] grid auto-rows-[130px] grid-cols-2 gap-3 sm:auto-rows-[170px] sm:gap-4 lg:auto-rows-[160px]">
         {images.map((image, index) => {
           const isVideo = image.type === "video";
           // YouTube tiles show a thumbnail and play only on hover, with the play button hidden.
