@@ -20,14 +20,14 @@ export function SoftwareProductEngineeringHero({ data }: { data: HeroSection }) 
   return (
     <section
       id="top"
-      className="relative flex flex-col items-center gap-9 px-(--container-padding) pb-12 pt-16 lg:pb-24 xl:flex-row xl:gap-[72px] xl:pt-[112px]"
+      className="relative flex flex-col items-center gap-9 px-(--container-padding) pb-12 pt-16 lg:pb-24 min-[1200px]:flex-row min-[1200px]:gap-[72px] min-[1200px]:pt-[112px]"
     >
       <div
         aria-hidden="true"
         className="tg-am-hero-glow pointer-events-none absolute right-[-120px] top-[-120px] h-[600px] w-[900px]"
       />
 
-      <div className="relative z-[1] flex w-full min-w-0 flex-col items-start gap-6 md:gap-8 xl:max-w-[720px] xl:flex-1">
+      <div className="relative z-[1] flex w-full min-w-0 flex-col items-start gap-6 md:gap-8 min-[1200px]:max-w-[720px] min-[1200px]:flex-1">
         <span
           data-tg="rise-sm"
           data-load=""

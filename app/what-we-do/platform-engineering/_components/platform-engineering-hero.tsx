@@ -30,11 +30,11 @@ export function PlatformEngineeringHero({ data }: { data: HeroSection }) {
   return (
     <section
       id="top"
-      className="relative flex flex-col items-center gap-9 px-(--container-padding) pb-12 pt-16 lg:pb-24 xl:flex-row xl:gap-16 xl:pt-[112px]"
+      className="relative flex flex-col items-center gap-9 px-(--container-padding) pb-12 pt-16 lg:pb-24 min-[1200px]:flex-row min-[1200px]:gap-16 min-[1200px]:pt-[112px]"
     >
       <div aria-hidden="true" className="tg-am-hero-glow pointer-events-none absolute right-[-120px] top-[-120px] h-[600px] w-[900px]" />
 
-      <div className="relative z-[1] flex w-full min-w-0 flex-col items-start gap-6 md:gap-8 xl:flex-1">
+      <div className="relative z-[1] flex w-full min-w-0 flex-col items-start gap-6 md:gap-8 min-[1200px]:flex-1">
         {data.pill && (
           <span
             data-tg="rise-sm"
@@ -77,7 +77,7 @@ export function PlatformEngineeringHero({ data }: { data: HeroSection }) {
       {/* "Developer portal · Create a new service" card — a CMS asset (GIF/video/image; Hero → visual). Mobile file
           below 768px, desktop file in a fixed 568x520 box from 768px. Omitted when no file is published. */}
       {data.visual && (
-        <div className="relative z-[1] w-full shrink-0 xl:w-auto" aria-hidden="true">
+        <div className="relative z-[1] w-full shrink-0 min-[1200px]:w-auto" aria-hidden="true">
           <div data-tg="fade" data-load="" className="relative mx-auto w-full max-w-[440px] min-[768px]:h-[520px] min-[768px]:w-[568px] min-[768px]:max-w-none">
             <PlatformEngineeringVisual
               sources={data.visual}
