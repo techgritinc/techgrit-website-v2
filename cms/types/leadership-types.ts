@@ -1,4 +1,5 @@
 import type { FinalCtaContent } from "@/components/ui/final-cta";
+import type { PageSeo } from "./strapi-common";
 
 export type { FinalCtaContent } from "@/components/ui/final-cta";
 
@@ -49,10 +50,7 @@ export interface WhyItMattersSection {
   tiles: RationaleTile[];
 }
 
-export interface LeadershipSeo {
-  metaTitle: string;
-  metaDescription: string;
-}
+export type LeadershipSeo = PageSeo;
 
 // A flat named record, not the discriminated-union `sections[]` array our-story-types.ts
 // uses — this page's four sections are fixed in order by the reference (not

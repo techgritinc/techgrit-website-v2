@@ -7,10 +7,11 @@ import PageHero from "@/components/ui/PageHero";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { LeadershipProfilesGrid } from "@/app/about/leadership-advisory/_components/leadership-profiles-grid";
 import { TileGrid } from "@/components/ui/TileGrid";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getInsightsPageContent("whitepapers");
-  return content ? { title: content.seo.metaTitle, description: content.seo.metaDescription } : {};
+  return buildMetadata(content?.seo);
 }
 
 // v2 light Whitepapers page: centred hero with the file download, "what you'll learn" tiles, authors.

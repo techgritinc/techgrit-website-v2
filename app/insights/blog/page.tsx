@@ -6,15 +6,13 @@ import PageHero from "@/components/ui/PageHero";
 import { SubscribePanel } from "../_components/subscribe-form";
 import { FeaturedPost } from "./_components/featured-post";
 import { BlogFilterableSection } from "./_components/blog-filterable-section";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getBlogData();
   if (!content) return {};
 
-  return {
-    title: content.seo.metaTitle,
-    description: content.seo.metaDescription,
-  };
+  return buildMetadata(content.seo);
 }
 
 // v2 light Blog page: centred hero, featured post, topic chips + post grid, subscribe panel.

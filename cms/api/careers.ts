@@ -23,6 +23,7 @@ import type {
   StrapiTabFiltersSection,
 } from "../types/careers-types";
 import type { StrapiHeroSection, StrapiStatisticsSection } from "../shared/reusable-sections";
+import { toSeoSocial } from "../utils/seo";
 
 // NOTE: populate paths for the dynamic zone follow Strapi v5's `on`-keyed syntax, same
 // convention as cms/api/construction.ts and cms/api/contact.ts. This is the single source
@@ -246,6 +247,7 @@ export const getCareersPageContent = cache(async (): Promise<CareersPageContent 
     seo: {
       metaTitle: data.seo?.metaTitle ?? "",
       metaDescription: data.seo?.metaDescription ?? "",
+      social: toSeoSocial(data.seo),
     },
     hero: mapCareersHero(hero),
     stats: mapStatistics(statistics).map(({ value, label }) => ({ value, label })),

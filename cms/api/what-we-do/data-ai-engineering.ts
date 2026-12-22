@@ -32,6 +32,7 @@ import type {
   ValuePropositionTile,
   WhySection,
 } from "@/app/what-we-do/data-ai-engineering/_data/types";
+import { toSeoSocial } from "../../utils/seo";
 
 const DATA_AI_ENGINEERING_ENDPOINT = "/api/pages/by-slug/data-and-ai-engineering";
 
@@ -318,7 +319,7 @@ export async function getDataAiEngineeringData(): Promise<DataAiEngineeringPageC
   if (sections.length === 0) return null;
 
   return {
-    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription } : null,
+    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription, social: toSeoSocial(data.seo) } : null,
     sections,
   };
 }

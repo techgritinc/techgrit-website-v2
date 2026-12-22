@@ -20,6 +20,7 @@ import type {
   StrapiProvenImpactSection,
   StrapiServiceDetailSection,
 } from "../../types/fintech";
+import { toSeoSocial } from "../../utils/seo";
 
 const FINTECH_ENDPOINT =
   "/api/pages/by-slug/fintech" +
@@ -126,6 +127,7 @@ export const getFintechPageContent = cache(async (): Promise<FintechPageContent 
     seo: {
       metaTitle: data.seo?.metaTitle ?? "",
       metaDescription: data.seo?.metaDescription ?? "",
+      social: toSeoSocial(data.seo),
     },
     sections,
   };

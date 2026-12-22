@@ -11,15 +11,13 @@ import { AiStrategyRoadmapLifecycle } from "./_components/ai-strategy-roadmap-li
 import { AiStrategyRoadmapWhy } from "./_components/ai-strategy-roadmap-why";
 import { AiStrategyRoadmapAdvisorySegments } from "./_components/ai-strategy-roadmap-advisory-segments";
 import { AiStrategyRoadmapClosingCta } from "./_components/ai-strategy-roadmap-closing-cta";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getAiStrategyRoadmapData();
   if (!content || !content.seo) return {};
 
-  return {
-    title: content.seo.metaTitle,
-    description: content.seo.metaDescription,
-  };
+  return buildMetadata(content.seo);
 }
 
 // Adds `tg-js` (hides [data-tg] until revealed) only when JS runs; HomeMotion sets __tgReady. If hydration

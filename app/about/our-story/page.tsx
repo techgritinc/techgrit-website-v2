@@ -13,11 +13,12 @@ import { AboutUsValues } from "./_components/about-us-values";
 import { AboutHowWeWork } from "./_components/about-how-we-work";
 import { AboutUsPartner } from "./_components/about-us-partner";
 import type { AboutPageSectionEntry } from "@/cms/types/our-story-types";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getAboutPageContent();
   if (!content) return {};
-  return { title: content.seo.metaTitle, description: content.seo.metaDescription };
+  return buildMetadata(content.seo);
 }
 
 // v2 light Our Story page: hero + photo panel, stats band, who-you-are bento, role statement, value rows,

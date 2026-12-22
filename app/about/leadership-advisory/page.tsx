@@ -7,11 +7,12 @@ import { withSource } from "@/lib/routes";
 import { LeadershipHero } from "./_components/leadership-hero";
 import { LeadershipProfiles } from "./_components/leadership-profiles";
 import { LeadershipWhyItMatters } from "./_components/leadership-why-it-matters";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getLeadershipPageContent();
   if (!content) return {};
-  return { title: content.seo.metaTitle, description: content.seo.metaDescription };
+  return buildMetadata(content.seo);
 }
 
 // v2 light Leadership & Advisory page: hero + roster panel, leader rows, "why it matters" columns, closing CTA.

@@ -61,10 +61,8 @@ export interface NewsletterPanelContent {
   successText: string;
 }
 
-export interface PageSeo {
-  metaTitle: string;
-  metaDescription: string;
-}
+import type { PageSeo } from "@/cms/types/strapi-common";
+export type { PageSeo };
 
 export interface Topic {
   label: string;

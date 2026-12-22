@@ -26,6 +26,8 @@ import type { StrapiCaseStudiesSection, CaseStudiesData } from "./case-studies";
 import type { StrapiBlogSection, BlogSectionData } from "./blog-section";
 import type { StrapiCultureGallerySection, CultureGalleryData } from "./culture-gallery";
 import type { StrapiCtaBannerSection, CtaBannerData } from "./cta-banner";
+import { toSeoSocial } from "../../utils/seo";
+import type { SeoSocial } from "../../types/strapi-common";
 
 // The homepage is a single Strapi dynamic zone (`sections`), unlike header/footer's
 // fixed-shape single-collection endpoints — the whole page is fetched in one call here,
@@ -55,7 +57,7 @@ type StrapiHomeData = {
 };
 
 export type HomeData = {
-  seo: { metaTitle: string | null; metaDescription: string | null } | null;
+  seo: { metaTitle: string | null; metaDescription: string | null; social: SeoSocial } | null;
   hero?: HeroData;
   trustedClients?: TrustedClientsData;
   newsletter?: NewsletterData;
@@ -105,7 +107,7 @@ export const getHomeData = cache(async (): Promise<HomeData | null> => {
   const ctaBannerSection = pickCtaBannerSection(sections);
 
   return {
-    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription } : null,
+    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription, social: toSeoSocial(data.seo) } : null,
     hero,
     trustedClients: trustedClientsSection ? toTrustedClients(trustedClientsSection) : undefined,
     newsletter: newsletterSection ? toNewsletter(newsletterSection) : undefined,

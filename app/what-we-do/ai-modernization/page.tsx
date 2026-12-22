@@ -13,15 +13,13 @@ import { AiModernizationWhy } from "./_components/ai-modernization-why";
 import { AiModernizationIndustries } from "./_components/ai-modernization-industries";
 import ServiceFaq from "@/components/ui/ServiceFaq";
 import { AiModernizationClosingCta } from "./_components/ai-modernization-closing-cta";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getAiModernizationData();
   if (!content?.seo) return {};
 
-  return {
-    title: content.seo.metaTitle,
-    description: content.seo.metaDescription,
-  };
+  return buildMetadata(content.seo);
 }
 
 // Adds `tg-js` (hides [data-tg] until revealed) only when JS runs; HomeMotion sets __tgReady. If hydration

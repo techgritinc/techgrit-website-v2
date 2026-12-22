@@ -7,11 +7,12 @@ import { WhyJoinSection } from "./_components/WhyJoinSection";
 import { OpenRolesSection } from "./_components/open-roles-section";
 import { CareersCta } from "./_components/CareersCta";
 import { getCareersPageContent } from "@/cms/api/careers";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getCareersPageContent();
   if (!content) return {};
-  return { title: content.seo.metaTitle, description: content.seo.metaDescription };
+  return buildMetadata(content.seo);
 }
 
 // v2 light Careers page: hero + collage panel (stats inside the hero), benefit tiles, role rows with

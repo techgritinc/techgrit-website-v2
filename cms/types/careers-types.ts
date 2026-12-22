@@ -132,10 +132,8 @@ export type StrapiCareersPage = {
 // none anymore).
 // ---------------------------------------------------------------------------
 
-export interface PageSeo {
-  metaTitle: string;
-  metaDescription: string;
-}
+import type { PageSeo } from "./strapi-common";
+export type { PageSeo };
 
 export interface CollageImage {
   src: string;

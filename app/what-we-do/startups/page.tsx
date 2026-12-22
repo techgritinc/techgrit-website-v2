@@ -11,15 +11,13 @@ import { StartupsCapabilities } from "./_components/startups-capabilities";
 import { StartupsWhy } from "./_components/startups-why";
 import { StartupsWhoWeHelp } from "./_components/startups-who-we-help";
 import { StartupsClosingCta } from "./_components/startups-closing-cta";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getStartupsData();
   if (!content || !content.seo) return {};
 
-  return {
-    title: content.seo.metaTitle,
-    description: content.seo.metaDescription,
-  };
+  return buildMetadata(content.seo);
 }
 
 // Adds `tg-js` (hides [data-tg] until revealed) only when JS runs; HomeMotion sets __tgReady. If hydration

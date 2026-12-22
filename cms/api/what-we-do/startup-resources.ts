@@ -19,6 +19,7 @@ import type {
   StartupResourcesPageContent,
   StartupResourcesSection,
 } from "@/app/what-we-do/startup-resources/_data/types";
+import { toSeoSocial } from "../../utils/seo";
 
 const STARTUP_RESOURCES_ENDPOINT = "/api/pages/by-slug/startup-resources";
 
@@ -124,7 +125,7 @@ export async function getStartupResourcesData(): Promise<StartupResourcesPageCon
   if (sections.length === 0) return null;
 
   return {
-    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription } : null,
+    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription, social: toSeoSocial(data.seo) } : null,
     sections,
   };
 }

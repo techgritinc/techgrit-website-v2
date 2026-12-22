@@ -3,13 +3,11 @@ import { getServicesData } from "@/cms/api/services";
 import { ServicesHero } from "./_components/services-hero";
 import { ServicesAccordion } from "./_components/services-accordion";
 import { ServicesFinalCta } from "./_components/services-final-cta";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getServicesData();
-  return {
-    title: content.seo.metaTitle,
-    description: content.seo.metaDescription,
-  };
+  return buildMetadata(content.seo);
 }
 
 export default async function ServicesPage() {

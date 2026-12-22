@@ -1,7 +1,5 @@
-export interface PageSeo {
-  metaTitle: string;
-  metaDescription: string;
-}
+import type { PageSeo } from "@/cms/types/strapi-common";
+export type { PageSeo };
 
 export interface SectionImage {
   url: string;

@@ -9,15 +9,13 @@ import { EngagementModelsHero } from "./_components/hero";
 import { EngagementModelsWhy } from "./_components/why";
 import { EngagementModelsBestFit } from "./_components/best-fit";
 import { cleanTitle } from "./_components/util";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getEngagementModelsData();
   if (!content) return {};
 
-  return {
-    title: content.seo.metaTitle,
-    description: content.seo.metaDescription,
-  };
+  return buildMetadata(content.seo);
 }
 
 const SOURCE = "engagement-models";

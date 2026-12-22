@@ -10,11 +10,12 @@ import type {
   ContactHeroSection,
   NextStepsSection,
 } from "@/cms/types/contact-types";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getContactPageContent();
   if (!content) return {};
-  return { title: content.seo.metaTitle, description: content.seo.metaDescription };
+  return buildMetadata(content.seo);
 }
 
 // v2 light Contact page: hero (copy + contact details left, form panel right from xl),

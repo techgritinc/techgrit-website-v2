@@ -65,10 +65,8 @@ export type StrapiHealthcarePage = {
 // the Strapi shapes above; never sourced from static content.
 // ---------------------------------------------------------------------------
 
-export interface PageSeo {
-  metaTitle: string;
-  metaDescription: string;
-}
+import type { PageSeo } from "./strapi-common";
+export type { PageSeo };
 
 export interface SectionImage {
   url: string;

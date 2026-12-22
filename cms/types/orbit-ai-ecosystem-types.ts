@@ -252,10 +252,8 @@ export type OrbitAiSection =
   | ServiceDetailSection
   | FinalCtaSection;
 
-export interface PageSeo {
-  metaTitle: string;
-  metaDescription: string;
-}
+import type { PageSeo } from "./strapi-common";
+export type { PageSeo };
 
 export interface OrbitAiPageContent {
   seo: PageSeo;

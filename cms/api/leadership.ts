@@ -10,6 +10,7 @@ import type {
   RationaleTile,
   WhyItMattersSection,
 } from "../types/leadership-types";
+import { toSeoSocial } from "../utils/seo";
 
 const LEADERSHIP_ENDPOINT =
   "/api/pages/by-slug/leadership-advisory" +
@@ -129,6 +130,7 @@ export const getLeadershipPageContent = cache(async (): Promise<LeadershipPageCo
     seo: {
       metaTitle: data.seo?.metaTitle ?? "",
       metaDescription: data.seo?.metaDescription ?? "",
+      social: toSeoSocial(data.seo),
     },
     hero: {
       badgeLabel: heroFields.eyebrow,
