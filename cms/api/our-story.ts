@@ -28,6 +28,7 @@ import type {
   ValuesSection,
   WhoYouAreSection,
 } from "../types/our-story-types";
+import { toSeoSocial } from "../utils/seo";
 
 // Populate paths follow Strapi v5's `on`-keyed dynamic-zone syntax, same convention as
 // cms/api/construction.ts and cms/api/contact.ts.
@@ -240,7 +241,7 @@ export const getAboutPageContent = cache(async (): Promise<AboutPageContent | nu
   if (!data) return null;
 
   return {
-    seo: { metaTitle: data.seo?.metaTitle ?? "", metaDescription: data.seo?.metaDescription ?? "" },
+    seo: { metaTitle: data.seo?.metaTitle ?? "", metaDescription: data.seo?.metaDescription ?? "", social: toSeoSocial(data.seo) },
     sections: mapAboutSections(data.sections),
   };
 });

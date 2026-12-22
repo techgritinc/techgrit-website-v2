@@ -12,15 +12,13 @@ import { OrbitAiChallenges } from "./_components/challenges";
 import { OrbitAiAchieve } from "./_components/achieve";
 import { OrbitAiTimeline } from "./_components/timeline";
 import { OrbitAiWhy } from "./_components/why";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getOrbitAiEcosystemData();
   if (!content) return {};
 
-  return {
-    title: content.seo.metaTitle,
-    description: content.seo.metaDescription,
-  };
+  return buildMetadata(content.seo);
 }
 
 const SOURCE = "orbit-ai";

@@ -32,6 +32,7 @@ import type {
   ValuePropositionTile,
   WhySection,
 } from "@/app/what-we-do/ai-modernization/_data/types";
+import { toSeoSocial } from "../../utils/seo";
 
 const AI_MODERNIZATION_ENDPOINT = "/api/pages/by-slug/ai-accelerated-modernization";
 
@@ -313,7 +314,7 @@ export const getAiModernizationData = cache(async (): Promise<AiModernizationPag
   if (sections.length === 0) return null;
 
   return {
-    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription } : null,
+    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription, social: toSeoSocial(data.seo) } : null,
     sections,
   };
 });

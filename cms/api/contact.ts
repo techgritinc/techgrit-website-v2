@@ -20,6 +20,7 @@ import type {
   StrapiContactSection,
   StrapiNextStepsSection,
 } from "../types/contact-types";
+import { toSeoSocial } from "../utils/seo";
 
 // NOTE: populate paths for the dynamic zone follow Strapi v5's `on`-keyed syntax, same
 // convention as cms/api/construction.ts — verified directly against the live CMS instance.
@@ -160,6 +161,7 @@ export const getContactPageContent = cache(async (): Promise<ContactPageContent 
     seo: {
       metaTitle: data.seo?.metaTitle ?? "",
       metaDescription: data.seo?.metaDescription ?? "",
+      social: toSeoSocial(data.seo),
     },
     sections: mapContactSections(data.sections),
   };

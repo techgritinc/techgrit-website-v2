@@ -93,10 +93,8 @@ export type StrapiAboutPage = {
 
 // --- Presentational shapes (produced by mapping the Strapi shapes above) ---
 
-export interface PageSeo {
-  metaTitle: string;
-  metaDescription: string;
-}
+import type { PageSeo } from "./strapi-common";
+export type { PageSeo };
 
 export interface SectionImage {
   url: string;

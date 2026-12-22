@@ -17,6 +17,7 @@ import type {
   StrapiSummarySection,
 } from "../types/job-detail-types";
 import type { ApplicationFormContent, JobFormField } from "../types/careers-types";
+import { toSeoSocial } from "../utils/seo";
 
 // Deep-populate query for every job-detailed-view.* component, plus the two generic shared
 // components (application-form-content, cta-banner) this page's dynamic zone also carries —
@@ -151,8 +152,9 @@ export const getJobDetailContent = cache(async (slug: string): Promise<JobDetail
 
   return {
     seo: {
-      title: data.seo?.metaTitle ?? header.title,
-      description: data.seo?.metaDescription ?? "",
+      metaTitle: data.seo?.metaTitle ?? header.title,
+      metaDescription: data.seo?.metaDescription ?? "",
+      social: toSeoSocial(data.seo),
     },
     header: mapHeader(header),
     body,

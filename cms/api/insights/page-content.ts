@@ -2,10 +2,11 @@ import { cache } from "react";
 import { fetchCms } from "../fetcher";
 import { resolveMediaUrl } from "../../utils/media";
 import { parseYouTubeId } from "../../utils/youtube";
-import type { StrapiMedia, StrapiSeo } from "../../types/strapi-common";
+import type { PageSeo, StrapiMedia, StrapiSeo } from "../../types/strapi-common";
 import type { LeaderProfile } from "../../types/leadership-types";
 import type { ReviewsData, Testimonial } from "../home/reviews";
 import type { HeroSection, WhySection } from "@/app/what-we-do/ai-modernization/_data/types";
+import { toSeoSocial } from "../../utils/seo";
 
 type StrapiHeroSection = {
   __component: "page-reusable-sections.hero";
@@ -71,7 +72,7 @@ type StrapiInsightsSection =
 type StrapiInsightsPage = { seo: StrapiSeo; sections: StrapiInsightsSection[] };
 
 export type InsightsPageContent = {
-  seo: { metaTitle: string; metaDescription: string };
+  seo: PageSeo;
   hero: HeroSection;
   why: WhySection;
   profilesTitle: string;
@@ -204,7 +205,7 @@ export const getInsightsPageContent = cache(async (slug: "whitepapers" | "testim
   if (!hero || !why || !team) return null;
 
   return {
-    seo: { metaTitle: data.seo?.metaTitle ?? data.seo?.metaDescription ?? hero.title, metaDescription: data.seo?.metaDescription ?? hero.subtitle ?? "" },
+    seo: { metaTitle: data.seo?.metaTitle ?? data.seo?.metaDescription ?? hero.title, metaDescription: data.seo?.metaDescription ?? hero.subtitle ?? "", social: toSeoSocial(data.seo) },
     hero: toHero(hero),
     why: toWhy(why),
     profilesTitle: team.title ?? "",

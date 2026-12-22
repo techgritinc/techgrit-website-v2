@@ -24,6 +24,7 @@ import type {
   StrapiOrbitAiSection,
   StrapiOrbitAiServiceDetailSection,
 } from "../../types/orbit-ai-ecosystem-types";
+import { toSeoSocial } from "../../utils/seo";
 
 const ORBIT_AI_ECOSYSTEM_ENDPOINT = "/api/pages/by-slug/orbit-ai-ecosystem";
 
@@ -221,6 +222,7 @@ export const getOrbitAiEcosystemData = cache(async (): Promise<OrbitAiPageConten
       metaDescription:
         data.seo?.metaDescription ??
         "OrbitAI brings TechGrit's proprietary frameworks, AI-assisted engineering capabilities, and delivery methodologies together in one integrated operating model.",
+      social: toSeoSocial(data.seo),
     },
     sections,
   };

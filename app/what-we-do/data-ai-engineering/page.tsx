@@ -12,15 +12,13 @@ import { DataAiEngineeringCapabilities } from "./_components/data-ai-engineering
 import { DataAiEngineeringWhy } from "./_components/data-ai-engineering-why";
 import { DataAiEngineeringStrategies } from "./_components/data-ai-engineering-strategies";
 import { DataAiEngineeringMatrix } from "./_components/data-ai-engineering-matrix";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getDataAiEngineeringData();
   if (!content || !content.seo) return {};
 
-  return {
-    title: content.seo.metaTitle,
-    description: content.seo.metaDescription,
-  };
+  return buildMetadata(content.seo);
 }
 
 // Adds `tg-js` (hides [data-tg] until revealed) only when JS runs; HomeMotion sets __tgReady. If hydration

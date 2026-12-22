@@ -63,10 +63,8 @@ export interface CtaBannerContent {
   ctaHref: string;
 }
 
-export interface PageSeo {
-  metaTitle: string;
-  metaDescription: string;
-}
+import type { PageSeo } from "@/cms/types/strapi-common";
+export type { PageSeo };
 
 export interface WebinarPageContent {
   seo: PageSeo;

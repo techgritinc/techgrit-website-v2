@@ -30,6 +30,7 @@ import type {
   StrapiBlogDetailPage,
   StrapiBlogDetailSection,
 } from "../types/blog-detail-types";
+import { toSeoSocial } from "../utils/seo";
 
 function blogDetailEndpoint(slug: string): string {
   return `/api/blogs/by-slug/${encodeURIComponent(slug)}`;
@@ -124,6 +125,7 @@ function toBlogDetailContent(data: StrapiBlogDetailPage): BlogDetailPageContent 
       // title/subtitle stand in rather than shipping empty meta tags.
       metaTitle: data.seo?.metaTitle ?? data.title,
       metaDescription: data.seo?.metaDescription ?? data.subtitle ?? "",
+      social: toSeoSocial(data.seo),
     },
     header: mapHeader(data),
     sections: mapBlogDetailSections(data.sections ?? [], data.title),

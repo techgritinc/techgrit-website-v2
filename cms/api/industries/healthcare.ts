@@ -22,6 +22,7 @@ import type {
   StrapiProvenImpactSection,
   StrapiServiceDetailSection,
 } from "../../types/healthcare";
+import { toSeoSocial } from "../../utils/seo";
 
 
 const HEALTHCARE_ENDPOINT =
@@ -138,6 +139,7 @@ export const getHealthcarePageContent = cache(async (): Promise<HealthcarePageCo
     seo: {
       metaTitle: data.seo?.metaTitle ?? "",
       metaDescription: data.seo?.metaDescription ?? "",
+      social: toSeoSocial(data.seo),
     },
     sections,
   };

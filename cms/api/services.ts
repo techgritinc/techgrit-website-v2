@@ -22,6 +22,7 @@ import type {
   ServicesPageContent,
   SupportingItemList,
 } from "@/app/services/_data/types";
+import { toSeoSocial } from "../utils/seo";
 
 const SERVICES_ENDPOINT = "/api/pages/by-slug/what-we-do";
 
@@ -260,7 +261,7 @@ export async function getServicesData(): Promise<ServicesPageContent> {
   ];
 
   return {
-    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription } : DEFAULT_SERVICES_DATA.seo,
+    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription, social: toSeoSocial(data.seo) } : DEFAULT_SERVICES_DATA.seo,
     sections: pageSections,
   };
 }

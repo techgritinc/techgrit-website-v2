@@ -12,15 +12,13 @@ import { DiscoverySprintsPhaseZero } from "./_components/phase-zero";
 import { DiscoverySprintsDeliverables } from "./_components/deliverables";
 import { DiscoverySprintsIdealWhy } from "./_components/ideal-why";
 import { DiscoverySprintsJourney } from "./_components/journey";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getDiscoverySprintsData();
   if (!content) return {};
 
-  return {
-    title: content.seo.metaTitle,
-    description: content.seo.metaDescription,
-  };
+  return buildMetadata(content.seo);
 }
 
 const SOURCE = "discovery-sprints";

@@ -107,10 +107,8 @@ export type StrapiConstructionPage = {
 // the Strapi shapes above; never sourced from static content (there is none anymore).
 // ---------------------------------------------------------------------------
 
-export interface PageSeo {
-  metaTitle: string;
-  metaDescription: string;
-}
+import type { PageSeo } from "./strapi-common";
+export type { PageSeo };
 
 export interface SectionImage {
   url: string;

@@ -5,10 +5,11 @@ import { AiModernizationWhy } from "@/app/what-we-do/ai-modernization/_component
 import { LeadershipProfilesGrid } from "@/app/about/leadership-advisory/_components/leadership-profiles-grid";
 import TestimonialsSection from "@/app/_home-components/TestimonialsSection";
 import { InsightsHero } from "../_components/insights-hero";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getInsightsPageContent("testimonials");
-  return content ? { title: content.seo.metaTitle, description: content.seo.metaDescription } : {};
+  return buildMetadata(content?.seo);
 }
 
 export default async function TestimonialsPage() {

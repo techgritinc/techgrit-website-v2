@@ -31,6 +31,7 @@ import type {
   ValuePropositionTile,
   WhySection,
 } from "@/app/what-we-do/managed-services/_data/types";
+import { toSeoSocial } from "../../utils/seo";
 
 const MANAGED_SERVICES_ENDPOINT = "/api/pages/by-slug/managed-services";
 
@@ -268,7 +269,7 @@ export async function getManagedServicesData(): Promise<ManagedServicesPageConte
   if (sections.length === 0) return null;
 
   return {
-    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription } : null,
+    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription, social: toSeoSocial(data.seo) } : null,
     sections,
   };
 }

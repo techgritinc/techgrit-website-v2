@@ -29,6 +29,7 @@ import type {
   StrapiTeamCompositionSection,
   TeamCompositionSection,
 } from "../types/case-study-detail-types";
+import { toSeoSocial } from "../utils/seo";
 
 // The case-study COLLECTION endpoint, not /api/pages/by-slug — a case study's detail content
 // lives on the case-study record itself. This route deep-populates on the server, so it needs
@@ -138,6 +139,7 @@ function toCaseStudyDetailContent(data: StrapiCaseStudyDetailPage): CaseStudyDet
     seo: {
       metaTitle: data.seo?.metaTitle ?? "",
       metaDescription: data.seo?.metaDescription ?? "",
+      social: toSeoSocial(data.seo),
     },
     hero: mapHero(data),
     sections: mapCaseStudyDetailSections(parsed),

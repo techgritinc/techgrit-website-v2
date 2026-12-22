@@ -16,6 +16,7 @@ import type {
   StrapiNewsletterSection,
   StrapiTabFiltersSection,
 } from "../types/case-studies-types";
+import { toSeoSocial } from "../utils/seo";
 
 // NOTE: populate paths for the dynamic zone follow Strapi v5's `on`-keyed syntax, same
 // convention as cms/api/contact.ts / construction.ts — verify against the live instance.
@@ -123,6 +124,7 @@ export const getCaseStudiesPageContent = cache(async (): Promise<CaseStudiesPage
     seo: {
       metaTitle: data.seo?.metaTitle ?? "",
       metaDescription: data.seo?.metaDescription ?? "",
+      social: toSeoSocial(data.seo),
     },
     sections: mapCaseStudiesSections(data.sections),
   };
