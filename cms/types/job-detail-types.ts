@@ -1,6 +1,6 @@
 import type { SectionIcon, StrapiCtaBannerSection, CtaBannerFields } from "../shared/reusable-sections";
 import type { ApplicationFormContent, JobFormField, StrapiJobFormField } from "./careers-types";
-import type { StrapiBlocksContent, StrapiMedia } from "./strapi-common";
+import type { PageSeo, StrapiBlocksContent, StrapiMedia } from "./strapi-common";
 
 // Strapi Blocks (rich text) shapes moved to ./strapi-common.ts once the case-study detail
 // page needed the same tree — re-exported here so this page's existing imports keep working.
@@ -131,7 +131,7 @@ export type ResponsibilityListBodySection = {
 export type JobDetailBodySection = SummaryBodySection | ResponsibilityListBodySection;
 
 export type JobDetailContent = {
-  seo: { title: string; description: string };
+  seo: PageSeo;
   header: JobDetailHeaderContent;
   body: JobDetailBodySection[];
   applicationForm: ApplicationFormContent;

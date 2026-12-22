@@ -89,10 +89,8 @@ export type StrapiContactPage = {
 // the Strapi shapes above; there is no static fallback content anymore.
 // ---------------------------------------------------------------------------
 
-export interface PageSeo {
-  metaTitle: string;
-  metaDescription: string;
-}
+import type { PageSeo } from "./strapi-common";
+export type { PageSeo };
 
 export interface SectionIcon {
   url: string;

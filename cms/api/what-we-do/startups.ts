@@ -35,6 +35,7 @@ import type {
   WhySection,
 } from "@/app/what-we-do/startups/_data/types";
 import { capabilityAnchor } from "@/app/what-we-do/startups/_data/helpers";
+import { toSeoSocial } from "../../utils/seo";
 
 const STARTUPS_ENDPOINT = "/api/pages/by-slug/startups";
 
@@ -322,7 +323,7 @@ export async function getStartupsData(): Promise<StartupsPageContent | null> {
   resolveCrossSection(sections);
 
   return {
-    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription } : null,
+    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription, social: toSeoSocial(data.seo) } : null,
     sections,
   };
 }

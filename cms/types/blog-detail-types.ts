@@ -5,6 +5,7 @@ import type {
   StrapiUnmappedSection,
 } from "./strapi-common";
 import type { StrapiCtaBannerSection } from "../shared/reusable-sections";
+import type { PageSeo } from "./strapi-common";
 import type {
   CaseStudyDetailSectionEntry,
   StrapiContentSectionsSection,
@@ -100,7 +101,7 @@ export interface BlogArticleHeader {
 export type BlogDetailSectionEntry = CaseStudyDetailSectionEntry;
 
 export interface BlogDetailPageContent {
-  seo: { metaTitle: string; metaDescription: string };
+  seo: PageSeo;
   header: BlogArticleHeader;
   sections: BlogDetailSectionEntry[];
 }

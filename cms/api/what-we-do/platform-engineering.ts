@@ -29,6 +29,7 @@ import type {
   ValuePropositionTile,
   WhySection,
 } from "@/app/what-we-do/platform-engineering/_data/types";
+import { toSeoSocial } from "../../utils/seo";
 
 const PLATFORM_ENGINEERING_ENDPOINT = "/api/pages/by-slug/platform-engineering";
 
@@ -282,7 +283,7 @@ export async function getPlatformEngineeringData(): Promise<PlatformEngineeringP
   if (sections.length === 0) return null;
 
   return {
-    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription } : null,
+    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription, social: toSeoSocial(data.seo) } : null,
     sections,
   };
 }

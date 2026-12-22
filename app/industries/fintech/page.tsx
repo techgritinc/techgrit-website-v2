@@ -10,11 +10,12 @@ import { IndustryHero } from "../_components/industry-hero";
 import { ServiceRows } from "../_components/service-rows";
 import { ChipCloud } from "../_components/chip-cloud";
 import { Cases } from "../_components/cases";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getFintechPageContent();
   if (!content) return {};
-  return { title: content.seo.metaTitle, description: content.seo.metaDescription };
+  return buildMetadata(content.seo);
 }
 
 const SOURCE = "fintech";

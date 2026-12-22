@@ -205,10 +205,8 @@ export type EngagementModelsSection =
   | FindFitSection
   | FinalCtaSection;
 
-export interface PageSeo {
-  metaTitle: string;
-  metaDescription: string;
-}
+import type { PageSeo } from "./strapi-common";
+export type { PageSeo };
 
 export interface EngagementModelsPageContent {
   seo: PageSeo;

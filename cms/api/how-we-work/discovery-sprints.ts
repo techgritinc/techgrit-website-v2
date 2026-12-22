@@ -28,6 +28,7 @@ import type {
   StrapiDiscoverySprintsSection,
   StrapiDiscoverySprintsServiceDetailSection,
 } from "../../types/discovery-sprints-types";
+import { toSeoSocial } from "../../utils/seo";
 
 const DISCOVERY_SPRINTS_ENDPOINT = "/api/pages/by-slug/discovery-sprints";
 
@@ -272,6 +273,7 @@ export const getDiscoverySprintsData = cache(async (): Promise<DiscoverySprintsP
       metaDescription:
         data.seo?.metaDescription ??
         "Validate your product vision, reduce delivery risk, and build an actionable roadmap — before you invest in development.",
+      social: toSeoSocial(data.seo),
     },
     sections,
   };

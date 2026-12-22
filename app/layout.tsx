@@ -8,6 +8,7 @@ import CookieBanner from "@/components/layout/CookieBanner";
 import CookieSettingsProvider from "@/components/layout/CookieSettingsProvider";
 import GoogleAnalytics from "@/components/layout/GoogleAnalyticsLazy";
 import AmbientOrbs from "@/components/ui/ambient-orbs-lazy";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 // Figma StyleGuide (TechGrit Website 2026.fig, SG 07/08): every TG/* text style is set
@@ -24,10 +25,18 @@ const outfit = Outfit({
 // server default (primary theme); ThemeToggle writes the same "tg-theme" key.
 const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("tg-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
 
+const DEFAULT_TITLE = "TechGrit - AI-First Software Engineering Partner";
+const DEFAULT_DESCRIPTION =
+  "TechGrit is an AI-first software engineering partner. We build scalable, production-grade software with OrbitAI - our agentic delivery platform.";
+
+// Pages override title/description/openGraph/twitter through buildMetadata() (lib/seo.ts);
+// these defaults only show on a route whose CMS content didn't load.
 export const metadata: Metadata = {
-  title: "TechGrit - AI-First Software Engineering Partner",
-  description:
-    "TechGrit is an AI-first software engineering partner. We build scalable, production-grade software with OrbitAI - our agentic delivery platform.",
+  metadataBase: new URL(SITE_URL),
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
+  openGraph: { type: "website", siteName: SITE_NAME, title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION },
+  twitter: { card: "summary", title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION },
     verification: {
       "google": "Aef9w5rQAD0VMCsWNDmLa_8tOZq5Zp7O2-nZKR1CokA"
     },

@@ -15,15 +15,13 @@ import ReImagineSection from "@/app/_home-components/ReImagineSection";
 import SprintToScale from "@/app/_home-components/SprintToScale";
 import SubscribeBand from "@/app/_home-components/SubscribeBand";
 import TrustedClients from "@/app/_home-components/TrustedClients";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getHomeData();
   if (!data || !data.seo) return {};
 
-  return {
-    title: data.seo.metaTitle,
-    description: data.seo.metaDescription,
-  };
+  return buildMetadata(data.seo);
 }
 
 // Adds `tg-js` (hides [data-tg] until revealed) only when JS runs; HomeMotion sets __tgReady. If hydration

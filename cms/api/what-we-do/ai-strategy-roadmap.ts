@@ -30,6 +30,7 @@ import type {
   ValuePropositionTile,
   WhySection,
 } from "@/app/what-we-do/ai-strategy-roadmap/_data/types";
+import { toSeoSocial } from "../../utils/seo";
 
 const AI_STRATEGY_ROADMAP_ENDPOINT = "/api/pages/by-slug/ai-strategy-roadmap";
 
@@ -260,7 +261,7 @@ export async function getAiStrategyRoadmapData(): Promise<AiStrategyRoadmapPageC
   if (sections.length === 0) return null;
 
   return {
-    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription } : null,
+    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription, social: toSeoSocial(data.seo) } : null,
     sections,
   };
 }

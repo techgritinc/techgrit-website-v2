@@ -10,15 +10,13 @@ import { SoftwareProductEngineeringHero } from "./_components/software-product-e
 import { SoftwareProductEngineeringExplorer } from "./_components/software-product-engineering-explorer";
 import { SoftwareProductEngineeringLifecycle } from "./_components/software-product-engineering-lifecycle";
 import { SoftwareProductEngineeringWhy } from "./_components/software-product-engineering-why";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getSoftwareProductEngineeringData();
   if (!content || !content.seo) return {};
 
-  return {
-    title: content.seo.metaTitle,
-    description: content.seo.metaDescription,
-  };
+  return buildMetadata(content.seo);
 }
 
 // Adds `tg-js` (hides [data-tg] until revealed) only when JS runs; HomeMotion sets __tgReady. If hydration

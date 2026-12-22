@@ -8,15 +8,13 @@ import { withSource } from "@/lib/routes";
 import { SubscribePanel } from "../_components/subscribe-form";
 import { FeaturedCaseStudy } from "./_components/featured-case-study";
 import { CaseStudiesFilterSection } from "./_components/case-studies-filter-section";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getCaseStudiesPageContent();
   if (!content) return {};
 
-  return {
-    title: content.seo.metaTitle,
-    description: content.seo.metaDescription,
-  };
+  return buildMetadata(content.seo);
 }
 
 // v2 light Case Studies page: centred hero, featured case, filter chips + grid, subscribe panel, closing CTA.

@@ -6,6 +6,7 @@ import { JobDetailHeader } from "./_components/job-detail-header";
 import { JobSummarySection } from "./_components/job-summary-section";
 import { JobResponsibilityList } from "./_components/job-responsibility-list";
 import { JobDetailFinalCta } from "./_components/job-detail-final-cta";
+import { buildMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const content = await getJobDetailContent(slug);
   if (!content) return {};
-  return { title: content.seo.title, description: content.seo.description };
+  return buildMetadata(content.seo);
 }
 
 // v2 light role page: hero (title, meta pills, Apply), readable body column, closing CTA.

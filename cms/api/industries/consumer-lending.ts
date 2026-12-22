@@ -32,6 +32,7 @@ import type {
   MetricsSection,
   QuoteSection,
 } from "@/app/industries/consumer-lending/_data/types";
+import { toSeoSocial } from "../../utils/seo";
 
 // Confirmed against the live CMS response (no `populate` query needed — this endpoint returns
 // every section fully populated, including nested repeatable fields, by default; matches the
@@ -254,7 +255,7 @@ export async function getConsumerLendingPageContent(): Promise<ConsumerLendingPa
   if (sections.length === 0) return null;
 
   return {
-    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription } : null,
+    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription, social: toSeoSocial(data.seo) } : null,
     sections,
   };
 }

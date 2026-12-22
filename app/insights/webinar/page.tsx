@@ -7,11 +7,12 @@ import PageHero from "@/components/ui/PageHero";
 import { withSource } from "@/lib/routes";
 import { SubscribeForm, SubscribePanel } from "../_components/subscribe-form";
 import { LatestSession, SessionCard } from "./_components/session-cards";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getWebinarData();
   if (!content) return {};
-  return { title: content.seo.metaTitle, description: content.seo.metaDescription };
+  return buildMetadata(content.seo);
 }
 
 // v2 light Webinar page: centred hero with the subscribe form, the latest session large, the other sessions in a grid

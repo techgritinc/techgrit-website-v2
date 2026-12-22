@@ -20,6 +20,7 @@ import type {
   StrapiWebinarRecordingSection,
   StrapiWebinarSignupSection,
 } from "../../types/webinar-types";
+import { toSeoSocial } from "../../utils/seo";
 
 const WEBINAR_ENDPOINT = "/api/pages/by-slug/webinar";
 
@@ -188,7 +189,7 @@ export async function getWebinarData(): Promise<WebinarPageContent | null> {
   const ctaBannerSection = pickCtaBannerSection(sections);
 
   return {
-    seo: { metaTitle: data.seo?.metaTitle ?? "", metaDescription: data.seo?.metaDescription ?? "" },
+    seo: { metaTitle: data.seo?.metaTitle ?? "", metaDescription: data.seo?.metaDescription ?? "", social: toSeoSocial(data.seo) },
     hero: toHero(signupSection),
     sessionsHeading: recordingSection?.sectionTitle ?? "",
     upcomingSession: toUpcomingSession(upcomingSection),

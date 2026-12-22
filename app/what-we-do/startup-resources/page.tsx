@@ -5,11 +5,12 @@ import { Hero } from "@/components/ui/Hero";
 import { FinalCta } from "@/components/ui/final-cta";
 import MediaSlot from "@/components/ui/MediaSlot";
 import { StartupResourcesLibrary } from "./_components/startup-resources-library";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getStartupResourcesData();
   if (!content || !content.seo) return {};
-  return { title: content.seo.metaTitle, description: content.seo.metaDescription };
+  return buildMetadata(content.seo);
 }
 
 export default async function StartupResourcesPage() {

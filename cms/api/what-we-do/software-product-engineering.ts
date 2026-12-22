@@ -32,6 +32,7 @@ import type {
   ValuePropositionTile,
   WhySection,
 } from "@/app/what-we-do/software-product-engineering/_data/types";
+import { toSeoSocial } from "../../utils/seo";
 
 const SOFTWARE_PRODUCT_ENGINEERING_ENDPOINT = "/api/pages/by-slug/software-product-engineering";
 
@@ -303,7 +304,7 @@ export async function getSoftwareProductEngineeringData(): Promise<SoftwareProdu
   if (sections.length === 0) return null;
 
   return {
-    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription } : null,
+    seo: data.seo ? { metaTitle: data.seo.metaTitle, metaDescription: data.seo.metaDescription, social: toSeoSocial(data.seo) } : null,
     sections,
   };
 }

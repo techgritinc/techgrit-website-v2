@@ -15,11 +15,12 @@ import { Matrix } from "../_components/matrix";
 import { StatusCards } from "../_components/status-cards";
 import { Adapter } from "../_components/adapter";
 import { Quote } from "../_components/quote";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getConsumerLendingPageContent();
   if (!content || !content.seo) return {};
-  return { title: content.seo.metaTitle, description: content.seo.metaDescription };
+  return buildMetadata(content.seo);
 }
 
 const SOURCE = "consumer-lending";

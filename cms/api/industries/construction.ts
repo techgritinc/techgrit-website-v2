@@ -26,6 +26,7 @@ import type {
   StrapiProvenImpactSection,
   StrapiServiceDetailSection,
 } from "../../types/construction";
+import { toSeoSocial } from "../../utils/seo";
 
 // NOTE: populate paths for the dynamic zone follow Strapi v5's `on`-keyed syntax. Verify
 // against the real instance — the sample response this was built from didn't include the
@@ -248,6 +249,7 @@ export const getConstructionPageContent = cache(async (): Promise<ConstructionPa
     seo: {
       metaTitle: data.seo?.metaTitle ?? "",
       metaDescription: data.seo?.metaDescription ?? "",
+      social: toSeoSocial(data.seo),
     },
     sections,
   };

@@ -12,15 +12,13 @@ import { PlatformEngineeringStrategies } from "./_components/platform-engineerin
 import { PlatformEngineeringStatement } from "./_components/platform-engineering-statement";
 import { PlatformEngineeringFaq } from "./_components/platform-engineering-faq";
 import { PlatformEngineeringClosingCta } from "./_components/platform-engineering-closing-cta";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getPlatformEngineeringData();
   if (!content || !content.seo) return {};
 
-  return {
-    title: content.seo.metaTitle,
-    description: content.seo.metaDescription,
-  };
+  return buildMetadata(content.seo);
 }
 
 // Adds `tg-js` (hides [data-tg] until revealed) only when JS runs; HomeMotion sets __tgReady. If hydration

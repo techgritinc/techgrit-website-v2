@@ -23,6 +23,7 @@ import type {
   StrapiMedia,
   StrapiTabFiltersSection,
 } from "../../types/blog-types";
+import { toSeoSocial } from "../../utils/seo";
 
 const BLOG_ENDPOINT = "/api/pages/by-slug/blog";
 
@@ -195,7 +196,7 @@ export async function getBlogData(category?: string): Promise<BlogPageContent | 
   const readTimes = await fetchReadTimes();
 
   return {
-    seo: { metaTitle: data.seo?.metaTitle ?? "", metaDescription: data.seo?.metaDescription ?? "" },
+    seo: { metaTitle: data.seo?.metaTitle ?? "", metaDescription: data.seo?.metaDescription ?? "", social: toSeoSocial(data.seo) },
     hero: toHero(heroSection),
     featuredPost: toFeaturedPost(
       featuredSection?.blogs.find((b) => b.isFeatured),

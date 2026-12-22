@@ -21,6 +21,7 @@ import type {
   StrapiEngagementModelsSection,
   WhySection,
 } from "../../types/engagement-models-types";
+import { toSeoSocial } from "../../utils/seo";
 
 const ENGAGEMENT_MODELS_ENDPOINT = "/api/pages/by-slug/engagement-models";
 
@@ -198,6 +199,7 @@ export const getEngagementModelsData = cache(async (): Promise<EngagementModelsP
       metaDescription:
         data.seo?.metaDescription ??
         "Flexible engagement models — Dedicated Product Team, MVP Development, and Staff Augmentation — backed by TechGrit's AI-first engineering practices and proven delivery frameworks.",
+      social: toSeoSocial(data.seo),
     },
     sections,
   };

@@ -12,11 +12,12 @@ import { Pains } from "../_components/pains";
 import { Hub } from "../_components/hub";
 import { Matrix } from "../_components/matrix";
 import { Cases } from "../_components/cases";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getConstructionPageContent();
   if (!content) return {};
-  return { title: content.seo.metaTitle, description: content.seo.metaDescription };
+  return buildMetadata(content.seo);
 }
 
 const SOURCE = "construction";
