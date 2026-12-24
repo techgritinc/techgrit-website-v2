@@ -45,6 +45,11 @@ jobs:
       # regardless). Separate from the dev pipeline's NEXT_PUBLIC_GA_MEASUREMENT_ID so
       # prod analytics can use its own property.
       NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ vars.PROD_NEXT_PUBLIC_GA_MEASUREMENT_ID }}
+      # Keka Hire careers embed (open roles on /careers). Same NEXT_PUBLIC_* build-time rule as above;
+      # non-secret (ships in the widget's script URL). One Keka tenant for dev and prod, so both pipelines
+      # read the same repo-level variables. Unset -> the open-roles section is skipped.
+      NEXT_PUBLIC_KEKA_CAREERS_URL: ${{ vars.NEXT_PUBLIC_KEKA_CAREERS_URL }}
+      NEXT_PUBLIC_KEKA_EMBED_ID: ${{ vars.NEXT_PUBLIC_KEKA_EMBED_ID }}
       # cms/api/fetcher.ts caches CMS responses (revalidate: 60), so `next build`
       # prerenders pages with real CMS data. Without this the build falls back to
       # http://localhost:1337, every fetch fails, and notFound() is baked into the

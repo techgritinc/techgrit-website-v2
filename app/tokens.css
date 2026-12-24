@@ -556,6 +556,7 @@
   --measure-blog-newsletter-copy: 460px; /* Blog newsletter copy max-width */
   --size-220: 220px; /* Webinar wide released-session card thumbnail column width (TMS-73) */
   --size-150: 150px; /* Webinar wide released-session card minimum height (TMS-73) */
+  --size-420: 420px; /* Careers open-roles (Keka) job list fixed height = the list as launched (3 roles); more roles scroll inside */
   --content-max-xl: 928px;  /* Centered header block max-width (About/Our Role) — matches TechGrit About.dc.html's 1000px container minus 36px inline padding */
   --content-max-lg: 680px;  /* Centered header block max-width (About sub-sections) */
   --content-max-md: 640px;  /* Centered header block max-width (narrower variant) */
