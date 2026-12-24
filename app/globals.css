@@ -369,6 +369,7 @@
   --spacing-tg-380: var(--size-380);
   --spacing-tg-220: var(--size-220);
   --spacing-tg-150: var(--size-150);
+  --spacing-tg-420: var(--size-420);
 
   /* --------------------------------------------------------------------
    * Complete token → Tailwind mapping (2026-07-15, Constitution Principle I)
@@ -3352,3 +3353,194 @@
   }
   /* ===== v2 STARTUPS END ===== */
 }
+
+/* ============================================================
+ * KEKA HIRE JOB WIDGET — careers open roles (app/careers/_components/keka-jobs-embed.tsx)
+ *
+ * HR posts jobs in Keka; Keka's script (loaded by lib/use-keka-embed.ts) builds the job list markup itself and
+ * injects its own light-only CSS (hard-coded colours, some !important, font set inline). These rules re-skin
+ * that markup with our tokens so it follows <html data-theme> like every other section.
+ *
+ * - Deliberately OUTSIDE @layer, unlike every other block in this file: Keka's injected styles are unlayered,
+ *   and a layered rule always loses to an unlayered one regardless of specificity.
+ * - Scope: every rule sits under #khembedjobs (the widget) or #khfilterslot (our left-column slot the filter
+ *   panel is moved into), so nothing reaches the rest of the page. Ids must match lib/use-keka-embed.ts.
+ * - kh-* / kch-* / ki-* class names belong to Keka and can change in any Keka release without notice. If the
+ *   widget suddenly looks off, diff Keka's markup against these selectors first.
+ * - Chip / input / label values mirror .tg-chip, .tg-ins-input and .tg-mono-label (same literals they use).
+ * ============================================================ */
+
+/* ---------- Typography: our body/display fonts instead of Keka's inline Roboto ---------- */
+:is(#khembedjobs, #khfilterslot),
+:is(#khembedjobs, #khfilterslot) * {
+  font-family: var(--font-body) !important;
+}
+:is(#khembedjobs, #khfilterslot) :is(h1, h4) {
+  font-family: var(--font-display) !important;
+  color: var(--color-text-primary);
+}
+
+/* ---------- Job cards ---------- */
+:is(#khembedjobs, #khfilterslot) .kh-card {
+  background-color: var(--color-ink-card);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+#khembedjobs .kh-job-container:hover.kh-job-card {
+  border-color: var(--color-orange) !important;
+}
+#khembedjobs .kh-job-container:hover :is(.kh-job-title, .kh-icon) {
+  color: var(--color-orange) !important;
+}
+
+/* ---------- Text tones ---------- */
+:is(#khembedjobs, #khfilterslot) .kh-text-secondary,
+:is(#khembedjobs, #khfilterslot) .kh-text-secondary * {
+  color: var(--color-text-secondary) !important;
+}
+:is(#khembedjobs, #khfilterslot) :is(label, .kh-font-large) {
+  color: var(--color-text-primary);
+}
+:is(#khembedjobs, #khfilterslot) .kh-icon {
+  color: var(--color-text-muted);
+}
+#khembedjobs .kh-bg-slate-900 {
+  background: var(--color-text-muted); /* dot between experience and job type */
+}
+#khembedjobs .kch-job-section-badge {
+  border: 1px solid var(--color-border); /* "2 jobs" pill next to the department name */
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Filter panel → v2 filter UI ----------
+ * No box, groups always open under a mono label, options as pills, checked option = the aria-pressed chip. */
+#kh-embed-jobs-filters {
+  flex: none;
+  width: 100%;
+  max-width: none;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#kh-embed-jobs-filters .kh-card {
+  background: transparent;
+  border: 0;
+}
+#kh-embed-jobs-filters .kh-card-body {
+  padding: 0;
+}
+#kh-embed-jobs-filters ul {
+  overflow: visible !important; /* Keka's overflow-x:hidden clips the chip focus ring */
+}
+#kh-embed-jobs-filters > .kh-card > .kh-card-body > ul > li:first-child {
+  margin-bottom: var(--space-2); /* gap between search and the first filter group */
+}
+
+/* Search input (mirrors .tg-ins-input) */
+#kh-embed-jobs-filters .kh-form-control {
+  height: auto;
+  padding: var(--space-4) var(--space-6) var(--space-4) var(--space-16);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-18);
+  background: var(--tg-bg-surface);
+  color: var(--color-text-primary);
+  font: var(--fw-regular) var(--text-sm) / 24px var(--font-body);
+  transition: border-color 150ms var(--ease-standard), box-shadow 150ms var(--ease-standard);
+}
+#kh-embed-jobs-filters .kh-form-control::placeholder {
+  color: var(--color-text-placeholder);
+}
+#kh-embed-jobs-filters .kh-form-control:focus {
+  outline: none;
+  border-color: var(--color-orange);
+  box-shadow: 0 0 0 3px var(--color-overlay-orange-18);
+}
+#kh-embed-jobs-filters .ki-search {
+  margin-left: var(--space-4) !important;
+}
+
+/* Filter groups: always open, no accordion arrow, mono label (mirrors .tg-mono-label); hide empty groups */
+#kh-embed-jobs-filters .kh-accordion-title,
+#kh-embed-jobs-filters .kh-accordion-title * {
+  cursor: default !important;
+}
+#kh-embed-jobs-filters .kh-accordion-title .ki-arrow-dropdown {
+  display: none !important;
+}
+#kh-embed-jobs-filters .kh-accordion-title .kh-font-large {
+  font: var(--fw-medium) var(--text-xs) / 20px var(--font-body);
+  letter-spacing: 0.5px;
+  color: var(--color-text-muted);
+}
+#kh-embed-jobs-filters .kh-accordion-title + .kh-accordion-content {
+  display: block;
+}
+#kh-embed-jobs-filters li:has(> .kh-accordion-item ul:empty) {
+  display: none;
+}
+
+/* Options as chips (mirrors .tg-chip): the checkbox stays (Keka's filtering reads it) but is invisible;
+ * its label is the chip */
+#kh-embed-jobs-filters .kh-accordion-content ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0 !important;
+  padding: 0;
+}
+#kh-embed-jobs-filters .kh-accordion-content li {
+  position: relative;
+  display: inline-flex;
+  margin: 0;
+}
+#kh-embed-jobs-filters .kh-accordion-content input[type="checkbox"] {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+#kh-embed-jobs-filters .kh-accordion-content label {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px !important;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-14);
+  background: var(--color-glass);
+  font: var(--fw-medium) 15px / 20px var(--font-body);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease-standard), background-color 150ms var(--ease-standard);
+}
+#kh-embed-jobs-filters .kh-accordion-content label:hover {
+  border-color: var(--color-orange);
+}
+#kh-embed-jobs-filters .kh-accordion-content li:has(input:checked) label {
+  background: var(--gradient-brand-70);
+  border-color: transparent;
+  color: var(--color-badge-text);
+  font-weight: var(--fw-semibold);
+}
+#kh-embed-jobs-filters .kh-accordion-content li:has(input:focus-visible) label {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+}
+
+/* ---------- Job list: full right column, fixed height (--size-420) ----------
+ * Fixed so applying a filter or search never shrinks the section; more roles scroll inside the list. */
+#kh-job-widget {
+  flex: 0 0 100%;
+  max-width: 100%;
+  padding-left: 0 !important;
+  height: var(--size-420);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+/* ---------- Footer: hidden (company name, social links, copyright / "Powered by Keka") ---------- */
+#khembedjobs .kh-footer {
+  display: none !important;
+}
+/* ===== KEKA HIRE JOB WIDGET END ===== */
